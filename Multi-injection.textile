@@ -25,21 +25,21 @@ Here we have the Samurai class. You can see that its constructor takes an array 
 
 bc. public class Samurai
 {
-    private IEnumerable<IWeapon> renderers;
-    public Samurai(params IWeapon[] r)
+    private IEnumerable<IWeapon> weapons;
+    public Samurai(IWeapon[] w)
     {
-        renderers = r;
+        weapons = w;
     }
     public void Attack(string target)
     {
-        foreach (IWeapon r in renderers)
+        foreach (IWeapon weapon in weapons)
         {
-            Console.Write(r.Hit(target));
+            Console.Write(weapon.Hit(target));
         }
     }
 }
 
-We can create bindings from the IWeapon interface to the Sword and Dagger types. The binding of Samurai to itself is there because we want to use the Kernel to get an instance of the Samurai class in our program, so that we can see Ninject automatically providing the dependencies in its constructor.
+We can create bindings from the IWeapon interface to the Sword and Dagger types.
 
 bc. class TestModule : Ninject.Modules.NinjectModule
 {
@@ -47,7 +47,6 @@ bc. class TestModule : Ninject.Modules.NinjectModule
     {
         Bind<IWeapon>().To<Sword>();
         Bind<IWeapon>().To<Dagger>();
-        Bind<Samurai>().To<Samurai>();
     }
 }
 
