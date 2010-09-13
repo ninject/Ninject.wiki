@@ -1,0 +1,47 @@
+Rather than spending time doing the "busy work" of creating and connecting your objects, you just ask Ninject to figure it out for you.
+
+When asked to instantiate an object Ninject will look at the constructors and try to choose one based on the following criteria:
+
+# If a constructor has an @[Inject]@ attribute, then that constructor is used. If multiple constructors have an [Inject] attribute, Ninject will throw a NotSupportedException.
+# If no constructors has the [Inject] attribute then Ninject will select the one with the most parameters that Ninject understands how to resolve.
+# Otherwise, if no constructors are defined, Ninject will select the default parameterless constructor.
+
+What this means is that in the vast majority of cases you need to do very little in order for Ninject to be able to instantiate your objects.  The one big exception is when the parameter being injected is specified as an interface, in that case we need to let Ninject which concrete type to inject to satisfy the interface.
+
+bc. class Samurai {
+  private IWeapon _weapon;
+  [Inject]
+  public Samurai(IWeapon weapon) {
+    _weapon = weapon;
+  }
+  public void Attack(string target) {
+    _weapon.Hit(target);
+  }
+}
+
+bc. IKernel kernel = new StandardKernel();
+var samurai = kernel.Get<Samurai>();
+
+When Ninject sees the @[Inject]@ attribute on a type's constructor, it tries to resolve a value for each of the constructor's arguments. But wait a second... @IWeapon@ is an interface. You can't create an instance of an interface itself, so how does Ninject know what implementation of @IWeapon@ to inject?
+
+This is accomplished through _type bindings_. A type binding (or just binding) is a mapping between a service type (generally an interface or abstract class), and an implementation type. Bindings are typically expressed via Ninject's fluent interface. For example, to arm our @Samurai@ with a @Sword@, we could declare the following binding:
+
+bc. Bind<IWeapon>().To<Sword>();
+
+Or, if you prefer, there's a version without generics, which can be useful for automating:
+
+bc. Bind(typeof(IWeapon)).To(typeof(Sword));
+
+This means that whenever Ninject encounters a dependency on @IWeapon@, it will resolve an instance of @Sword@ and inject it. This dependency resolution process is a recursive one; that is, if @Sword@ has any dependencies of its own, they will also be resolved before the constructor of @Samurai@ is called. (Also, if the dependencies of @Sword@ have dependencies as well, they will be resolved in turn, and so on.) In this way, Ninject can wire up an entire graph of objects for you, with minimal work on your end. You just need to set up the path, and Ninject will follow it.
+
+This idea of type bindings is common in dependency injectors. However, most of the existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like IntelliSense and code completion).
+
+There are other kinds of bindings too. Some of them are more advanced, and will be covered later. Of note is a _self-binding_. You can use the same type as both the service and the implementation. For example, the following line binds the @Samurai@ type to itself:
+
+bc. Bind<Samurai>().ToSelf();
+
+Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work. Also, if you request an instance of a type that can be self-bound, and there are no bindings defined for the type, Ninject will automatically create an implicit self-binding. It's up to you whether you want to define your bindings explicitly, or let Ninject figure it out.
+
+You can also have multiple bindings for one service type, controlled by conditions that examine the context in which the instance is being resolved. This is the contextual binding system mentioned earlier, and is the key to unlocking the full power of Ninject. Don't worry, it's discussed in excruciating detail later. :-)
+
+Continue reading: [[Injection Patterns]]
