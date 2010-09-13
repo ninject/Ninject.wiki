@@ -36,3 +36,12 @@ h2. New constructor selection semantics
 # If a constructor has an @[Inject]@ attribute, it is used. If multiple constructors have an @[Inject]@ attribute, Ninject will throw a @NotSupportedException@.
 # If no constructors have an @[Inject]@ attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # If no constructors are defined, Ninject will select the default parameterless constructor.
+
+h2. Other API Changes
+
+# @IModule@ has been replaced with @INinjectModule@
+# @StandardModule@ has been replaced with @NinjectModule@
+# There is no more @InlineModule@, you can bind directly against the kernel.
+# @Ninject.Core@ namespace no longer exists. 
+# @Get<T>@ calls are implemented as extension methods.
+# Extensions are now broken out into their own projects rather than bundled into the core.
