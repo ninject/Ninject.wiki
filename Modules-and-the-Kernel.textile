@@ -79,4 +79,4 @@ bc. kernel.Load(AppDomain.CurrentDomain.GetAssemblies());
 
 This method takes a list of @Assembly@ to load, in this example it searches all of the assemblies laoded in the current AppDomain.
 
-Continue reading: [[Providers and the Activation Context]]
+Continue reading: [[Providers, Factory Methods and the Activation Context]]
