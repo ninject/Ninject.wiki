@@ -1,4 +1,4 @@
-<b>WIP: This page has not been updated for Ninject2, the activation process has been change quite drastically since Ninject 1</b>
+<b>WIP: This page has not been updated for Ninject2, contextual binding has been change quite drastically since Ninject 1</b>
 
 One of the more powerful (and complex) features of Ninject is its _contextual binding_ system. We mentioned earlier that you can register more than one binding for a type. Up until this point, we've only been talking about _default bindings_ -- bindings that are used unconditionally, in any context. There's another kind of binding that's available, a _conditional binding_.
 
