@@ -44,8 +44,16 @@ Ninject is designed from the ground up to be highly modular.  Internally, Ninjec
 
 h2. Extensions
 
-With extensions comes great power..
+With extensions comes great power...
 
-<b>TODO links to extension projects</b>
+* "ninject.web.mvc":http://github.com/ninject/ninject.web.mvc
+* "ninject.extensions.interception":http://github.com/ninject/ninject.extensions.interception
+* "ninject.extensions.wcf":http://github.com/ninject/ninject.extensions.wcf
+* "ninject.extensions.logging":http://github.com/ninject/ninject.extensions.logging
+* "ninject.extensions.conventions":http://github.com/ninject/ninject.extensions.conventions
+* "ninject.extensions.xml":http://github.com/ninject/ninject.extensions.xml
+* "ninject.extensions.messagebroker":http://github.com/ninject/ninject.extensions.messagebroker
+* "ninject.extensions.weakeventmessagebroker":http://github.com/ninject/ninject.extensions.weakeventmessagebroker
+* "ninject.moq":http://github.com/ninject/ninject.moq
 
 Continue reading: [[Dependency Injection By Hand]]
