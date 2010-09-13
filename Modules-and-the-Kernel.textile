@@ -25,7 +25,7 @@ bc. class Program {
   }
 }
 
-After Ninject works its magic, the result of the call to @Get()@ is a @Samurai@ armed with a @Sword@. Therefore, the call to the @Samurai@'s @Attack()@ method results in the same output that we saw earlier: _Chopped the evildoers clean in half_. More information about the full process Ninject follows when @Get()@ is called is described in [[The Activation Process]].
+After Ninject works its magic, the result of the call to @Get()@ is a @Samurai@ armed with a @Sword@. Therefore, the call to the @Samurai.Attack()@ method results in the same output that we saw earlier: _Chopped the evildoers clean in half_. More information about the full process Ninject follows when @Get()@ is called is described in [[The Activation Process]].
 
 You can create as many modules as you'd like, and pass them all to the kernel's constructor:
 
