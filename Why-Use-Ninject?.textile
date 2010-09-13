@@ -1,0 +1,51 @@
+<b>WIP: This page is in the process of being re-written to describe Ninject 2</b>
+
+Once you break your application into components, you have to glue them back together. _Dependency Injection_ frameworks solve this problem.  Rather than writing the wiring code by hand or depending on a bunch of XML to describe how the pieces fit together, Ninject uses a powerful fluent interface. This lets you get the most out of the sharpest tools in your arsenal: your compiler and your IDE.
+
+h2. Why another dependency injection framework?
+
+Although it's only recently become popular in .NET circles, there are already several dependency injection libraries available. Why did we bother to make another one?
+
+First, the majority of other frameworks rely on XML configuration files to instruct the framework on how to wire up the components of your application. This has a few disadvantages:
+
+# Your configuration is much more complex and verbose, since you often have to write out the assembly-qualified type name for each of your types.
+# It's much easier to break your application through a simple typing mistake.
+
+In comparison, Ninject uses a fluent interface (or if you prefer, an "embedded domain-specific language") to declare type bindings. 
+
+h2. Example
+
+For example, if you want to indicate that whenever your code requests an instance of @IService@, that an instance of @ServiceImpl@ should be returned:
+
+bc. Bind<IService>().To<ServiceImpl>();
+
+Second, most of the other frameworks are rather heavyweight, meaning you need to add several assembly dependencies to your project. For smaller projects, this can result in "framework bloat". Ninject aims to keep things simple and straightforward.
+
+Third, Ninject introduces an extremely powerful and flexible form of binding called _contextual binding_. Rather than bind based on a string identifier, Ninject is aware of its environment, and can alter the implementation for a given service during activation. For example:
+
+bc. Bind<IService>().To<RedImpl>().WhenMemberHas<RedAttribute>();
+Bind<IService>().To<BlueImpl>().WhenMemberHas<BlueAttribute>();
+class ConsumerA {
+  public ConsumerA([Red] IService service) {
+  // The "service" argument will be an instance of RedImpl.
+  }
+}
+class ConsumerB {
+  public ConsumerB([Blue] IService service) {
+    // The "service" argument will be an instance of BlueImpl.
+  }
+}
+
+<b>TODO find an example that better demonstrates both the simplicity and power of ninject.</b>
+
+h2. Light-weight and highly modular framework
+
+Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 relies on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler.
+
+h2. Extensions
+
+With extensions comes great power..
+
+<b>TODO links to extension projects</b>
+
+Continue reading: [[Dependency Injection By Hand]]
