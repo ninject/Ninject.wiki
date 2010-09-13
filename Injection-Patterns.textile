@@ -55,4 +55,4 @@ bc. class Samurai {
   }
 }
 
-Continue reading: [[Activation Behaviors]]
+Continue reading: [[Object Scopes]]
