@@ -18,3 +18,21 @@ h2. Things that were in Ninject 1.x that are not in Ninject 2:
 # *Behavior attributes:* Since behaviors have been cut and replaced by the new cache-and-collect system, attributes like @[Singleton]@ no longer make sense.
 
 Some things have been moved from the core to extensions as well, including aspect-oriented programming support (interception) and logging.
+
+h2. Cache-and-collect lifecycle management
+
+The structure of instance re-use has been completely revamped in Ninject 2, which now allows any POCO to become a scoping object. This is explained in further detail on "Nate's blog":http://kohari.org/2009/03/06/cache-and-collect-lifecycle-management-in-ninject-20. The details aren't particularly important; all you need to know is that the syntax for defining lifecycle is a little different:
+
+|_. Lifecycle |_. Ninject 1 |_. Ninject 2 |
+| Transient | @Bind<A>().To<B>().Using<TransientBehavior>()@ | @Bind<A>().To<B>().InTransientScope()@ |
+| Singleton | @Bind<A>().To<B>().Using<SingletonBehavior>()@ | @Bind<A>().To<B>().InSingletonScope()@ |
+| One-Per-Thread | @Bind<A>().To<B>().Using<OnePerThreadBehavior>()@ | @Bind<A>().To<B>().InThreadScope()@ |
+| One-Per-Request | @Bind<A>().To<B>().Using<OnePerRequestBehavior>()@ | @Bind<A>().To<B>().InRequestScope()@ |
+
+*One caveat:* Since this system relies on the garbage collector to deactivate and release activated instances, this can cause memory bloat in some scenarios, particularly for request-bound instances. Because of this, we also supply a @OnePerRequestModule@, an HTTP module that you can load into your ASP.NET application which will more aggressively collect cached instances when each HTTP request ends.
+
+h2. New constructor selection semantics
+
+# If a constructor has an @[Inject]@ attribute, it is used. If multiple constructors have an @[Inject]@ attribute, Ninject will throw a @NotSupportedException@.
+# If no constructors have an @[Inject]@ attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
+# If no constructors are defined, Ninject will select the default parameterless constructor.
