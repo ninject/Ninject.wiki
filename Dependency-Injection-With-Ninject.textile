@@ -6,7 +6,7 @@ When asked to instantiate an object Ninject will look at the constructors and tr
 # If no constructors has the [Inject] attribute then Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # Otherwise, if no constructors are defined, Ninject will select the default parameterless constructor.
 
-What this means is that in the vast majority of cases you need to do very little in order for Ninject to be able to instantiate your objects.  The one big exception is when the parameter being injected is specified as an interface, in that case we need to let Ninject which concrete type to inject to satisfy the interface.
+What this means is that in the vast majority of cases you need to do very little in order for Ninject to be able to instantiate your objects.  The one big exception is when the parameter being injected is specified as an interface, in that case we need to let Ninject know which concrete type to inject to satisfy the interface.
 
 bc. class Samurai {
   private IWeapon _weapon;
