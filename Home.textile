@@ -1,6 +1,6 @@
 Ninject is a lightweight dependency injection framework for .NET applications. It helps you split your application into a collection of loosely-coupled, highly-cohesive pieces, and then glue them back together in a flexible manner. By using Ninject to support your software's architecture, your code will become easier to write, reuse, test, and modify.
 
-*Note: This is the current version of Ninject, which is a ground-up rewrite of "Ninject 1.x":http://github.com/enkari/ninject1. It relies heavily on LINQ, so if you're not targeting the .NET Framework 3.5 or higher (or equivalent Silverlight/Compact versions), you'll need to use the 1.x version of Ninject.*
+*Note: This is the current version of Ninject, which is a ground-up rewrite of "Ninject 1":http://github.com/enkari/ninject1. It relies heavily on LINQ, so if you're not targeting the .NET Framework 3.5 or higher (or equivalent Silverlight/Compact versions), you'll need to use version 1 of Ninject.*
 
 Ninject is:
 
@@ -12,4 +12,4 @@ Ninject is:
 # *Stealthy.* Ninject will not invade your code. You can easily isolate the dependency on Ninject to a single assembly in your project.
 # *Powerful.* Ninject includes many advanced features. For example, Ninject is the first dependency injector to support contextual binding, in which a different concrete implementation of a service may be injected depending on the context in which it is requested.
 
-Continue reading: [[Why Use Ninject?]]
+This documentation is still under construction; please bear with us as we migrate the Ninject 1 docs over. In the meantime, you can read about the [[changes in Ninject 2]].
