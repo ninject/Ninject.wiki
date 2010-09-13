@@ -12,7 +12,7 @@ bc. Bind<IWeapon>().ToProvider(new SwordProvider());
 
 Providers just need to implement the @IProvider@ interface (in @Ninject.Activation@):
 
-bc.public interface IProvider
+bc. public interface IProvider
 {
     Type Type { get; }
     object Create(IContext context);
