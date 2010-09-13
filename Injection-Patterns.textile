@@ -1,0 +1,58 @@
+Ninject supports three patterns for injection, which are listed here. Each kind of injection has its own benefits and detriments, and you may find each to be useful in different circumstances.
+
+h2. Constructor Injection
+
+The first (and arguably best) type is constructor injection. When activating an instance of a type Ninject will choose one of the types contructors by applying the following rules in order. 
+
+# If a constructor has an @[Inject]@ attribute, it is used.
+# If no constructors have an @[Inject]@ attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
+# If no constructors are defined, Ninject will select the default parameterless constructor.
+
+bc. class Samurai {
+  private readonly IWeapon _weapon;
+  [Inject]
+  public Samurai(IWeapon weapon) {
+    _weapon = weapon;
+  }
+  public void Attack(string target) {
+    _weapon.Hit(target);
+  }
+}
+
+When in doubt, use constructor injection, because it lets you inject multiple dependencies at once, and add the @readonly@ keyword to the fields that hold the injected values. (Using @readonly@ is a matter of taste, and is entirely up to you. Ninject doesn't mind either way.)
+
+An important note! You can only have one constructor of your type marked with an @[Inject]@ attribute. If you put an @[Inject]@ attribute on more than one constructor, Ninject will throw a @NotSupportedException@ the first time an instance of the type is requested.
+
+It is important to note that the @[Inject]@ attribute can be left off completely. This means that the majority of your code doesn't need to be aware of Ninject and won't need to reference the Ninject namespace/libraries. This is also extremely useful if you don't have access to the source code of a class but you still want to inject dependencies into it.
+
+h2. Property Injection
+
+Here's an example of our same @Samurai@ class using property injection. For a property to be injected it must be annotated with @[Inject]@. Unlike constructor injection, you can have multiple properties decorated with an @[Inject]@ attribute.
+
+*Be careful!* The order of property injection is not deterministic, meaning there is no way to tell in which order Ninject will inject their values in. (However, you can also request notification when all injections are complete by implementing either the the @IInitializable@ or the @IStartable@ interface, discussed later.)
+
+bc. class Samurai {
+  [Inject]
+  public IWeapon Weapon {  get; set; }
+
+  public void Attack(string target) {
+     Weapon.Hit(target);
+  }
+}
+
+h2. Method Injection
+
+Here's method injection. As with constructor injection, you can also inject multiple values at once via the same method. You can also have multiple methods decorated with the @[Inject]@ attribute. They will all be called, but as with property injection, there is no guarantee on which order they will receive their injections.
+
+bc. class Samurai {
+  private IWeapon _weapon;
+  [Inject]
+  public void Arm(IWeapon weapon) {
+    _weapon = weapon;
+  }
+  public void Attack(string target) {
+    _weapon.Hit(target);
+  }
+}
+
+Continue reading: [[Activation Behaviors]]
