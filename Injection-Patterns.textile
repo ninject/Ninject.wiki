@@ -34,7 +34,6 @@ Here's an example of our same @Samurai@ class using property injection. For a pr
 bc. class Samurai {
   [Inject]
   public IWeapon Weapon {  get; set; }
-
   public void Attack(string target) {
      Weapon.Hit(target);
   }
