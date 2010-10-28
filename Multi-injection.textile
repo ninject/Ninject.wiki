@@ -26,7 +26,6 @@ Here we have the Samurai class. You can see that its constructor takes an array 
 bc. public class Samurai
 {
     private IEnumerable<IWeapon> renderers;
-
     public Samurai(params IWeapon[] r)
     {
         renderers = r;
