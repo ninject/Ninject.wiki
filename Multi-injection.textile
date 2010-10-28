@@ -59,10 +59,10 @@ bc. class Program
     {
         Ninject.Modules.INinjectModule module = new TestModule();
         Ninject.IKernel kernel = new StandardKernel(module);
-
+        //
         Samurai sam = kernel.Get<Samurai>();
         sam.Attack("your enemy");
-
+        //
         Console.ReadKey(true);
     }
 }
