@@ -1,0 +1,69 @@
+Ninject allows you inject multiple objects bound to a particular type or interface. For example, if we have our IWeapon interface, and two implementations, Sword and Dagger:
+
+bc. public interface IWeapon
+{
+    string Hit(string target);
+}
+
+bc. public class Sword : IWeapon
+{
+    public string Hit(string target)
+    {
+        return "Slice " + target + " in half\n";
+    }
+}
+
+bc. public class Dagger : IWeapon
+{
+    public string Hit(string target)
+    {
+        return "Stab " + target + " to death\n";
+    }
+}
+
+Here we have the Samurai class. You can see that its constructor takes an array of IWeapon.
+
+bc. public class Samurai
+{
+    private IEnumerable<IWeapon> renderers;
+
+    public Samurai(params IWeapon[] r)
+    {
+        renderers = r;
+    }
+    public void Attack(string target)
+    {
+        foreach (IWeapon r in renderers)
+        {
+            Console.Write(r.Hit(target));
+        }
+    }
+}
+
+We can create bindings from the IWeapon interface to the Sword and Dagger types. The binding of Samurai to itself is there because we want to use the Kernel to get an instance of the Samurai class in our program, so that we can see Ninject automatically providing the dependencies in its constructor.
+
+bc. class TestModule : Ninject.Modules.NinjectModule
+{
+    public override void Load()
+    {
+        Bind<IWeapon>().To<Sword>();
+        Bind<IWeapon>().To<Dagger>();
+        Bind<Samurai>().To<Samurai>();
+    }
+}
+
+Finally, a kernel is created with the module we defined above. We ask Ninject for an instance of a Samurai. Now, when you ask the Samurai to attack, you will see it has been given an array of all the Types bound to IWeapon.
+
+bc. class Program
+{
+    static void Main(string[] args)
+    {
+        Ninject.Modules.INinjectModule module = new TestModule();
+        Ninject.IKernel kernel = new StandardKernel(module);
+
+        Samurai sam = kernel.Get<Samurai>();
+        sam.Attack("your enemy");
+
+        Console.ReadKey(true);
+    }
+}
