@@ -16,7 +16,7 @@ h2. Patterns of Use
 
 * [[Injection Patterns]]
     * [[Object Scopes]]
-    * [[Activation Behaviours]]
+    * [[Activation Behaviors]]
     * [[Multi injection]]
 
 h3. Details
