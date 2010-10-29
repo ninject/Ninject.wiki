@@ -1,15 +1,19 @@
 h1. Ninject Wiki Contents
+
 Return to the [[Home]] page
 
 h2. Background
+
 *[[Why Use Ninject?]]
 *[[changes in Ninject 2]]
 
 h2. Introduction to Dependency Injection
+
 *[[Dependency Injection By Hand]]
 *[[Dependency Injection With Ninject]]
 
 h3. Patterns of Use
+
 *[[Injection Patterns]]
 	*[[Object Scopes]]
 	*[[Activation Behaviours]]
