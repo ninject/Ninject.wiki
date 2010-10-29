@@ -12,7 +12,7 @@ h2. Introduction to Dependency Injection
 *[[Dependency Injection By Hand]]
 *[[Dependency Injection With Ninject]]
 
-h3. Patterns of Use
+h2. Patterns of Use
 
 *[[Injection Patterns]]
 	*[[Object Scopes]]
