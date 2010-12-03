@@ -69,7 +69,7 @@ bc. class Samurai {
   }
 }
 
-Then, to arm our warrior, we can inject the @Sword@ via the @Samurai@'s constructor. This is an example of dependency injection (specifically, _constructor injection_). Let's create another weapon that our @Samurai@ could use:
+Then, to arm our warrior, we can inject the @Sword@ via the @Samurai@ 's constructor. This is an example of dependency injection (specifically, _constructor injection_). Let's create another weapon that our @Samurai@ could use:
 
 bc. class Shuriken : IWeapon {
   public void Hit(string target) {
