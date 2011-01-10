@@ -30,4 +30,42 @@ You can also easily define you own scopes using the @.InScope(object o)@ method.
 
 <b>TODO add a description of how object scoping works and how to create custom scopes.</b>
 
+Here's a simple test demonstrating how a custom scope works:
+
+bc. public class TestObject{}
+
+bc. public class ScopeObject
+{
+  public static ScopeObject Current {get; set;}
+}
+
+bc. class NinjectCustomScopeTest
+{
+  [Test]
+  public void Test()
+  {
+    var kernel = new StandardKernel();
+    kernel.Bind<TestObject>().ToSelf().InScope( x => ScopeObject.Current );
+    // two scopes
+    var scopeA = new ScopeObject();
+    var scopeB = new ScopeObject();
+    // set current to scope A and get two test objects
+    ScopeObject.Current = scopeA;
+    var testA1 = kernel.Get<TestObject>();
+    var testA2 = kernel.Get<TestObject>();
+    // both test objects should be the same isntance
+    Assert.That( testA2, Is.EqualTo( testA1 ) );
+    // set the scope to B a get another test object
+    ScopeObject.Current = scopeB;
+    var testB = kernel.Get<TestObject>();
+    // the test object instance from scope B should not be the same test object from scope A
+    Assert.That( testB, Is.Not.EqualTo( testA1 ) );
+    // set the scope back to A
+    ScopeObject.Current = scopeA;
+    var testA3 = kernel.Get<TestObject>();
+    // the test object from scope A should be the same instance as the previous two test objects from scope A
+    Assert.That( testA3, Is.EqualTo( testA1 ) );
+  }
+}
+
 Continue reading: [[Modules and the Kernel]]
