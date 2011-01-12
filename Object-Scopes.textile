@@ -46,24 +46,24 @@ bc. class NinjectCustomScopeTest
   {
     var kernel = new StandardKernel();
     kernel.Bind<TestObject>().ToSelf().InScope( x => ScopeObject.Current );
-    // two scopes
+    ⁠
     var scopeA = new ScopeObject();
     var scopeB = new ScopeObject();
-    // set current to scope A and get two test objects
+   ⁠
     ScopeObject.Current = scopeA;
     var testA1 = kernel.Get<TestObject>();
     var testA2 = kernel.Get<TestObject>();
-    // both test objects should be the same isntance
+    ⁠
     Assert.That( testA2, Is.EqualTo( testA1 ) );
-    // set the scope to B a get another test object
+   ⁠
     ScopeObject.Current = scopeB;
     var testB = kernel.Get<TestObject>();
-    // the test object instance from scope B should not be the same test object from scope A
+    ⁠
     Assert.That( testB, Is.Not.EqualTo( testA1 ) );
-    // set the scope back to A
+   ⁠
     ScopeObject.Current = scopeA;
     var testA3 = kernel.Get<TestObject>();
-    // the test object from scope A should be the same instance as the previous two test objects from scope A
+    ⁠
     Assert.That( testA3, Is.EqualTo( testA1 ) );
   }
 }
