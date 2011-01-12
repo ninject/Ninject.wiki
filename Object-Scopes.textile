@@ -39,7 +39,7 @@ bc. public class ScopeObject
   public static ScopeObject Current {get; set;}
 }
 
-bc. class NinjectCustomScopeTest
+bc. public class NinjectCustomScopeTest
 {
   [Test]
   public void Test()
