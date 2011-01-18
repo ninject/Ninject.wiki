@@ -26,6 +26,7 @@ An important note! You can only have one constructor of your type marked with an
 It is important to note that the @[Inject]@ attribute can be left off completely. This means that the majority of your code doesn't need to be aware of Ninject and won't need to reference the Ninject namespace/libraries. This is also extremely useful if you don't have access to the source code of a class but you still want to inject dependencies into it.
 
 h2. Field Injection
+
 Field Injection is a bad practice, and has been cut for minimization. There is no field injection in NInject2.
 
 h2. Property Injection
