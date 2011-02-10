@@ -29,7 +29,7 @@ The structure of instance re-use has been completely revamped in Ninject 2, whic
 | One-Per-Thread | @Bind<A>().To<B>().Using<OnePerThreadBehavior>()@ | @Bind<A>().To<B>().InThreadScope()@ |
 | One-Per-Request | @Bind<A>().To<B>().Using<OnePerRequestBehavior>()@ | @Bind<A>().To<B>().InRequestScope()@ |
 
-*One caveat:* Since this system relies on the garbage collector to deactivate and release activated instances, this can cause memory bloat in some scenarios, particularly for request-bound instances. Because of this, we also supply a @OnePerRequestModule@, an HTTP module that you can load into your ASP.NET application which will deterministically collect cached instances synchronously during the teardown phase of the relevant request processing lifecycle. The Ninject.Web extension automatically hooks this in for you. There's work in progress to extend this capability to custom scopes such as (in WCF) @InScope( ()=> OperationContext.Current)@, i.e., any context where the @OnePerRequestModule@'s automatic @HttpContext.Current@-scoped cleanup will not be sufficient. 
+*One caveat:* Since this system relies on the garbage collector to deactivate and release activated instances, this can cause memory bloat in some scenarios, particularly for request-bound instances. Because of this, we also supply a @OnePerRequestModule@, an HTTP module that you can load into your ASP.NET application which will deterministically collect cached instances synchronously during the teardown phase of the relevant request processing lifecycle. The Ninject.Web extension automatically hooks this in for you. There's work in progress to extend this capability to custom scopes such as (in WCF) @InScope( ()=> OperationContext.Current)@, i.e., any context where the @OnePerRequestModule@ automatic @HttpContext.Current@-scoped cleanup will not be sufficient. 
 
 h2. New constructor selection semantics
 
@@ -42,6 +42,6 @@ h2. Other API Changes
 # @IModule@ has been replaced with @INinjectModule@
 # @StandardModule@ has been replaced with @NinjectModule@
 # There is no more @InlineModule@, you can bind directly against the kernel.
-# @Ninject.Core@ namespace no longer exists. 
-# @Get<T>@ calls are implemented as extension methods.
+# The @Ninject.Core@ namespace no longer exists. 
+# @Get<T>@ calls are now implemented as extension methods.
 # Extensions are now broken out into their own projects rather than bundled into the core.
