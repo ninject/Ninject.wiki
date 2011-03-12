@@ -1,14 +1,8 @@
 Rather than spending time doing the "busy work" of creating and connecting your objects (and reworking the boilerplate whenever you change interdependencies between your components), you just get Ninject to figure it out for you.
 
-h2. How Ninject picks the constructor to use for your services
+When asked to instantiate an object, Ninject will look at the type's available public constructors and picks the one with the most parameters it knows how to resolve -- or the parameterless one if there aren't any suitable ones (there's an attribute that can be influence it's selection - see "Constructor injection":https://github.com/ninject/ninject/wiki/Injection-Patterns for the nitty gritty).
 
-When asked to instantiate an object, Ninject will look at the type's available constructors and pick the most appropriate one based on the following criteria:
-
-# If a constructor has an @[Inject]@ attribute, then that constructor is used. If multiple constructors have an @[Inject]@ attribute, Ninject will throw a @NotSupportedException@.
-# If no constructors have a @[Inject]@ attribute then Ninject will select the one with the most parameters that Ninject understands how to resolve.
-# Otherwise, if no constructors are defined, Ninject will select the default parameterless constructor.
-
-What this means is that in the vast majority of cases you need to do very little to the _service classes_ you want to resolve and have dependencies injected into in order for Ninject to be able to instantiate your objects; you normally don't change your classes or have any need to reference Ninject classes or namespaces.
+What this means is that in the vast majority of cases you need to do little if anything to the _service classes_ you want to resolve and have dependencies injected into in order for Ninject to be able to instantiate your objects; you normally don't change your classes or have any need to reference Ninject classes, attributes or namespaces.
 
 h2. How Ninject decides what types to use for type and interface/abstract dependencies -- _type bindings_
 
@@ -43,7 +37,7 @@ This binding means that whenever Ninject encounters a dependency on @IWeapon@, i
 
 The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like InteliSense and code completion).
 
-h3. Skippingthe type binding bit -- *Implicit self-binding* of concrete types
+h3. Skipping the type binding bit -- *Implicit self-binding* of concrete types
 
 TDD and interface-based programming styles often mean you're generally most commonly depending on interfaces. However, if the type you're resolving is a concrete type (like @Samurai@ above), Ninject will automatically create a default association via a mechanism called _implicit self binding_. It's as if there's a registration like this:
 
