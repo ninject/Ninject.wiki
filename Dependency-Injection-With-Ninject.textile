@@ -10,11 +10,9 @@ What this means is that in the vast majority of cases you need to do very little
 
 bc. class Samurai {
   readonly IWeapon _weapon;
-
   public Samurai(IWeapon weapon) {
     _weapon = weapon;
   }
-
   public void Attack(string target) {
     _weapon.Hit(target);
   }
