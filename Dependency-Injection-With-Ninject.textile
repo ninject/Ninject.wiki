@@ -49,7 +49,7 @@ TDD and interface-based programming styles often mean you're generally most comm
 
 bc. Bind<Samurai>().To<Samurai>();
 
-for every concrete type you ever try to resolve. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work (though there are a variety of "Ninject extensions":http://ninject.org/extensions available that allow one to plug in "Convention over Configuration":http://msdn.microsoft.com/en-us/magazine/dd419655.aspx based policies). Or, as with most things in Ninject, you can plug in your own strategy if you have specific requirements.
+for every concrete type you ever try to resolve. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work (though there are a variety of "Ninject extensions":http://ninject.org/extensions available that e.g., allow one to plug in "Convention over Configuration":http://msdn.microsoft.com/en-us/magazine/dd419655.aspx based policies). Or... as with most things in Ninject, you can plug in your own strategy if you have specific requirements (but that customizability isn't in your face until you need it).
 
 Implicit self-bindings are generated in the default *Scope* (we'll discuss that shortly). If necessary, you can override that by adding a binding of your own of the form:
 
@@ -61,6 +61,6 @@ You can also have multiple bindings for a given service type, controlled by cond
 
 h3. Registering more than one type binding for a service -- plugin models
 
-In some cases, you want your service to get a list of *n* related dependencies rather than just one. This is accomplished by performing 0..n type bindings and then having your service type take a parameter of type @T[]@, @List<T>@ or @Enumerable<T>@
+In some cases, you want your service to get a list of *n* related dependencies rather than just one. This is accomplished by performing *0..n* type bindings and then having your service type take a parameter of type @T[]@, @List<T>@ or @Enumerable<T>@
 
 Continue reading: [[Injection Patterns]]
