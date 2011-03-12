@@ -12,7 +12,7 @@ What this means is that in the vast majority of cases you need to do very little
 
 h2. How Ninject decides what types to use for type and interface/abstract dependencies -- _type bindings_
 
-The most common thing you need to do is when the parameter being injected is specified as an interface - in that case we need to let Ninject know which concrete type to use to satisfy the interface.
+The most common thing you need to do is when the parameter being injected is specified as an interface - in that case we need to let Ninject know which concrete type to use to satisfy the interface. So if we have a service class as follows:-
 
 bc. class Samurai {
   readonly IWeapon _weapon;
@@ -23,6 +23,8 @@ bc. class Samurai {
     _weapon.Hit(target);
   }
 }
+
+and we want to grab one like this:-
 
 bc. IKernel kernel = new StandardKernel();
 var samurai = kernel.Get<Samurai>();
@@ -41,24 +43,24 @@ This binding means that whenever Ninject encounters a dependency on @IWeapon@, i
 
 The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like InteliSense and code completion).
 
-h3. Implicit binding of concrete types
+h3. Skippingthe type binding bit -- *Implicit self-binding* of concrete types
 
-TDD and interface-based programming styles often mean you're generally mos commonly depending on interfaces. However, if the type you're resolving is a concrete type (like @Samurai@ above), Ninject will automatically create a default association via a mechanism called _implicit self binding_ (we'll talk about the default lifetime - Transient - that applies shortly). It's as if there's a registration like this:
+TDD and interface-based programming styles often mean you're generally most commonly depending on interfaces. However, if the type you're resolving is a concrete type (like @Samurai@ above), Ninject will automatically create a default association via a mechanism called _implicit self binding_. It's as if there's a registration like this:
 
-bc. Bind<ConcreteType>().ToSelf(); // shorthand version of Bind<ConcreteType>().To<ConcreteType>().InTransientScope();
+bc. Bind<Samurai>().To<Samurai>();
 
-for every concrete type you ever need to resolve. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work.
+for every concrete type you ever try to resolve. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work (though there are a variety of "Ninject extensions":http://ninject.org/extensions available that allow one to plug in "Convention over Configuration":http://msdn.microsoft.com/en-us/magazine/dd419655.aspx based policies). Or, as with most things in Ninject, you can plug in your own strategy if you have specific requirements.
 
-We'll cover why you might want to register such a binding or use the @ToSelf@ shortcut shortly .
+Implicit self-bindings are generated in the default *Scope* (we'll discuss that shortly). If necessary, you can override that by adding a binding of your own of the form:
+
+bc. Bind<Samurai>().ToSelf().// TODO add your rule overrides at the end, e.g. .InSingletonScope();
+
+h3. Registering more than one type binding for a service -- _contextual binding_
 
 You can also have multiple bindings for a given service type, controlled by conditions that examine the context in which the instance is being resolved. This is the contextual binding system mentioned earlier, and is the key to unlocking the full power of Ninject. Don't worry, it's discussed in excruciating detail later. :-)
 
+h3. Registering more than one type binding for a service -- plugin models
+
+In some cases, you want your service to get a list of *n* related dependencies rather than just one. This is accomplished by performing 0..n type bindings and then having your service type take a parameter of type @T[]@, @List<T>@ or @Enumerable<T>@
+
 Continue reading: [[Injection Patterns]]
-
-***
-(*will be moved to specific section later on - self binding is just confusing and is typically only useful when overriding the defaults*)
-There are other kinds of bindings too. Some of them are more advanced, and will be covered later. Of note is a _self-binding_. You can use the same type as both the service and the implementation. For example, the following line binds the @Samurai@ type to itself:
-
-bc. Bind<Samurai>().ToSelf();
-
-Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work. Also, if you request an instance of a type that can be self-bound, and there are no bindings defined for the type, Ninject will automatically create an implicit self-binding. It's up to you whether you want to define your bindings explicitly, or let Ninject figure it out.
