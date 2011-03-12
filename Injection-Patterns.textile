@@ -1,15 +1,15 @@
-Ninject supports three patterns for injection, which are listed here. Each kind of injection has its own benefits and detriments, and you may find each to be useful in different circumstances.
+Ninject supports three patterns for injection, which are listed here. Each form of injection has its own benefits and detriments, and you may find each to be useful in different circumstances.
 
 h2. Constructor Injection
 
-The first (and arguably best) type is constructor injection. When activating an instance of a type Ninject will choose one of the types contructors by applying the following rules in order. 
+The first (and arguably best) type is constructor injection. When activating an instance of a type Ninject will choose one of the type's constructors by applying the following rules in order:-
 
 # If a constructor has an @[Inject]@ attribute, it is used.
 # If no constructors have an @[Inject]@ attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # If no constructors are defined, Ninject will select the default parameterless constructor.
 
 bc. class Samurai {
-  private readonly IWeapon _weapon;
+  readonly IWeapon _weapon;
   [Inject]
   public Samurai(IWeapon weapon) {
     _weapon = weapon;
@@ -19,15 +19,15 @@ bc. class Samurai {
   }
 }
 
-When in doubt, use constructor injection, because it lets you inject multiple dependencies at once, and add the @readonly@ keyword to the fields that hold the injected values. (Using @readonly@ is a matter of taste, and is entirely up to you. Ninject doesn't mind either way.)
+When in doubt, use constructor injection, because it lets you inject multiple dependencies at once, (Convention is to use the @readonly@ modifier on the backing fields as it's more correct and makes mutable state fields standout from dependency fields, but that's a matter of taste -- Ninject doesn't mind either way.)
 
-An important note! You can only have one constructor of your type marked with an @[Inject]@ attribute. If you put an @[Inject]@ attribute on more than one constructor, Ninject will throw a @NotSupportedException@ the first time an instance of the type is requested.
+An important note! You can only have one constructor of your type marked with an @[Inject]@ attribute. If you put an @[Inject]@ attribute on more than one constructor, Ninject will throw a @NotSupportedException@ when resolution of an instance of the type is requested.
 
-It is important to note that the @[Inject]@ attribute can be left off completely. This means that the majority of your code doesn't need to be aware of Ninject and won't need to reference the Ninject namespace/libraries. This is also extremely useful if you don't have access to the source code of a class but you still want to inject dependencies into it.
+It is important to note that the @[Inject]@ attribute can be left off completely. This means that the majority of your code doesn't need to be aware of Ninject and won't need to reference the Ninject namespace/libraries. This is also extremely useful if you don't have access to the source code of a class but you still want to inject dependencies into it. (One can tell Ninject to look for any custom marker attribute of your choice i.e., something other than [Inject] by having the @Kernel@ be passed a @NinjectSettings@ with a different @InjectAttribute@.) 
 
 h2. Field Injection
 
-Field Injection is a bad practice, and has been cut for minimization. There is no field injection in NInject2.
+Field Injection is a bad practice, and got  cut for minimization as part of the rewrite between v1 and v2. There is no field injection in NInject v2.
 
 h2. Property Injection
 
