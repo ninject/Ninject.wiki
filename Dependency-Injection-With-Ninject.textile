@@ -1,12 +1,18 @@
-Rather than spending time doing the "busy work" of creating and connecting your objects, you just ask Ninject to figure it out for you.
+Rather than spending time doing the "busy work" of creating and connecting your objects (and reworking the boilerplate whenever you change interdependencies between your components), you just get Ninject to figure it out for you.
 
-When asked to instantiate an object Ninject will look at the constructors and try to choose one based on the following criteria:
+h2. How Ninject picks the constructor to use for your services
+
+When asked to instantiate an object, Ninject will look at the type's available constructors and pick the most appropriate one based on the following criteria:
 
 # If a constructor has an @[Inject]@ attribute, then that constructor is used. If multiple constructors have an @[Inject]@ attribute, Ninject will throw a @NotSupportedException@.
 # If no constructors have a @[Inject]@ attribute then Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # Otherwise, if no constructors are defined, Ninject will select the default parameterless constructor.
 
-What this means is that in the vast majority of cases you need to do very little in order for Ninject to be able to instantiate your objects; you normally don't even change your classes or have any need to reference Ninject classes or namespaces. The one big exception is when the parameter being injected is specified as an interface, in that case we need to let Ninject know which concrete type to use to satisfy the interface.
+What this means is that in the vast majority of cases you need to do very little to the _service classes_ you want to resolve and have dependencies injected into in order for Ninject to be able to instantiate your objects; you normally don't change your classes or have any need to reference Ninject classes or namespaces.
+
+h2. How Ninject decides what types to use for type and interface/abstract dependencies -- _type bindings_
+
+The most common thing you need to do is when the parameter being injected is specified as an interface - in that case we need to let Ninject know which concrete type to use to satisfy the interface.
 
 bc. class Samurai {
   readonly IWeapon _weapon;
@@ -33,16 +39,19 @@ bc. Bind(typeof(IWeapon)).To(typeof(Sword));
 
 This binding means that whenever Ninject encounters a dependency on @IWeapon@, it will resolve an instance of @Sword@ and inject it. This dependency resolution process is a recursive one; that is, if @Sword@ has any dependencies of its own, they will also be resolved before the constructor of @Samurai@ is called. (Also, if the dependencies of @Sword@ have dependencies as well, they will be resolved in turn, and so on.) In this way, Ninject can wire up an entire graph of objects for you, with minimal work on your end. You just need to set up the path, and Ninject will follow it.
 
-The concept of type bindings is common in dependency injection containers and frameworks. However, most of the existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like IntelliSense and code completion).
+The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like InteliSense and code completion).
 
-TDD and interface-based programming normally menas you're resolving interfaces. However, if the type you're resolving is a concrete type (like @Samurai@ above), Ninject will automatically create a default binding that means that every time such a type is resolved, a new one is generated according to the normal rules. It's as if there's a:
+h3. Implicit binding of concrete types
 
-bc. Bind<ConcreteType>().To<ConcreteType>().InTransientScope();
-// Shorter way of expressing the same implicit default binding:-
-// Bind<ConcreteType>().ToSelf(); 
+TDD and interface-based programming styles often mean you're generally mos commonly depending on interfaces. However, if the type you're resolving is a concrete type (like @Samurai@ above), Ninject will automatically create a default association via a mechanism called _implicit self binding_ (we'll talk about the default lifetime - Transient - that applies shortly). It's as if there's a registration like this:
 
-for every concrete type you'll ever need. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work. We'll cover why you might want to register such a binding or use the @ToSelf@ shortcut shortly 
-You can also have multiple bindings for one service type, controlled by conditions that examine the context in which the instance is being resolved. This is the contextual binding system mentioned earlier, and is the key to unlocking the full power of Ninject. Don't worry, it's discussed in excruciating detail later. :-)
+bc. Bind<ConcreteType>().ToSelf(); // shorthand version of Bind<ConcreteType>().To<ConcreteType>().InTransientScope();
+
+for every concrete type you ever need to resolve. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work.
+
+We'll cover why you might want to register such a binding or use the @ToSelf@ shortcut shortly .
+
+You can also have multiple bindings for a given service type, controlled by conditions that examine the context in which the instance is being resolved. This is the contextual binding system mentioned earlier, and is the key to unlocking the full power of Ninject. Don't worry, it's discussed in excruciating detail later. :-)
 
 Continue reading: [[Injection Patterns]]
 
