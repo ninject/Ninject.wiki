@@ -22,9 +22,13 @@ h2. Dependency Injection walkthrough
 
 h2. Missing pages
 
+It's a wiki, contributions are welcome...
+
 * TODO document Open Generics support
 * TODO Describe @Func@ support
 * TODO Link to MVC3 articles and rest of Remo Gloor's stuff
 * TODO Provide map on each page
+* TODO Log4net contextual example
+* TODO talk about disposal and/or how to use that with UnitOfWork stuff like NHibernate
 * Nuget walkthrough
 * Source layout and reading the tests instructions
