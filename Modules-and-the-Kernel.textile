@@ -13,7 +13,7 @@ h2. The Kernel
 
 Once you create modules, you load them into a container called the kernel. As the name suggests, the kernel is the core of your application. To request an instance of a type from Ninject, you call the @Get()@ extension method.
 
-(A number of extension methods that can be called against the kernel are contained in @Ninject.ResolutionExtensions@, if you are @using  Ninject;@ then you'll see these method available to call on the kernel).
+(A number of extension methods that can be called against the kernel are contained in the extension class @Ninject.ResolutionExtensions@, if you are @using  Ninject;@ then you'll see these method available to call on the kernel).
 
 This example illustrates how to create a kernel, and activate and use an instance of the @Samurai@ type:
 
@@ -69,14 +69,14 @@ This will result in our @Samurai@ being armed with a @Shuriken@, causing the out
 
 h2. Dynamic Module Loading
 
-The static class @Ninject.ModuleLoadExtensions@ contains a number of @IKernel@ extension methods that instruct Ninject to dynamically find and load modules.
+The extension class @Ninject.ModuleLoadExtensions@ contains a number of @IKernel@ extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from it's slot-in subsystems.
 
 bc. kernel.Load("*.dll");
 
-This call will cause Ninject to search all DLLs in the current directory and load any public INinjectModule classes it finds.  The modules should be public and have a no-args constructor.
+This call will cause Ninject to search all DLLs in the current directory and load any _public_ INinjectModule classes it finds. The modules need to have a public parameterless constructor.
 
 bc. kernel.Load(AppDomain.CurrentDomain.GetAssemblies());
 
-This method takes a list of @Assembly@ to load, in this example it searches all of the assemblies loaded in the current AppDomain.
+This method takes a list of @Assembly@ to load, in this example it searches all of the assemblies already loaded in the current AppDomain's standard load context.
 
 Continue reading: [[Providers, Factory Methods and the Activation Context]]
