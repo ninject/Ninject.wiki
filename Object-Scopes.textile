@@ -22,13 +22,11 @@ There are four built-in scopes available in Ninject:
 | Transient | @.InTransientScope()@ | A new instance of the type will be created each time one is requested. (This is the default scope) |
 | Singleton | @.InSingletonScope()@ | Only a single instance of the type will be created, and the same instance will be returned for each subsequent request. |
 | Thread | @.InThreadScope()@ | One instance of the type will be created per thread. |
-| Request | @.InRequestScope()@ | One instance of the type will be created per web request, and will be destroyed when the request ends. |
+| Request | @.InRequestScope()@ | One instance of the type will be created per web request, and will be destroyed when the request ends. __Note that this does not apply to WCF as of Ninject v2.2 unless you've explicitly wired up your WCF hosting to work under your @HttpRequest@ context__|
 
-If no scope is specified, by default, the @StandardKernel@ will use the _transient_ scope
+If no scope is specified, by default, the @StandardKernel@ will use the _Transient_ scope. This default scoping also applies to "implicit self bindings of concrete types":https://github.com/ninject/ninject/wiki/Dependency-Injection-With-Ninject
 
-You can also easily define you own scopes using the @.InScope(object o)@ method.
-
-<b>TODO add a description of how object scoping works and how to create custom scopes.</b>
+You can also easily define you own scopes using the @.InScope(Func<object> o)@ method. Note that the releasing of instances is subject to the "implications of the Cache and Collect system described here":https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2
 
 Here's a simple test demonstrating how a custom scope works:
 
@@ -39,31 +37,31 @@ bc. public class ScopeObject
   public static ScopeObject Current {get; set;}
 }
 
-bc. public class NinjectCustomScopeTest
+bc.. public class NinjectCustomScopeTest
 {
   [Test]
   public void Test()
   {
     var kernel = new StandardKernel();
     kernel.Bind<TestObject>().ToSelf().InScope( x => ScopeObject.Current );
-    ⁠
+    
     var scopeA = new ScopeObject();
     var scopeB = new ScopeObject();
-   ⁠
+   
     ScopeObject.Current = scopeA;
     var testA1 = kernel.Get<TestObject>();
     var testA2 = kernel.Get<TestObject>();
-    ⁠
+    
     Assert.That( testA2, Is.EqualTo( testA1 ) );
-   ⁠
+   
     ScopeObject.Current = scopeB;
     var testB = kernel.Get<TestObject>();
-    ⁠
+    
     Assert.That( testB, Is.Not.EqualTo( testA1 ) );
-   ⁠
+   
     ScopeObject.Current = scopeA;
     var testA3 = kernel.Get<TestObject>();
-    ⁠
+    
     Assert.That( testA3, Is.EqualTo( testA1 ) );
   }
 }
