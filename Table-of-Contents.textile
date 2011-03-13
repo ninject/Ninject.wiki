@@ -16,6 +16,6 @@ h2. Dependency Injection walkthrough
 * [[Modules and the Kernel]]
 * [[Providers, Factory Methods and the Activation Context]]
 * __TO BE UPDATED TO V2__: [[The Activation Process]]
-* __TO BE UPDATED TO V2__: [[How Injection Works]]
+* [[How Injection Works]]
 * __TO BE UPDATED TO V2__: [[Contextual Binding]]
 * __TO BE UPDATED TO V2__: [[Conventions-Based Binding]] 
