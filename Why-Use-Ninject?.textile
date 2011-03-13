@@ -1,12 +1,10 @@
-<b>WIP: This page is in the process of being re-written to describe Ninject 2</b>
-
-Once you break your application into components, you have to glue them back together. _Dependency Injection_ frameworks solve this problem.  Rather than writing the wiring code by hand or depending on a bunch of XML to describe how the pieces fit together, Ninject uses a powerful fluent interface. This lets you get the most out of the sharpest tools in your arsenal: your compiler and your IDE.
+Once you break your application into components, you have to glue them back together. _Dependency Injection_ frameworks solve this problem. Rather than writing the wiring code by hand or depending on a bunch of XML to describe how the pieces fit together, Ninject uses a powerful fluent interface. This lets you get the most out of the sharpest tools in your arsenal: your compiler and your IDE.
 
 h2. Why another dependency injection framework?
 
-Although it's only recently become popular in .NET circles, there are already several dependency injection libraries available. Why did we bother to make another one?
+Ninject v1 wasn't the first .NET Dependency Injection container to the party. Ninject 2 wasn't completely backward compatible with v1. Why did we bother to make another one?
 
-First, the majority of other frameworks rely on XML configuration files to instruct the framework on how to wire up the components of your application. This has a few disadvantages:
+First, a number of other frameworks rely on XML configuration files to instruct the framework on how to wire up the components of your application. This has at least the following disadvantages:
 
 # Your configuration is much more complex and verbose, since you often have to write out the assembly-qualified type name for each of your types.
 # It's much easier to break your application through a simple typing mistake.
@@ -19,7 +17,7 @@ For example, if you want to indicate that whenever your code requests an instanc
 
 bc. Bind<IService>().To<ServiceImpl>();
 
-Second, most of the other frameworks are rather heavyweight, meaning you need to add several assembly dependencies to your project. For smaller projects, this can result in "framework bloat". Ninject aims to keep things simple and straightforward.
+Second, many of the other frameworks are rather heavyweight, meaning you need to add several assembly dependencies to your project and/or take dependencies on all sorts of framework assemblies which may or may not be present in your context (think Client Profile etc.). For smaller projects, this can result in "framework bloat". Ninject aims to keep things simple and straightforward.
 
 Third, Ninject introduces an extremely powerful and flexible form of binding called _contextual binding_. Rather than bind based on a string identifier, Ninject is aware of its environment, and can alter the implementation for a given service during activation. For example:
 
@@ -36,11 +34,27 @@ class ConsumerB {
   }
 }
 
-<b>TODO find an example that better demonstrates both the simplicity and power of ninject.</b>
-
 h2. Light-weight and highly modular framework
 
-Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 relies on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler.
+Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 relies on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core EXE is in the realm of 100K.
+
+h2. Taking out the thrash
+
+Ninject v2 broke backward compatibility with V1. This decision was not taken lightly. The good news is that a large number of antipatterns and cognitive load resulting from having many different ways to do things simply isn't present, making it easier to discover things without "reading a 200 page manual":http://stackoverflow.com/questions/871405/why-do-i-need-an-ioc-container-as-opposed-to-straightforward-di-code/871420#871420. 
+
+That means you get an API that lands you in the pit of success without looking through massive method lists.
+
+It means the source is 
+# tiny and short with no random stuff that nobody remembers the raison d' of anymore
+# beautifully consistent
+# covered in tests which serve as great examples when the documentation isn't helping you
+# a good example of a modern TDD'd codebase (the tests use "xUnit":http://xunit.codeplex.com)
+
+The current maintainers understand the size of installed base Ninject has and won't be making any rash choices that'll leave everyone with a big porting task. But, they're careful about what goes into Core and make sure that anything that isn't demonstrably long-term and core is an extension...
+
+h2. Many contributors
+
+While @Nate Kohari wrote and maintained the initial versions for a considerable length of time, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, respond quickly on the mailing list and the "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is followed and questions don't go long unanswered.
 
 h2. Extensions
 
@@ -55,5 +69,7 @@ With extensions comes great power...
 * "ninject.extensions.messagebroker":http://github.com/ninject/ninject.extensions.messagebroker
 * "ninject.extensions.weakeventmessagebroker":http://github.com/ninject/ninject.extensions.weakeventmessagebroker
 * "ninject.moq":http://github.com/ninject/ninject.moq
+
+"and more...":http://ninject.org/extensions
 
 Continue reading: [[Dependency Injection By Hand]]
