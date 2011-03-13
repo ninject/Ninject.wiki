@@ -71,4 +71,4 @@ bc. class Samurai {
 
 Method Injection suffers from similar negatives to those of Property Injection when compared to Constructor Injection - reliance on the mechanism can often easily sweep code smells that one shouldn't be ignoring under the carpet.
 
-Continue reading: [[Object Scopes]]
+Continue reading: [[Multi Injection]]
