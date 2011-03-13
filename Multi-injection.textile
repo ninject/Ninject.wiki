@@ -1,4 +1,4 @@
-Ninject allows you inject multiple objects bound to a particular type or interface. For example, if we have our IWeapon interface, and two implementations, Sword and Dagger:
+Ninject allows you inject multiple objects bound to a particular type or interface. For example, if we have our @IWeapon@ interface, and two implementations, @Sword@ and @Dagger@:
 
 bc. public interface IWeapon
 {
@@ -9,7 +9,7 @@ bc. public class Sword : IWeapon
 {
     public string Hit(string target)
     {
-        return "Slice " + target + " in half\n";
+        return "Slice " + target + " in half";
     }
 }
 
@@ -17,29 +17,25 @@ bc. public class Dagger : IWeapon
 {
     public string Hit(string target)
     {
-        return "Stab " + target + " to death\n";
+        return "Stab " + target + " to death";
     }
 }
 
-Here we have the Samurai class. You can see that its constructor takes an array of IWeapon.
+Here we have the @Samurai@ class. You can see that its constructor takes an array of @IWeapon@.
 
 bc. public class Samurai
 {
-    private IEnumerable<IWeapon> weapons;
-    public Samurai(IWeapon[] w)
-    {
-        weapons = w;
+    readonly IEnumerable<IWeapon> _allWeapons;
+    public Samurai(IWeapon[] allWeapons) {
+        _allWeapons = alWeapons;
     }
-    public void Attack(string target)
-    {
-        foreach (IWeapon weapon in weapons)
-        {
-            Console.Write(weapon.Hit(target));
-        }
+    public void Attack(string target) {
+        foreach (IWeapon weapon in _allWeapons)
+            Console.WriteLine(weapon.Hit(target));
     }
 }
 
-We can create bindings from the IWeapon interface to the Sword and Dagger types.
+We can create bindings from the @IWeapon@ interface to the @Sword@ and @Dagger@ types.
 
 bc. class TestModule : Ninject.Modules.NinjectModule
 {
@@ -50,18 +46,34 @@ bc. class TestModule : Ninject.Modules.NinjectModule
     }
 }
 
-Finally, a kernel is created with the module we defined above. We ask Ninject for an instance of a Samurai. Now, when you ask the Samurai to attack, you will see it has been given an array of all the Types bound to IWeapon.
+Finally, a kernel is created with the module we defined above. We ask Ninject for an instance of a @Samurai@. Now, when you ask the Samurai to attack, you will see it has been given an array of all the types bound to @IWeapon@.
 
-bc. class Program
+bc.. class Program
 {
-    static void Main(string[] args)
+    public static void Main()
     {
-        Ninject.Modules.INinjectModule module = new TestModule();
-        Ninject.IKernel kernel = new StandardKernel(module);
-        //
-        Samurai sam = kernel.Get<Samurai>();
-        sam.Attack("your enemy");
-        //
-        Console.ReadKey(true);
+        Ninject.IKernel kernel = new StandardKernel(new TestModule());
+        
+        var samurai = kernel.Get<Samurai>();
+        samurai.Attack("your enemy");
+    }
+}
+
+p. And you'll see:
+
+bc.  Stab your enemy to death
+Slice your enemy in half
+
+The kernel also exposes a @GetAll@ method which lets you generate the same output by doing:
+
+bc.. class Program
+{
+    public static void Main()
+    {
+        Ninject.IKernel kernel = new StandardKernel(new TestModule());
+        
+        IEnumerable<IWeapon> weapons = kernel.GetAll<IWeapon>();
+        foreach(var weapon in weapons)
+            weapon.Hit("the evildoers");
     }
 }
