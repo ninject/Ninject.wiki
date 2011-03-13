@@ -33,9 +33,9 @@ This binding means that whenever Ninject encounters a dependency on @IWeapon@, i
 
 The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like IntelliSense and code completion).
 
-h3. Using @Type@ instead of the generic methods
+h3. Using the overloads with @Type@ parameters instead of the generic methods
 
-If you prefer, there are equivalent overloads of the @Bind<T>()@ and @To<T>()@ methodsthat are not generic methods, which can be useful for automating bulk binding of items you are discovering or scanning from other sources, e.g., one could do the binding above as follows instead:-
+If you prefer, there are equivalent overloads of the @Bind<T>()@ and @To<T>()@ methods that are not generic methods, which can be useful for automating bulk binding of items you are discovering or scanning from other sources, e.g., one could do the binding above as follows instead:-
 
 bc. Bind(typeof(IWeapon)).To(typeof(Sword));
 
