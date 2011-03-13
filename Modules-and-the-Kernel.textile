@@ -5,7 +5,7 @@ With some dependency injection frameworks, your XML mapping files can quickly gr
 bc. public class WarriorModule : NinjectModule {
   public override void Load() {
     Bind<IWeapon>().To<Sword>();
-    Bind<Samurai>().ToSelf();
+    Bind<Samurai>().ToSelf().InSingletonScope();
   }
 }
 
