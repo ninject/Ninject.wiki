@@ -67,6 +67,6 @@ You can also have multiple bindings for a given service type, controlled by cond
 
 h3. Registering more than one type binding for a service -- plugin models
 
-In some cases, you want your service to get a list of *n* related dependencies rather than just one. This is accomplished by performing *0..n* type bindings and then having your service type take a parameter of type @T[]@, @List<T>@ or @Enumerable<T>@
+In some cases, you want your service to get a list of *n* related dependencies rather than just one. This is accomplished by performing *0..n* type bindings and then having your service type take a parameter of type @T[]@, @List<T>@ or @Enumerable<T>@. See [[Multi Injection]] for details.
 
 Continue reading: [[Injection Patterns]]
