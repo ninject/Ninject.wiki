@@ -1,6 +1,6 @@
 h2. Modules
 
-With many dependency injection frameworks, your XML mapping files can quickly grow large and difficult to navigate. With Ninject, your type bindings are collected into groups called modules. Each of these modules represents an independent segment of your application. They can be organized however you like. Modules just need to implement the @INinjectModule@ interface, but most should extend the @NinjectModule@ class for simplicity. Here's an example:
+With some dependency injection frameworks, your XML mapping files can quickly grow large and difficult to navigate. Even in some that aren't based on XML mapping files, you still end up with a big monster service binding sequence. With Ninject, your type bindings are collected into groups called modules. Each of these modules represents an independent segment of your application. They can be organized as you see fit in order to segregate your system into subsystems in a way that makes your overall architecture easy to grok. Modules just need to implement the @INinjectModule@ interface, but most should extend the @NinjectModule@ class for simplicity. Here's an example:
 
 bc. public class WarriorModule : NinjectModule {
   public override void Load() {
