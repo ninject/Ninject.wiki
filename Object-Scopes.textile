@@ -30,40 +30,44 @@ You can also easily define you own scopes using the @.InScope(Func<object> o)@ m
 
 Here's a simple test demonstrating how a custom scope works:
 
-bc. public class TestObject{}
+bc. public class ScopeObject { }
 
-bc. public class ScopeObject
+bc. public static class ProcessingScope
 {
   public static ScopeObject Current {get; set;}
 }
 
-bc.. public class NinjectCustomScopeTest
+bc.. using Xunit;
+
+public class NinjectCustomScopeExample
 {
-  [Test]
-  public void Test()
+  public class TestService { }
+
+  [Fact]
+  public static void Test()
   {
     var kernel = new StandardKernel();
-    kernel.Bind<TestObject>().ToSelf().InScope( x => ScopeObject.Current );
+    kernel.Bind<TestType>().ToSelf().InScope( x => ProcessingScope.Current );
     
     var scopeA = new ScopeObject();
     var scopeB = new ScopeObject();
    
-    ScopeObject.Current = scopeA;
-    var testA1 = kernel.Get<TestObject>();
-    var testA2 = kernel.Get<TestObject>();
+    ProcessingScope.Current = scopeA;
+    var testA1 = kernel.Get<TestService>();
+    var testA2 = kernel.Get<TestService>();
     
-    Assert.That( testA2, Is.EqualTo( testA1 ) );
+    Assert.Same( testA2, testA1 );
    
-    ScopeObject.Current = scopeB;
-    var testB = kernel.Get<TestObject>();
+    ProcessingScope.Current = scopeB;
+    var testB = kernel.Get<TestService>();
     
-    Assert.That( testB, Is.Not.EqualTo( testA1 ) );
+    Assert.NotSame( testB, testA1 );
    
-    ScopeObject.Current = scopeA;
-    var testA3 = kernel.Get<TestObject>();
+    ProcessingScope.Current = scopeA;
+    var testA3 = kernel.Get<TestService>();
     
-    Assert.That( testA3, Is.EqualTo( testA1 ) );
+    Assert.Same( testA3, testA1 );
   }
 }
 
-Continue reading: [[Modules and the Kernel]]
+p. Continue reading: [[Modules and the Kernel]]
