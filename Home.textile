@@ -12,4 +12,8 @@ Ninject is:
 # *Stealthy.* Ninject will not invade your code. You can easily isolate the dependency on Ninject to a single assembly in your project.
 # *Powerful.* Ninject includes many advanced features. For example, Ninject is the first dependency injector to support contextual binding, in which a different concrete implementation of a service may be injected depending on the context in which it is requested.
 
-This documentation is still under construction (see [[Why Use Ninject?]] and [[Table of Contents]]); please bear with us as we migrate the Ninject 1 docs over. In the meantime, you can read about the [[changes in Ninject 2]].
+Some of the documentation is still being updated from v1 to v2 - see the "status overview in the TOC":https://github.com/ninject/ninject/wiki/Table-of-Contents. Please bear with us as the contributors tasked with the work get around to providing detailed and accurate documentation that strikes that critical balance between facts and opinions. And remember, it's a wiki - if something confuses you or you feel you can clarify something, don't hesitate to edit - the worst that can happen is that it'll be rolled back!
+
+If you're very familiar with, or relying on materials targeting v1, you'll want to read [[changes in Ninject 2]].
+
+Continue reading: [[Why use Ninject?]]
