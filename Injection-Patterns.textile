@@ -25,13 +25,18 @@ An important note! You can only have one constructor of your type marked with an
 
 It is important to note that the @[Inject]@ attribute can be left off completely. This means that the majority of your code doesn't need to be aware of Ninject and won't need to reference the Ninject namespace/libraries. This is also extremely useful if you don't have access to the source code of a class but you still want to inject dependencies into it. (One can tell Ninject to look for any custom marker attribute of your choice i.e., something other than [Inject] by having the @Kernel@ be passed a @NinjectSettings@ with a different @InjectAttribute@.) 
 
+The most important strength of Constructor Injection when compared to the other approaches identified here is it's simplicity, which means:
+# it's clear at a glance what the class depends on
+# your code isn't constantly having to reference or talk about a specific DI container (i.e., you're not using attributes that tie you to a container)
+# if you're writing tests, or using the types in contexts where it's getting instantiated outside of the context of your DI container, the compiler will be there making it clear what the class relies on (whereas it's easy to miss a @[Inject]@ annotation in a base class
+
 h2. Field Injection
 
 Field Injection is a bad practice, and got  cut for minimization as part of the rewrite between v1 and v2. There is no field injection in NInject v2.
 
 h2. Property Injection
 
-Here's an example of our same @Samurai@ class using property injection. For a property to be injected it must be annotated with @[Inject]@. Unlike constructor injection, you can have multiple properties decorated with an @[Inject]@ attribute.
+Here's an example of our same @Samurai@ class using Property Injection. For a property to be injected it must be annotated with @[Inject]@. Unlike constructor injection, you can have multiple properties decorated with an @[Inject]@ attribute.
 
 *Be careful!* The order of property injection is not deterministic, meaning there is no way to tell in which order Ninject will inject their values in. (However, you can also request notification when all injections are complete by implementing either the the @IInitializable@ or the @IStartable@ interface, discussed later.)
 
@@ -43,16 +48,15 @@ bc. class Samurai {
   }
 }
 
-One often-cited negative of property injection is that it makes it much harder to identify the dependencies of a type at a glance when compared with Constructor Injection.
+As noted in the Constructor Injection section, an often-cited negative of property injection is that it makes it much harder to identify the dependencies of a type at a glance when compared with Constructor Injection.
 
 Another trade-off when contrasting with Constructor Injection is that adding a dependency to a constructor can have knock-on effects in terms of requiring you to create lots of constructors that just pass lots of parameters through to @:base(....)@. While dropping down to Property Injection to save lots of typing may seem like a no-brainer, this is often a code smell which can be better remedied by e.g.,
-
 * favoring "Composition over Inheritance":http://stackoverflow.com/questions/49002/prefer-composition-over-inheritance
 * consolidating sets of parameters that travel in herds into a type that encapsulates a higher level concept that covers why you always seem to need that set of inputs together.
 
 h2. Method Injection
 
-Here's method injection. As with constructor injection, you can also inject multiple values at once via the same method. You can also have multiple methods decorated with the @[Inject]@ attribute. They will all be called, but as with property injection, there is no guarantee on which order they will receive their injections.
+Finally, there's method injection. As with constructor injection, you can have multiple values be injected simultaneously via this mechanism. You can have multiple methods decorated with the @[Inject]@ attribute. Each will be called, but as with property injection, there is no guarantee on which order they will be invoked.
 
 bc. class Samurai {
   private IWeapon _weapon;
@@ -64,5 +68,7 @@ bc. class Samurai {
     _weapon.Hit(target);
   }
 }
+
+Method Injection suffers from similar negatives to those of Property Injection when compared to Constructor Injection - reliance on the mechanism can often easily sweep code smells that one shouldn't be ignoring under the carpet.
 
 Continue reading: [[Object Scopes]]
