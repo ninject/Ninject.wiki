@@ -26,3 +26,5 @@ h2. Missing pages
 * TODO Describe @Func@ support
 * TODO Link to MVC3 articles and rest of Remo Gloor's stuff
 * TODO Provide map on each page
+* Nuget walkthrough
+* Source layout and reading the tests instructions
