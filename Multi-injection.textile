@@ -4,10 +4,8 @@ bc. public interface IWeapon {
     string Hit(string target);
 }
 
-bc. public class Sword : IWeapon
-{
-    public string Hit(string target)
-    {
+bc. public class Sword : IWeapon {
+    public string Hit(string target) {
         return "Slice " + target + " in half";
     }
 }
