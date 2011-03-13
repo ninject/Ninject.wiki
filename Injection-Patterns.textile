@@ -1,4 +1,4 @@
-Ninject supports three patterns for injection, which are listed here. Each form of injection has its own benefits and detriments, and you may find each to be useful in different circumstances.
+Ninject supports three patterns for injection, which are listed here. Each form of injection has its own benefits and detriments, and you may find each to be useful in different circumstances. The way in which the styles work and the trade-offs involved in deciding which is best in a given situation is similar to the decision making process in the context of other injection containers.
 
 h2. Constructor Injection
 
