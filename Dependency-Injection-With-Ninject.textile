@@ -1,4 +1,6 @@
-Rather than spending time doing the "busy work" of creating and connecting your objects (and reworking the boilerplate whenever you change interdependencies between your components), you just get Ninject to figure it out for you.
+Back to: [[Dependency Injection By Hand]]
+
+Rather than spending time doing the "busy work" of creating and connecting your objects "by hand":https://github.com/ninject/ninject/wiki/Dependency-Injection-By-Hand (and reworking lots of such boilerplate for a few minutes or hours whenever you change interdependencies between your components), you just get Ninject to figure it out for you.
 
 h2. How Ninject constructs your types for you
 
