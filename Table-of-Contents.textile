@@ -24,6 +24,7 @@ h2. Missing pages
 
 It's a wiki, contributions are welcome...
 
+* TODO Add metadata discussion and pull out bindings article
 * TODO document Open Generics support
 * TODO Describe @Func@ support
 * TODO Link to MVC3 articles and rest of Remo Gloor's stuff
