@@ -35,7 +35,7 @@ bc. Bind(typeof(IWeapon)).To(typeof(Sword));
 
 This binding means that whenever Ninject encounters a dependency on @IWeapon@, it will resolve an instance of @Sword@ and inject it. This dependency resolution process is a recursive one; that is, if @Sword@ has any dependencies of its own, they will also be resolved before the constructor of @Samurai@ is called. (Also, if the dependencies of @Sword@ have dependencies as well, they will be resolved in turn, and so on.) In this way, Ninject can wire up an entire graph of objects for you, with minimal work on your end. You just need to set up the path, and Ninject will follow it.
 
-The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like InteliSense and code completion).
+The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like IntelliSense and code completion).
 
 h3. Skipping the type binding bit -- *Implicit self-binding* of concrete types
 
@@ -45,7 +45,7 @@ bc. Bind<Samurai>().To<Samurai>();
 
 for every concrete type you ever try to resolve. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work (though there are a variety of "Ninject extensions":http://ninject.org/extensions available that e.g., allow one to plug in "Convention over Configuration":http://msdn.microsoft.com/en-us/magazine/dd419655.aspx based policies). Or... as with most things in Ninject, you can plug in your own strategy if you have specific requirements (but that customizability isn't in your face until you need it).
 
-Implicit self-bindings are generated in the default *Scope* (we'll discuss that shortly). If necessary, you can override that by adding a binding of your own of the form:
+Implicit self-bindings are generated in the default "Object Scope":http://https://github.com/ninject/ninject/wiki/Object-Scope (we'll discuss that shortly). If necessary, you can override that by adding a binding of your own of the form:
 
 bc. Bind<Samurai>().ToSelf().// TODO add your rule overrides at the end, e.g. .InSingletonScope();
 
