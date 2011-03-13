@@ -43,6 +43,13 @@ bc. class Samurai {
   }
 }
 
+One often-cited negative of property injection is that it makes it much harder to identify the dependencies of a type at a glance when compared with Constructor Injection.
+
+Another trade-off when contrasting with Constructor Injection is that adding a dependency to a constructor can have knock-on effects in terms of requiring you to create lots of constructors that just pass lots of parameters through to @:base(....)@. While dropping down to Property Injection to save lots of typing may seem like a no-brainer, this is often a code smell which can be better remedied by e.g.,
+
+* favoring "Composition over Inheritance":http://stackoverflow.com/questions/49002/prefer-composition-over-inheritance
+* consolidating sets of parameters that travel in herds into a type that encapsulates a higher level concept that covers why you always seem to need that set of inputs together.
+
 h2. Method Injection
 
 Here's method injection. As with constructor injection, you can also inject multiple values at once via the same method. You can also have multiple methods decorated with the @[Inject]@ attribute. They will all be called, but as with property injection, there is no guarantee on which order they will receive their injections.
