@@ -11,6 +11,7 @@ h2. Dependency Injection walkthrough
 * [[Dependency Injection By Hand]]
 * [[Dependency Injection With Ninject]]
 * [[Injection Patterns]]
+* [[Multi injection]]
 * [[Object Scopes]]
 * [[Modules and the Kernel]]
 * [[Providers, Factory Methods and the Activation Context]]
@@ -18,7 +19,3 @@ h2. Dependency Injection walkthrough
 * __TO BE UPDATED TO V2__: [[How Injection Works]]
 * __TO BE UPDATED TO V2__: [[Contextual Binding]]
 * __TO BE UPDATED TO V2__: [[Conventions-Based Binding]] 
-
-h2. Ninject Specific Details
-
-* __TO BE UPDATED AND/OR INTEGRATED INTO THE ABOVE__: [[Multi injection]]
