@@ -77,3 +77,5 @@ bc.. class Program
             weapon.Hit("the evildoers");
     }
 }
+
+p. Continue reading: [[Object Scopes]]
