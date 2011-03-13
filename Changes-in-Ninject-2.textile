@@ -45,3 +45,5 @@ h2. Other API Changes
 # The @Ninject.Core@ namespace no longer exists. 
 # @Get<T>@ calls are now implemented as extension methods.
 # Extensions are now broken out into their own projects rather than bundled into the core.
+
+Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
