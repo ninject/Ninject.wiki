@@ -7,19 +7,19 @@ h2. Background
 * [[Why Use Ninject?]]
 * [[Changes in Ninject 2]]
 
-h2. Introduction to Dependency Injection
+h2. Dependency Injection walkthrough
 
 * [[Dependency Injection By Hand]]
 * [[Dependency Injection With Ninject]]
 * [[Injection Patterns]]
-
-h2. Ninject Specific Details
-
 * [[Object Scopes]]
 * [[Modules and the Kernel]]
 * [[Providers, Factory Methods and the Activation Context]]
-* [[Multi injection]]
-* [[The Activation Process]]
-* [[How Injection Works]]
-* [[Contextual Binding]]
-* [[Conventions-Based Binding]] 
+* __TO BE UPDATED TO V2__: [[The Activation Process]]
+* __TO BE UPDATED TO V2__: [[How Injection Works]]
+* __TO BE UPDATED TO V2__: [[Contextual Binding]]
+* __TO BE UPDATED TO V2__: [[Conventions-Based Binding]] 
+
+h2. Ninject Specific Details
+
+* __TO BE UPDATED AND/OR INTEGRATED INTO THE ABOVE__: [[Multi injection]]
