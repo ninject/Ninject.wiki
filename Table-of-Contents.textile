@@ -19,6 +19,10 @@ h2. Dependency Injection walkthrough
 * [[How Injection Works]]
 * __SYNTAX TO BE UPDATED TO V2__: [[Contextual Binding]]
 * __SYNTAX TO BE UPDATED TO V2__: [[Conventions-Based Binding]] 
+
+h2. Missing pages
+
+* TODO document Open Generics support
 * TODO Describe @Func@ support
 * TODO Link to MVC3 articles and rest of Remo Gloor's stuff
 * TODO Provide map on each page
