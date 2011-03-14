@@ -58,6 +58,8 @@ While @Nate Kohari wrote and maintained the initial versions for a considerable 
 
 In short, there isn't a single point of failure - and the project is over the hump of moving from a single mind to a set of minds and has survived without the design integrity being lost.
 
+Not to be underestimated is that fact that you can send pull requests and Ninject can take contributions, and the latest binaries are always available from http://teamcity.codebetter.com 
+
 h2. Supports new stuff quickly
 
 Ninject today supports Silverlight, Mono, WP7 etc. and had .NET 4.0 specific builds early on. Similarly good integration with ASP.NET MVC 3 happened quickly. While one should never take wild claims written on wikis at face value, it's nice that there your DI framework doesn't prevent you from porting code. The fact that the core is so tight also facilitates this portability.
