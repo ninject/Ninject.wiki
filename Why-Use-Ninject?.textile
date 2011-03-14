@@ -11,7 +11,7 @@ First, a number of other frameworks rely on XML configuration files to instruct 
 
 In comparison, Ninject uses a fluent interface (or if you prefer, an "embedded domain-specific language") to declare type bindings. 
 
-h2. Example
+h3. Example
 
 For example, if you want to indicate that whenever your code requests an instance of @IService@, that an instance of @ServiceImpl@ should be returned:
 
@@ -34,6 +34,10 @@ class ConsumerB {
   }
 }
 
+h2. Light-weight and highly modular framework
+
+Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 relies on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core EXE is in the realm of 100K.
+
 h2. Taking out the thrash
 
 Ninject v2 broke backward compatibility with some aspects of v1's API surface. This decision was not taken lightly. The good news is that a large number of antipatterns and cognitive load resulting from having many different ways to do things simply isn't present, making it easier to discover things without "reading a 200 page manual":http://stackoverflow.com/questions/871405/why-do-i-need-an-ioc-container-as-opposed-to-straightforward-di-code/871420#871420. 
@@ -48,15 +52,15 @@ It means the source is
 
 The current maintainers understand the size of installed base Ninject has and won't be making any rash choices that'll leave everyone with a big porting task. But, they're careful about what goes into Core and make sure that anything that isn't demonstrably long-term and core is an extension...
 
-h2. Many contributors
+h2. Many contributors and a healthy community
 
-While @Nate Kohari wrote and maintained the initial versions for a considerable length of time, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, respond quickly on the mailing list and the "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
+While @Nate Kohari wrote and maintained the initial versions for a considerable length of time and the cleanliness of the design is a direct result of the taste, effort and opinion of a single mind, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, respond quickly on the mailing list and the "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
 
-In short, there isn't a single point of failure.
+In short, there isn't a single point of failure - and the project is over the hump of moving from a single mind to a set of minds and has survived without the design integrity being lost.
 
-h2. Light-weight and highly modular framework
+h2. Supports new stuff quickly
 
-Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 relies on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core EXE is in the realm of 100K.
+Ninject today supports Silverlight, Mono, WP7 etc. and had .NET 4.0 specific builds early on. Similarly good integration with ASP.NET MVC 3 happened quickly. While one should never take wild claims written on wikis at face value, it's nice that there your DI framework doesn't prevent you from porting code. The fact that the core is so tight also facilitates this portability.
 
 h2. Extensions
 
