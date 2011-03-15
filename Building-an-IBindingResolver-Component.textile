@@ -42,7 +42,7 @@ The meat of this method merely backs the generic type out to its open-generic fo
 
 h2. Creating Our Own resolver
 
-Let's build a binding resolver that can deal with covariance.  Covariance is the ability for a generic type to stand in for a generic type with a more general type argument.  For instance, @IEnumerable<Ninja>@ can be substituted for @IEnumerable<IWarrior>@ because all _Ninjas_ are _IWarriors_.
+Let's build a binding resolver that can deal with covariance.  Covariance is the ability for a generic type to stand in for a generic type with a more general type argument.  For instance, with @IEnumerable<out T>@, @IEnumerable<Ninja>@ can be substituted for @IEnumerable<IWarrior>@ because all _Ninjas_ are _IWarriors_ and @T@ has been marked for covariance with the @out@ keyword.
 
 ```c#
 public class CovariantBindingResolver : NinjectComponent, IBindingResolver
