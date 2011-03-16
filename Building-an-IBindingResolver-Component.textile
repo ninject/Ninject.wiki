@@ -60,8 +60,9 @@ public class CovariantBindingResolver : NinjectComponent, IBindingResolver
              && genericArguments.Single().GenericParameterAttributes.HasFlag(GenericParameterAttributes.Covariant))
             {
                 var argument = service.GetGenericArguments().Single();
-                return bindings.Where(kvp => kvp.Key.GetGenericTypeDefinition().Equals(genericType)
-                                            && argument.IsAssignableFrom(kvp.Key.GetGenericArguments().Single()))
+                    return bindings.Where(kvp => kvp.Key.IsGenericType
+                                              && kvp.Key.GetGenericTypeDefinition().Equals(genericType)
+                                              && argument.IsAssignableFrom(kvp.Key.GetGenericArguments().Single()))
                                .SelectMany(kvp => kvp.Value);
             }
         }
