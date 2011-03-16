@@ -51,9 +51,11 @@ h2. Component Extension Points
 
 h3. IBindingResolver
 
-The @IBindingResolver@ interface is used by Ninject to locate bindings for resolution by the Kernel.  It is primarily used to map the type requested to a similar type in the binding map.  Learn more at [[Building an IBindingResolver Component]].
+The @IBindingResolver@ interface is used by Ninject to locate bindings for resolution by the Kernel.  It is primarily used to map the type requested to a similar type in the binding map.  Learn more about [[building an IBindingResolver Component]].
 
 h3. IMissingBindingResolver
+
+When a binding can't be found in the bindings map Ninject moves on to using @IMissingBindingResolver@ components to try and locate a binding.  The main difference between @IBindingResolver@ and @IMissingBindingResolver@ is that the latter creates bindings out of thin air to handle the request.  Learn more about [[building an IMissingBindingResolver Component]].
 
 h3. IPipeline
 
