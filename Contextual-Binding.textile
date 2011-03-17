@@ -1,6 +1,6 @@
 One of the more powerful (and complex) features of Ninject is its _contextual binding_ system. We mentioned earlier that you can register more than one binding for a type. There are two primary reasons one might want to register multiple _type bindings_:-
 
-h2. 1. Multiple bindings - for Multi-Injection
+h1. 1. Multiple bindings - for Multi-Injection
 
 This mechanism allows you to get a set of related service implementations at the same time. You use this mechanism by requesting a @IEnumerable<>@, @T[]@ array or @List<T>@ in the target - see "Multi-injection":https://github.com/ninject/ninject/wiki/Multi-injection
 
@@ -16,11 +16,11 @@ bc. class Warrior {
     }
 }
 
-h2. 2. Multiple bindings - for _contextual binding_ taking the context into consideration
+h1. 2. Multiple bindings - for _contextual binding_ taking the context into consideration
 
 In this case, the appropriate implementation that should be used depends on the _target context_ for which the service type is being resolved *and* the _binding metadata_ on each binding. Up until this point, we've only been talking about _default bindings_ -- bindings that are used unconditionally, in any context. However, unless you make one or more of the bindings conditional, you'll get an exception at runtime indicating that the appropriate binding to use in a given _context_ is ambiguous (you'll run into the same case if you do a @kernel.Get<T>()@ and there are multiple possible results for the given _service type_ @T@). 
 
-h3. Basic constrained binding - _Named bindings_
+h2. Basic constrained binding - _Named bindings_
 
 Named bindings are the simplest (and most common) form of conditional binding, and are used as follows:
 
@@ -41,17 +41,22 @@ bc.. class WeakAttack {
     }
 }
 
-p. 3. alternately, you can programmatically achieve the same effect directly (aka "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx by doing:
+p. 3. alternately, you can programmatically achieve the same effect directly (aka "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx) by doing:
 
 bc. kernel.Get<IWeapon>("Weak");
 
-h3. Constrained binding via ConstraintAttribute-derived types
+h2. Constrained binding
 
-The Named Bindings in the previous section are built-in and have associated overloads and attribute types for a very simple reason - they're a very common use case that can often satisfy the requirements of most straightforward applications. However they're just a specific application of a more general concept:- _Constrained Resolution_.
+The Named Bindings in the previous section are built-in and have associated overloads and "attribute types":https://github.com/ninject/ninject/blob/master/src/Ninject/Attributes/NamedAttribute.cs for a very simple reason - they're a very common use case that can often satisfy the requirements of most straightforward applications. However they're just a specific application of a more general concept: _Constrained Resolution_.
 
-Constrained resolution relies on the following elements:
+Constrained resolution involves the following elements:
 # _binding metadata_: extra information we include in a _type binding_
-# a _constraint predicate_ against the metadata to take into consideration when _matching_
+# One or mode of the following
+## _constraint predicates_ on the target using the binding metadata to take into consideration when _matching_ a _resolution target_ against a set of bindings
+## constraints on the type binding which take into account the target context
+
+h3. Constrained binding via ConstraintAttribute-derived attributes on the target
+
 
 
 h1. The old style
@@ -70,7 +75,7 @@ bc. interface ICondition<T> {
 
 Conditions that test the activation context are generally created via the fluent interface, rooted in the When class in @Ninject.Conditions@. Since not all projects will require conditional binding, this namespace is actually stored in a separate assembly from @Ninject.Core@. To use it in your project you'll need to first add a reference to it. Here's an example of the fluent interface:
 
-bc.When.Context.Service.Name.StartsWith("Foo");
+bc. When.Context.Service.Name.StartsWith("Foo");
 
 This condition will resolve to true when the service's type name starts with _Foo_.
 
@@ -83,11 +88,11 @@ With these two bindings defined, whenever an instance of @IWeapon@ is requested,
 
 The @[Range]@ attribute is just a simple attribute that you create yourself, and is used as a marker for Ninject:
 
-bc.public class RangeAttribute : Attribute {}
+bc. public class RangeAttribute : Attribute {}
 
 Then, you can create two different implementations of a warrior, like so:
 
-bc.public class Swordsman {
+bc. public class Swordsman {
   [Inject] public IWeapon Weapon { get; set; }
 }
 public class Ninja {
@@ -97,14 +102,14 @@ public class Ninja {
 
 If you'd rather not create your own attributes, Ninject supplies a @[Tag]@ attribute that you can use instead:
 
-bc.public class Ninja {
+bc. public class Ninja {
   [Inject] public IWeapon MeleeWeapon { get; set; }
   [Inject, Tag("range")] public IWeapon RangeWeapon { get; set; }
 }
 
 Then, your bindings would instead look like this:
 
-bc.Bind<IWeapon>().To<Sword>();
+bc. Bind<IWeapon>().To<Sword>();
 Bind<IWeapon>().To<Shuriken>().Only(When.Context.Tag == "range");
 
 However, since string-based identifiers can be prone to typing mistakes, it's usually a good idea to just create the attributes yourself.
