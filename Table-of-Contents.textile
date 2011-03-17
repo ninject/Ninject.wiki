@@ -17,8 +17,8 @@ h2. Dependency Injection walkthrough
 * [[Providers, Factory Methods and the Activation Context]]
 * __TO BE COMPLETELY REVISED FOR V2__: [[The Activation Process]]
 * [[How Injection Works]]
-* __SYNTAX TO BE UPDATED TO V2__: [[Contextual Binding]]
-* __SYNTAX TO BE UPDATED TO V2__: [[Conventions-Based Binding]] 
+* [[Contextual Binding]]
+* __TO BE UPDATED TO V2__: [[Conventions-Based Binding]] 
 
 h2. Missing pages
 
