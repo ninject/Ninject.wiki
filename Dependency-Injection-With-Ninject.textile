@@ -63,7 +63,7 @@ bc. Bind<Samurai>().ToSelf().// TODO add your rule overrides at the end, e.g. .I
 
 h3. Registering more than one type binding for a service -- _contextual binding_
 
-You can also have multiple bindings for a given service type, controlled by conditions that examine the context in which the instance is being resolved. This is the contextual binding system mentioned earlier, and is the key to unlocking the full power of Ninject. Don't worry, it's discussed in excruciating detail later. :-)
+You can also have multiple bindings for a given service type, controlled by conditions that examine the context in which the instance is being resolved. This is the contextual binding system mentioned earlier, and is the key to unlocking the full power of Ninject. Don't worry, "it's discussed in excruciating detail later":https://github.com/ninject/ninject/wiki/Contextual-Binding. :-)
 
 h3. Registering more than one type binding for a service -- plugin models
 
