@@ -1,6 +1,8 @@
 One of the more powerful (and complex) features of Ninject is its _contextual binding_ system. We mentioned earlier that you can register more than one binding for a type. There are two primary reasons one might want to register multiple _type bindings_:-
 
-h1. 1. Multiple bindings - for Multi-Injection
+h2. Uses for multiple bindings
+
+h3. 1. Multiple bindings - for Multi-Injection
 
 This mechanism allows you to get a set of related service implementations at the same time. You use this mechanism by requesting a @IEnumerable<>@, @T[]@ array or @List<T>@ in the target - see "Multi-injection":https://github.com/ninject/ninject/wiki/Multi-injection
 
@@ -16,11 +18,11 @@ bc. class Warrior {
     }
 }
 
-h1. 2. Multiple bindings - for _contextual binding_ taking the context into consideration
+h3. 2. Multiple bindings - for _contextual binding_ taking the context into consideration
 
 In this case, the appropriate implementation that should be used depends on the _target context_ for which the service type is being resolved *and* the _binding metadata_ on each binding. Up until this point, we've only been talking about _default bindings_ -- bindings that are used unconditionally, in any context. However, unless you make one or more of the bindings conditional, you'll get an exception at runtime indicating that the appropriate binding to use in a given _context_ is ambiguous (you'll run into the same case if you do a @kernel.Get<T>()@ and there are multiple possible results for the given _service type_ @T@). 
 
-h2. Basic constrained binding: _Named bindings_
+h1. Basic constrained binding: _Named bindings_
 
 Named bindings are the simplest (and most common) form of conditional binding, and are used as follows:
 
@@ -45,7 +47,7 @@ p. 3. alternately, you can programmatically achieve the same effect directly (ak
 
 bc. kernel.Get<IWeapon>("Weak");
 
-h2. Generalized Constrained Resolution (via type bindings and/or target constraint attributes)
+h1. Generalized Constrained Resolution (via type bindings and/or target constraint attributes)
 
 The Named Bindings in the previous section are built-in and have associated overloads and "attribute types":https://github.com/ninject/ninject/blob/master/src/Ninject/Attributes/NamedAttribute.cs for a very simple reason - they're a very common use case that can often satisfy the requirements of most straightforward applications. However they're just a specific application of a more general concept: _Constrained Resolution_.
 
@@ -56,7 +58,7 @@ Constrained resolution involves the following elements:
 *# _constraint predicates_ on the target using the binding metadata to take into consideration when _matching_ a _resolution target_ against a set of bindings
 *# constraints on the type binding which take into account the target context
 
-h3. Constraining the binding selection via @ConstraintAttribute@-derived attributes on the injection target 
+h2. Constraining the binding selection via @ConstraintAttribute@-derived attributes on the injection target 
 
 @ConstraintAttribute@ is an abstract attribute class from which one can derive your own constraints which filter the set of eligible bindings for injection into a target. Example usage is as follows:
 
@@ -104,7 +106,7 @@ bc.. class JustAttack {
 
 p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll And the two conditions together.
 
-h3. Specifying constraints on the type binding using the built-in attribute-based helpers
+h2. Specifying constraints on the type binding using the built-in attribute-based helpers
 
 An important point about previous section regarding Attribute driven constraints at the target site is that a sensible default approach is to use "Constructor Injection":https://github.com/ninject/ninject/wiki/Injection-Patterns and not have any container-dependencies in your business logic unless you have a really good reason. This is why constraints are more typically specified alongside the type bindings, although Ninject doesn't mind either way - it'll even let you constrain from the target side and the type binding side _at the same time_. Examples of constraints on a type binding are (specifying the same constraints as the previous section but on the bindings instead):
 
@@ -149,7 +151,7 @@ class MountainousAttack {
     IWarrior StandardMountainWarrior { get; set; }
 }
 
-h3. Specifying constraints on the type binding using arbitrary elements of the resolution request context
+h2. Specifying constraints on the type binding using arbitrary elements of the resolution request context
 
 All of the @.WhenXXX()@ helpers in the preceding section are just built-in specific applications of the generalized @.When(Func<IRequest,bool>)@ method, which one can use as follows:
 
@@ -160,7 +162,7 @@ As with all of Ninject, it's highly recommended to look at the tests:- https://g
 
 They go through all the possibilities in detail, and are extremley short and readable - try it; you won't regret looking and you may learn something along the way!
 
-h3. Specifying constraints in terms of Nested Contexts
+h2. Specifying constraints in terms of Nested Contexts
 
 There are @.Depth@, @.ParentContext@ and @.ParentRequest@ members on the IRequest passed to the @When@ predicate which are used to define rules based on the hierarchy of requests in a service resolution where nesting takes place. See [[The Activation Process]] for more details on this.
 
