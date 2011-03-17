@@ -16,11 +16,11 @@ bc. class Warrior {
     }
 }
 
-h2. 2. Multiple bindings - for _conditional binding_ taking the context into consideration
+h2. 2. Multiple bindings - for _contextual binding_ taking the context into consideration
 
 In this case, the appropriate implementation that should be used depends on the _target context_ for which the service type is being resolved *and* the _binding metadata_ on each binding. Up until this point, we've only been talking about _default bindings_ -- bindings that are used unconditionally, in any context. However, unless you make one or more of the bindings conditional, you'll get an exception at runtime indicating that the appropriate binding to use in a given _context_ is ambiguous (you'll run into the same case if you do a @kernel.Get<T>()@ and there are multiple possible results for the given _service type_ @T@). 
 
-h3. Basic conditional binding - Named bindings
+h3. Basic conditional binding - _Named bindings_
 
 Named bindings are the simplest (and most common) form of conditional binding, and are used as follows:
 
@@ -44,6 +44,10 @@ bc.. class WeakAttack {
 p. 3. alternately, you can programmatically achieve the same effect directly (aka "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx by doing:
 
 bc. kernel.Get<IWeapon>("Weak");
+
+h3. Conditional binding via Attributes
+
+The Named Bindings in the previous section are built-in and have associated overloads and attribute types for a very simple reason - they're a very common use case that can often satisfy the requirements of most straightforward applications.
 
 h1. The old style
 
