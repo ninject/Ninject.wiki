@@ -40,7 +40,7 @@ bc. class TestModule : Ninject.Modules.NinjectModule {
 
 Finally, a kernel is created with the module we defined above. We ask Ninject for an instance of a @Samurai@. Now, when you ask the Samurai to attack, you will see it has been given an array of all the types bound to @IWeapon@.
 
-bc. class Program {
+bc..class Program {
     public static void Main() {
         Ninject.IKernel kernel = new StandardKernel(new TestModule());
         
@@ -51,12 +51,12 @@ bc. class Program {
 
 p. And you'll see:
 
-bc.Stab your enemy to death
+bc..Stab your enemy to death
 Slice your enemy in half
 
 The kernel also exposes a @GetAll@ method which lets you generate the same output by doing:
 
-bc. class Program {
+bc.. class Program {
     public static void Main() {
         Ninject.IKernel kernel = new StandardKernel(new TestModule());
         
