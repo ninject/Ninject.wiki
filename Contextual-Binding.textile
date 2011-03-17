@@ -60,7 +60,7 @@ h3. Constrained binding via @ConstraintAttribute@-derived attributes on the targ
 
 @ConstraintAttribute@ is an abstract attribute class from which one can derive your own constraints which filter the set of eligible bindings for injection into a target. Example usage is as follows:
 
-bc.. // will work just as well without this line, but it's important for IntelliSense etc.
+bc.. // will work just as well without this line, but it's more correct and important for IntelliSense etc.
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, AllowMultiple = true, Inherited = true)]
 public class Swimmer : ConstraintAttribute {
     public bool Matches(IBindingMetadata metadata) {
@@ -88,7 +88,6 @@ public class NonSwimmer : ConstraintAttribute {
         return metadata.Has("CanSwim") && !metadata.Get<bool>("CanSwim");
     }
 }
-
 class OnLandAttack {
     public OnLandAttack([NonSwimmer]IWarrior warrior) {
         Assert.IsType<SpecialNinja>(warrior);
@@ -103,7 +102,7 @@ bc.. class JustAttack {
     }
 }
 
-Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll And the two conditions together.
+p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll And the two conditions together.
 
 h2. Specifying constraints on the type binding itself
 
