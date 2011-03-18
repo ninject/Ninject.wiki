@@ -1,6 +1,6 @@
 One of the more powerful (and complex) features of Ninject is its _contextual binding_ system. We mentioned earlier that you can register more than one binding for a type. There are two primary reasons one might want to register multiple _type bindings_:-
 
-h3. 2. Multiple bindings - for _contextual binding_ taking the context into consideration
+h3. Multiple bindings - for _contextual binding_ taking the context into consideration
 
 In this case, the appropriate implementation that should be used depends on the _target context_ for which the service type is being resolved *and* the _binding metadata_ on each binding. Up until this point, we've only been talking about _default bindings_ -- bindings that are used unconditionally, in any context. However, unless you make one or more of the bindings conditional, you'll get an exception at runtime indicating that the appropriate binding to use in a given _context_ is ambiguous (you'll run into the same case if you do a @kernel.Get<T>()@ and there are multiple possible results for the given _service type_ @T@). 
 
@@ -183,12 +183,12 @@ bc. Bind<LogSink>().ToMethod( context => LogFactory.CreateLog( context.Request.T
 
 Which enables having the loggers injected as follows:
 
-bc. class ClassThatLogs {
+```C# class ClassThatLogs {
     readonly ILog _log;
    public ClassThatLogs(ILog log){
         _log = log;
     }
-}    
+}```
 
 h2. Specifying constraints in terms of Nested Contexts
 
