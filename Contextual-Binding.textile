@@ -10,8 +10,7 @@ This mechanism allows you to get a set of related service implementations at the
 
 bc. class Warrior {
     readonly IEnumerable<IWeapon> _weapons;
-    public Warrior( IEnumerable<IWeapon> weapons)
-    {
+    public Warrior( IEnumerable<IWeapon> weapons) {
         _weapons=weapons;
     }
     public void Attack(string victim) {
@@ -20,7 +19,7 @@ bc. class Warrior {
     }
 }
 
-h1. Basic constrained binding: _Named bindings_
+h1. Simple constrained resolution: _Named bindings_
 
 Named bindings are the simplest (and most common) form of conditional binding, and are used as follows:
 
@@ -45,7 +44,7 @@ p. 3. alternately, you can programmatically achieve the same effect directly (ak
 
 bc. kernel.Get<IWeapon>("Weak");
 
-h1. Generalized Constrained Resolution (via type bindings and/or target constraint attributes)
+h1. Other Constrained Resolution mechanisms
 
 The Named Bindings in the previous section are built-in and have associated overloads and "attribute types":https://github.com/ninject/ninject/blob/master/src/Ninject/Attributes/NamedAttribute.cs for a very simple reason - they're a very common use case that can often satisfy the requirements of most straightforward applications. However they're just a specific application of a more general concept: _Constrained Resolution_.
 
@@ -61,7 +60,8 @@ h2. Constraining the binding selection via @ConstraintAttribute@-derived attribu
 @ConstraintAttribute@ is an abstract attribute class from which one can derive your own constraints which filter the set of eligible bindings for injection into a target. Example usage is as follows:
 
 bc.. // will work just as well without this line, but it's more correct and important for IntelliSense etc.
-[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, AllowMultiple = true, Inherited = true)]
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
+    AllowMultiple = true, Inherited = true)]
 public class Swimmer : ConstraintAttribute {
     public bool Matches(IBindingMetadata metadata) {
         return metadata.Has("CanSwim") && metadata.Get<bool>("CanSwim");
@@ -82,7 +82,8 @@ class AmphibiousAttack {
 
 p. The above is a basic example of using the metadata to guide the selection of the appropriate binding. Here are some other examples:
 
-bc.. [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, AllowMultiple = true, Inherited = true)]
+bc.. [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, 
+    AllowMultiple = true, Inherited = true)]
 public class NonSwimmer : ConstraintAttribute {
     public bool Matches(IBindingMetadata metadata) {
         return metadata.Has("CanSwim") && !metadata.Get<bool>("CanSwim");
@@ -107,6 +108,8 @@ If this is not what you want then see the next section on binding-based conditio
 p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll And the two conditions together.
 
 h2. Specifying constraints on the type binding using the built-in attribute-based helpers
+
+A major problem with explicitly managing binding metadata as @string->object@ dictionary mappings is that they things can easily go wrong with magic strings - as a result it's generally recommended to prefer tagging things with attributes instead where possible.
 
 An important point about previous section regarding Attribute driven constraints at the target site is that a sensible default approach is to use "Constructor Injection":https://github.com/ninject/ninject/wiki/Injection-Patterns and not have any container-dependencies in your business logic unless you have a really good reason. This is why constraints are more typically specified alongside the type bindings, although Ninject doesn't mind either way - it'll even let you constrain from the target side and the type binding side _at the same time_. Examples of constraints on a type binding are (specifying the same constraints as the previous section but on the bindings instead):
 
@@ -160,7 +163,7 @@ Bind<IWarrior>().To<Samurai>().When(request => request.Target.Type.Namespace.Sta
 
 h2. Other examples of using the request context
 
-As with all of Ninject, it's highly recommended to look at the tests:- https://github.com/ninject/ninject/tree/master/src/Ninject.Test
+As with all of Ninject, it's highly recommended to "look at the tests":https://github.com/ninject/ninject/tree/master/src/Ninject.Test 
 
 They go through all the possibilities in detail, and are extremley short and readable - try it; you won't regret looking and you may learn something along the way!
 
@@ -175,7 +178,7 @@ bc. class ClassThatLogs {
 
 In the above, each logger 
 # needs to be customized for the context into which it is cut and pasted
-# is being located rather than injected (See discussion of Service Locator antipattern)
+# is being located rather than injected (aka "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx)
 
 An alternate approach is to make the Factory Method's generated result contextual is to bind as follows:
 
@@ -183,19 +186,19 @@ bc. Bind<LogSink>().ToMethod( context => LogFactory.CreateLog( context.Request.T
 
 Which enables having the loggers injected as follows:
 
-```C# class ClassThatLogs {
+bc. class ClassThatLogs {
     readonly ILog _log;
-   public ClassThatLogs(ILog log){
+    public ClassThatLogs(ILog log){
         _log = log;
     }
-}```
+}
 
 h2. Specifying constraints in terms of Nested Contexts
 
 There are @.Depth@, @.ParentContext@ and @.ParentRequest@ members on the IRequest passed to the @When@ predicate which are used to define rules based on the hierarchy of requests in a service resolution where nesting takes place. See [[The Activation Process]] for more details on this.
 
-Some articles on topics related to rested resolution:
+Some articles on topics related to nested resolution:
 
-* http://www.planetgeek.ch/2010/12/08/ninject-extension-contextpreservation-explained/
+* "Remo Gloor's article on Context Preservation":http://www.planetgeek.ch/2010/12/08/ninject-extension-contextpreservation-explained/
 
 Continue reading: [[Conventions-Based Binding]]
