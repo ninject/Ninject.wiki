@@ -96,13 +96,15 @@ class OnLandAttack {
     }
 }
 
-p. If Conditionals don't identify a matching binding, the _default binding_ will be used:- (TODO: fact verification)
+p. Since the conditionals are attached to the target, if no conditional is specified on the target then all bindings will be used.  The following code will throw an @ActivationException@ because the results are ambiguous.
 
 bc.. class JustAttack {
+    // Note: This will fail because we have three matching bindings.
     public JustAttack(IWarrior warrior) {
-        Assert.IsType<Ninja>(warrior);
     }
 }
+
+If this is not what you want then see the next section on binding-based conditionals.
 
 p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll And the two conditions together.
 
