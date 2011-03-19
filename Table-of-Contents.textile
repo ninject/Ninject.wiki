@@ -24,15 +24,13 @@ h2. Missing pages
 
 It's a wiki, contributions are welcome...
 
-* TODO Link to MVC3 articles
+* TODO Link to MVC3 wiki
 * Nuget walkthrough
 * TODO Glossary/domain model/pattern language
 * TODO link to rest of Remo Gloor's stuff
 * Source layout and reading the tests instructions
-* TODO add doc for Conditional attribute
 * TODO Add doc for Optional and mention Null object pattern as alternative
-* TODO Log4net contextual example
-* TODO Add metadata discussion and pull out bindings article
+* TODO pull out bindings article
 * TODO document Open Generics support
 * TODO Describe @Func@ support
 * TODO Provide map on each page
@@ -41,4 +39,5 @@ It's a wiki, contributions are welcome...
 * TODO mine SO questions for missing documentation pages
 
 h2. What do you need?
+
 If there's something missing from the documentation roadmap, or if you'd settle for a single article on X instead of all the above, just edit in a request here!
