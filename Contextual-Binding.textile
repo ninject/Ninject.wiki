@@ -32,7 +32,7 @@ p. 2. At the target location, you indicate the name you want to use in the given
 
 bc.. class WeakAttack {
     readonly IWeapon _weapon;
-    public([Named("Weak") IWeapon weakWeapon)
+    public([Named("Weak")] IWeapon weakWeapon)
         _weapon = weakWeapon;
     }
     public void Attack(string victim){
