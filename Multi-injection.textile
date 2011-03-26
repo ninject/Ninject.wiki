@@ -54,7 +54,7 @@ p. And you'll see:
 bc.. Stab your enemy to death
 Slice your enemy in half
 
-The kernel also exposes a @GetAll@ method which lets you generate the same output by doing:
+p. The kernel also exposes a @GetAll@ method which lets you generate the same output by doing:
 
 bc.. class Program {
     public static void Main() {
