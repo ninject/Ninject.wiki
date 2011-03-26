@@ -103,7 +103,7 @@ bc.. class JustAttack {
     }
 }
 
-If this is not what you want then see the next section on binding-based conditionals.
+p. If this is not what you want then see the next section on binding-based conditionals.
 
 p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll And the two conditions together.
 
