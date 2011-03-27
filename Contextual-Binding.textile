@@ -105,7 +105,7 @@ bc.. class JustAttack {
 
 p. If this is not what you want then see the next section on binding-based conditionals.
 
-p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll And the two conditions together.
+p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll add the two conditions together.
 
 h2. Specifying constraints on the type binding using the built-in attribute-based helpers
 
