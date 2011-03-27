@@ -50,8 +50,8 @@ The Named Bindings in the previous section are built-in and have associated over
 
 Constrained resolution involves the following elements:
 * _binding metadata_: extra information we include in a _type binding_
-* the target context: the receiver for which where the service is being resolved for
-* One or mode of the following
+* the target context: the receiver which the service is being resolved for
+* One or more of the following
 *# _constraint predicates_ on the target using the binding metadata to take into consideration when _matching_ a _resolution target_ against a set of bindings
 *# constraints on the type binding which take into account the target context
 
