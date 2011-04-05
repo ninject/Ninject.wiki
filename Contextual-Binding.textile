@@ -76,7 +76,7 @@ class WarriorsModule : Ninject.Modules.NinjectModule {
 }
 class AmphibiousAttack {
     public AmphibiousAttack([Swimmer]IWarrior warrior) {
-        Assert.IsType<Samurai>(warrior);
+        Assert.IsType<SpecialNinja>(warrior);
     }
 }
 
