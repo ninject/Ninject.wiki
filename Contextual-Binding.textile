@@ -95,12 +95,11 @@ class OnLandAttack {
     }
 }
 
-p. Since the conditionals are attached to the target, if no conditional is specified on the target then all bindings will be used.  The following code will return the first binding registered because the request is ambiguous.
+p. Since the conditionals are attached to the target, if no conditional is specified on the target then all bindings will be used.  The following code will throw an @ActivationException@ because the results are ambiguous.
 
 bc.. class JustAttack {
-    // Note: Not asking for a specific attribute will result in getting the first binding registered
+    // Note: This will fail because we have three matching bindings.
     public JustAttack(IWarrior warrior) {
-          Assert.IsType<Ninja>(warrior);
     }
 }
 
