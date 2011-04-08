@@ -109,7 +109,7 @@ p. Note that one is allowed to have multiple attributes on a target - e.g., you 
 
 h2. Specifying constraints on the type binding using the built-in attribute-based helpers
 
-A major problem with explicitly managing binding metadata as @string->object@ dictionary mappings is that they things can easily go wrong with magic strings - as a result it's generally recommended to prefer tagging things with attributes instead where possible.
+A key issue with explicitly managing binding metadata as @string->object@ dictionary mappings is that things can easily go wrong with "magic strings":http://en.wikipedia.org/wiki/Magic_string_(programming) - as a result it's generally recommended to prefer tagging things with attributes in preference whereever possible.
 
 An important point about previous section regarding Attribute driven constraints at the target site is that a sensible default approach is to use "Constructor Injection":https://github.com/ninject/ninject/wiki/Injection-Patterns and not have any container-dependencies in your business logic unless you have a really good reason. This is why constraints are more typically specified alongside the type bindings, although Ninject doesn't mind either way - it'll even let you constrain from the target side and the type binding side _at the same time_. Examples of constraints on a type binding are (specifying the same constraints as the previous section but on the bindings instead):
 
