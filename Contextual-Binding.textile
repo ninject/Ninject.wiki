@@ -111,7 +111,7 @@ h2. Specifying constraints on the type binding using the built-in attribute-base
 
 A key issue with explicitly managing binding metadata as @string->object@ dictionary mappings is that things can easily go wrong with "magic strings":http://en.wikipedia.org/wiki/Magic_string_(programming) - as a result it's generally recommended to prefer tagging things with attributes in preference whereever possible.
 
-An important point about previous section regarding Attribute driven constraints at the target site is that a sensible default approach is to use "Constructor Injection":https://github.com/ninject/ninject/wiki/Injection-Patterns and not have any container-dependencies in your business logic unless you have a really good reason. This is why constraints are more typically specified alongside the type bindings, although Ninject doesn't mind either way - it'll even let you constrain from the target side and the type binding side _at the same time_. Examples of constraints on a type binding are (specifying the same constraints as the previous section but on the bindings instead):
+An important point about previous section regarding @Attribute@-driven constraints at the target site is that a sensible default approach is to use "Constructor Injection":https://github.com/ninject/ninject/wiki/Injection-Patterns and not have any container-dependencies in your business logic unless you have good reason. This is why constraints are more typically specified alongside the type bindings, although Ninject doesn't mind either way - it'll even let you constrain from the target side and the type binding side _at the same time_. Examples of constraints on a type binding are (specifying the same constraints as the previous section but on the bindings instead):
 
 bc.. Bind<IWarrior>().To<Samurai>().WhenInjectedInto(typeof(OnLandAttack));
 Bind<IWarrior>().To<SpecialNinja>().WhenInjectedInto(typeof(AmphibiousAttack));
@@ -165,7 +165,7 @@ h2. Other examples of using the request context
 
 As with all of Ninject, it's highly recommended to "look at the tests":https://github.com/ninject/ninject/tree/master/src/Ninject.Test 
 
-They go through all the possibilities in detail, and are extremley short and readable - try it; you won't regret looking and you may learn something along the way!
+They go through all the possibilities in detail, and are extremely short and readable - try it; you won't regret looking and you're bound to learn something along the way!
 
 h2. Using the request context in a Factory or Factory Method to do contextual binding
 
