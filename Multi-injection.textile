@@ -21,7 +21,7 @@ Here we have the @Samurai@ class. You can see that its constructor takes an arra
 bc. public class Samurai {
     readonly IEnumerable<IWeapon> _allWeapons;
     public Samurai(IWeapon[] allWeapons) {
-        _allWeapons = alWeapons;
+        _allWeapons = allWeapons;
     }
     public void Attack(string target) {
         foreach (IWeapon weapon in _allWeapons)
