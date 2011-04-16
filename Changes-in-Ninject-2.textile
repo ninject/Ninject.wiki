@@ -46,6 +46,9 @@ h2. Other API Changes
 # @Get<T>@ calls are now implemented as extension methods.
 # Extensions are now broken out into their own projects rather than bundled into the core.
 
+h2. Changes between 2.0 and the 2.2
+# If the kernel has more than one binding for a type and is being asked to inject just one (not an array) a @ActivationException@ will be thrown. Previously the kernel would return the first binding that satisfied the requirement.
+
 Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
 
 Continue reading: [[Why Use Ninject?]]
