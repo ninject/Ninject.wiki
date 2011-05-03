@@ -85,7 +85,7 @@ p. The above is a basic example of using the metadata to guide the selection of 
 bc.. [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, 
     AllowMultiple = true, Inherited = true)]
 public class NonSwimmer : ConstraintAttribute {
-    public bool Matches(IBindingMetadata metadata) {
+    public override bool Matches(IBindingMetadata metadata) {
         return metadata.Has("CanSwim") && !metadata.Get<bool>("CanSwim");
     }
 }
