@@ -40,7 +40,7 @@ bc.. class WeakAttack {
     }
 }
 
-p. 3. alternately, you can programmatically achieve the same effect directly (aka "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx) by doing:
+p. 3. alternately, you can programmatically request a specificly named instance of a service directly (but be careful - doing so directly is typically an instance of the "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx) by doing:
 
 bc. kernel.Get<IWeapon>("Weak");
 
@@ -182,7 +182,7 @@ In the above, each logger
 
 An alternate approach is to make the Factory Method's generated result contextual is to bind as follows:
 
-bc. Bind<LogSink>().ToMethod( context => LogFactory.CreateLog( context.Request.Target.Type ) );
+bc. Bind<ILog>().ToMethod( context => LogFactory.CreateLog( context.Request.Target.Type ) );
 
 Which enables having the loggers injected as follows:
 
