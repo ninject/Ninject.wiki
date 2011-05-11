@@ -193,6 +193,8 @@ bc. class ClassThatLogs {
     }
 }
 
+The above are just examples. If you are really doing logging with Ninject in the picture, please refer to "Ninject.Extensions.Logging":https://github.com/ninject/ninject.extensions.logging which an extension for that very purpose.
+
 h2. Specifying constraints in terms of Nested Contexts
 
 There are @.Depth@, @.ParentContext@ and @.ParentRequest@ members on the IRequest passed to the @When@ predicate which are used to define rules based on the hierarchy of requests in a service resolution where nesting takes place. See [[The Activation Process]] for more details on this.
