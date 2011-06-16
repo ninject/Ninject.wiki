@@ -5,6 +5,7 @@ h2. Summaries
 * [[Home]] page
 * [[Changes in Ninject 2]]
 * [[Why Use Ninject?]]
+* [[Getting Started]]
 
 h2. Dependency Injection walkthrough
 
