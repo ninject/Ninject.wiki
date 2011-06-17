@@ -82,4 +82,4 @@ With extensions comes great power...
 
 If Ninject can't do something you need, chances are it can be "extended":http://github.com/ninject/ninject/wiki/Extending-Ninject to do so.
 
-Continue reading: [[Dependency Injection By Hand]]
+Continue reading: [[Getting Started]]
