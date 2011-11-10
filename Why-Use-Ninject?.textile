@@ -21,8 +21,8 @@ Second, many of the other frameworks are rather heavyweight, meaning you need to
 
 Third, Ninject introduces an extremely powerful and flexible form of binding called _contextual binding_. Rather than bind based on a string identifier, Ninject is aware of its environment, and can alter the implementation for a given service during activation. For example:
 
-bc. Bind<IService>().To<RedImpl>().WhenMemberHas<RedAttribute>();
-Bind<IService>().To<BlueImpl>().WhenMemberHas<BlueAttribute>();
+bc. Bind<IService>().To<RedImpl>().WhenTargetHas<RedAttribute>();
+Bind<IService>().To<BlueImpl>().WhenTargetHas<BlueAttribute>();
 class ConsumerA {
   public ConsumerA([Red] IService service) {
   // The "service" argument will be an instance of RedImpl.
