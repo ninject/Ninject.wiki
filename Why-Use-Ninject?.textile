@@ -6,10 +6,10 @@ Ninject v1 wasn't the first .NET Dependency Injection container to the party. Ni
 
 First, a number of other frameworks rely on XML configuration files to instruct the framework on how to wire up the components of your application. This has at least the following disadvantages:
 
-# Your configuration is much more complex and verbose, since you often have to write out the assembly-qualified type name for each of your types.
+# Your configuration is more complex and verbose; you often have to trot out the assembly-qualified name for each of your types etc.
 # It's much easier to break your application through a simple typing mistake.
 
-In comparison, Ninject uses a fluent interface (or if you prefer, an "embedded domain-specific language") to declare type bindings. 
+In comparison, Ninject default modus operandi is a fluent interface (or if you prefer, an "embedded domain-specific language") to declare type bindings. 
 
 h3. Example
 
@@ -36,7 +36,7 @@ class ConsumerB {
 
 h2. Light-weight and highly modular framework
 
-Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 relies on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core EXE is in the realm of 100K.
+Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 relies on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core assembly .DLL is in the realm of 100K in size.
 
 h2. Taking out the thrash
 
@@ -45,7 +45,7 @@ Ninject v2 broke backward compatibility with some aspects of v1's API surface. T
 That means you get an API that lands you in the pit of success without looking through massive method lists.
 
 It means the source is 
-# tiny and short with no random stuff that nobody remembers the raison d' of anymore
+# compact and minimal with no random stuff that nobody remembers the raison d' of anymore
 # beautifully consistent
 # covered in tests which serve as great examples when the documentation isn't helping you
 # a good example of a modern TDD'd codebase (the tests use "xUnit":http://xunit.codeplex.com)
@@ -54,7 +54,7 @@ The current maintainers understand the size of installed base Ninject has and wo
 
 h2. Many contributors and a healthy community
 
-While @Nate Kohari wrote and maintained the initial versions for a considerable length of time and the cleanliness of the design is a direct result of the taste, effort and opinion of a single mind, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, respond quickly on the mailing list and the "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
+While @Nate Kohari wrote and maintained the initial versions for a considerable length of time and the cleanliness of the design is a direct result of the taste, effort and opinion of a single mind, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, and write opwerful extensions. In addition to this, those same maintainers respond quickly on the mailing list. The "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
 
 In short, there isn't a single point of failure - and the project is over the hump of moving from a single mind to a set of minds and has survived without the design integrity being lost.
 
