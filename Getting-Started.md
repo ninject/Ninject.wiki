@@ -1,7 +1,8 @@
 You can 
+
 * download Ninject from the [Ninject site](http://ninject.org/download) 
 * you can [fork it from GitHub](https://github.com/ninject/ninject)
-* you can take a "pre-built version from the CodeBetter TeamCity build farm":http://teamcity.codebetter.com/project.html?projectId=project3
+* you can take a [pre-built version from the CodeBetter TeamCity build farm](http://teamcity.codebetter.com/project.html?projectId=project3)
 
 ## Vista and Windows 7 Users Please take Note!
 The later Microsoft OS security model implements a "blocking" feature on .zip files downloaded from the internet. If you download a zip file from the Ninject site unblock it **before **you unzip it. You can do this by right clicking on the .zip file and selecting Properties. In the resulting dialog box near the bottom you will find an "Unblock" button you can click. Failing to unblock has delayed consequences. When using the .dll with XAML files, if the .XAML file tries to resolve a Ninject dependency a "Type universe cannot resolve assembly: Ninject" exception can be thrown and you will see only the exception dialog in your XAML preview pane instead of your beautiful interface. You can [see more details](http://syncor.blogspot.com/2011/06/wpf-and-ninject.html) about this exception and the workaround.
