@@ -6,9 +6,9 @@ h2. How Ninject constructs your types for you
 
 Ninject doesn't do anything crazy like rewriting all your asssemblies and replacing all instances of @new@ with a redirection to it - it simply gets asked (generally implicitly via one of the "extensions":http://ninject.org/extensions, e.g., "Ninject.Web.Mvc":http://github.com/ninject/ninject.web.mvc ) to resolve a service. How does it do this? By calling one of the constructors on your type, just like you would if you were doing "Dependency Injection By Hand":https://github.com/ninject/ninject/wiki/Dependency-Injection-By-Hand. ("It doesn't use Reflection though":https://github.com/ninject/ninject/wiki/How-Injection-Works - it uses .NET "expression compilation/LCG":http://www.infoq.com/articles/expression-compiler to make it _almost_ as fast as coding it by hand.) 
 
-When asked to instantiate an object, Ninject will look at the type's available public constructors and picks the one with the most parameters it knows how to resolve -- or the parameterless one if there aren't any suitable ones (there's an attribute that can be used to influence it's selection - see "Constructor injection":https://github.com/ninject/ninject/wiki/Injection-Patterns for the nitty gritty).
+When asked to instantiate an object, Ninject will look at the type's available public constructors and pick the one with the most parameters it knows how to resolve -- or the parameterless one if there aren't any suitable ones (there's an attribute that can be used to override this - see "Constructor injection":https://github.com/ninject/ninject/wiki/Injection-Patterns for the nitty gritty).
 
-What this means is that in the vast majority of cases you need to do little if anything to the _service classes_ you want to resolve and have dependencies injected into in order for Ninject to be able to instantiate your objects; you normally don't change your classes or have any need to reference Ninject classes, attributes or namespaces.
+What this means is that in the vast majority of cases you need to do little if anything to the _service classes_ you want to resolve and have dependencies injected into in order for Ninject to be able to instantiate your objects; you normally don't change your classes or have any need to reference Ninject assembies, classes, attributes or namespaces.
 
 h2. How Ninject decides what types to use for type and interface/abstract dependencies -- _type bindings_
 
@@ -31,13 +31,13 @@ var samurai = kernel.Get<Samurai>();
 
 In the above case, Ninject will select the single constructor defined as the one to use. Next, it tries to resolve a value for each of the constructor's arguments. But wait a second... @IWeapon@ is an interface. You can't create an instance of an interface itself, so how does Ninject know what implementation of @IWeapon@ to inject?
 
-This is accomplished through _type bindings_. A type binding (or just a binding) is a mapping between a service type (generally an interface or abstract class), and an implementation type to be used to satisfy such a service requirement (or a way in which to decide which one). Bindings are typically expressed via Ninject's fluent interface. For example, to arm our @Samurai@ with a @Sword@, we could declare the following binding:
+This is accomplished through _type bindings_. A type binding (or just a binding) is a mapping between a service type (generally an interface or abstract class), and an implementation type to be used to satisfy such a service requirement (or instructions for how to decide which one via @ToMethod@ as we'll see later). Bindings are typically expressed via Ninject's fluent interface. For example, to arm our @Samurai@ with a @Sword@, we could declare the following binding:
 
 bc. Bind<IWeapon>().To<Sword>();
 
-This binding means that whenever Ninject encounters a dependency on @IWeapon@, it will resolve an instance of @Sword@ and inject it. This dependency resolution process is a recursive one; that is, if @Sword@ has any dependencies of its own, they will also be resolved before the constructor of @Samurai@ is called. (Also, if the dependencies of @Sword@ have dependencies as well, they will be resolved in turn, and so on.) In this way, Ninject can wire up an entire graph of objects for you, with minimal work on your end. You just need to set up the path, and Ninject will follow it.
+This binding means that whenever Ninject encounters a dependency on @IWeapon@, it will resolve an instance of @Sword@ and inject it. This dependency resolution process is a recursive one; that is, if @Sword@ has any dependencies of its own, they will also be resolved before the constructor of @Samurai@ is called. (Also, if the dependencies of @Sword@ have dependencies of thier own, they will be resolved in turn, and so on.) In this way, Ninject can wire up an entire graph of objects for you, with minimal work on your end. You just need to set up the path, and Ninject will follow it.
 
-The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like IntelliSense and code completion).
+The concept of type bindings is common in dependency injection containers / frameworks. However, some existing frameworks rely primarily on XML mapping files to set up the bindings between types. Through its fluent interface, Ninject allows you to take advantage of the features of your language (like type-safety) and your IDE (like IntelliSense and code completion).
 
 h2. Advanced type bindings
 
@@ -67,6 +67,6 @@ You can also have multiple bindings for a given service type, controlled by cond
 
 h3. Registering more than one type binding for a service -- plugin models
 
-In some cases, you want your service to get a list of *n* related dependencies rather than just one. This is accomplished by performing *0..n* type bindings and then having your service type take a parameter of type @T[]@, @List<T>@ or @Enumerable<T>@. See [[Multi Injection]] for details.
+In some cases, you want your service to get a list of *n* related dependencies rather than just one. This is accomplished by performing *0..n* type bindings and then having your service type take a parameter of type @T[]@, @List<T>@ or @IEnumerable<T>@. See [[Multi Injection]] for details.
 
 Continue reading: [[Injection Patterns]]
