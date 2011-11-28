@@ -3,7 +3,6 @@ Ninject supports three patterns for injection, which are listed here. Each form 
 h2. Constructor Injection
 
 The primary form of DI pattern is constructor injection. When activating an instance of a type Ninject will choose one of the type's constructors by applying the following rules in order:-
-
 # If a constructor has an @[Inject]@ attribute, it is used (but if you apply the attribute to more than one, Ninject will throw a @NotSupportedException@ at runtime if it ever encounters such a situation).
 # If no constructors have an @[Inject]@ attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # If no constructors are defined, Ninject will select the default parameterless constructor (assuming there is one).
