@@ -51,7 +51,7 @@ As noted in the Constructor Injection section, an often-cited negative of proper
 Another trade-off when contrasting with Constructor Injection is that adding a dependency to a constructor can have knock-on effects in terms of requiring you to create lots of constructors that just pass lots of parameters through to @:base(....)@. While dropping down to Property Injection to save lots of typing may seem like a no-brainer, this is often a code smell which can be better remedied by e.g.,
 * favoring "Composition over Inheritance":http://stackoverflow.com/questions/49002/prefer-composition-over-inheritance
 * consolidating sets of parameters that travel in herds into a type that encapsulates a higher level concept that covers why you always seem to need that set of inputs together
-* addressing the [Constructor over-injection smell](http://jeffreypalermo.com/blog/constructor-over-injection-anti-pattern/) by [refactoring to Facade Services](http://blog.ploeh.dk/2010/02/02/RefactoringToAggregateServices.aspx)
+* addressing the "Constructor over-injection smell":http://jeffreypalermo.com/blog/constructor-over-injection-anti-pattern/ by "refactoring to Facade Services":http://blog.ploeh.dk/2010/02/02/RefactoringToAggregateServices.aspx
 
 Note that some other containers use Property Injection to manage optional dependencies - allowing one to have properties be auto-initialized or not depending on the configuration of your container. This mechanism induces even more fragility and lack of predictability and is not implemented in Ninject. In the extreme cases where one wishes to brute-force such an apoproach, introducing a customization into the container similar to how the triggering of @IInitializable@ or the @IStartable@ is managed may be a viable approach but is definitely nor in the realm of established common practice.
 
@@ -72,6 +72,6 @@ bc. class Samurai {
 
 Initialization Method Injection suffers from similar negatives to those of Property Injection when compared to Constructor Injection - reliance on the mechanism can often easily sweep code smells that one shouldn't be ignoring under the carpet. It offers nothing new in terms of making your code easy to understand, compose and debug.
 
-Note that Initialization Method should not be confused with Method Injection as discussed in [Mark Seemann](http://blog.ploeh.dk)'s [Dependency Injection in .NET book](http://www.amazon.com/dp/1935182501) which is a completely different pattern which Ninject does not address directly.
+Note that Initialization Method should not be confused with Method Injection as discussed in "Mark Seemann's":http://blog.ploeh.dk "Dependency Injection in .NET book":http://www.amazon.com/dp/1935182501 which is a completely different pattern which Ninject does not address directly.
 
 Continue reading: [[Multi Injection]]
