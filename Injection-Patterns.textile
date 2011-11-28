@@ -45,10 +45,10 @@ bc. class Samurai {
 While it may seem on the surface to be a much neater way of implementing dependency injection than Constructor Injection, there are a number of weaknesses in this approach:
 # you can no longer see at a glance what the type depends on
 # you cannot use @readonly@ to Lean on the Compiler to guarantee things are correctly initialized (and centralize your validation in a single place)
-# Analyzing the different places from which Weapon may be @set@ is a whole lot more complex than tracing back from a single constructor
+# Analyzing the different places from which @Weapon@ may be @set@ is a whole lot more complex than tracing back from a single constructor
 # The order of property injection is not deterministic, meaning there is no way to tell in which order Ninject will inject their values in. (However, you can also request notification when all injections are complete by implementing either the the @IInitializable@ or the @IStartable@ interface, discussed later.)
 
-Property Injection as discussed here should thus not be confused with the *Property Injection Pattern* as described in "Mark Seemann's":http://blog.ploeh.dk "Dependency Injection in .NET book":http://www.amazon.com/dp/1935182501 which refers to the management of optional dependencies which is implemented in some other containers - allowing one to have properties be auto-initialized or not depending on the configuration of your container. This mechanism induces even more fragility and lack of predictability and is not implemented in Ninject. Should one wish to brute-force such an approach, introducing a customization into the container similar to how the triggering of @IInitializable@ or the @IStartable@ is managed may be a viable approach but is definitely nor in the realm of established common practice.
+_Property Setter Injection_ as discussed here should not be confused with the *Property Injection Pattern* as described in "Mark Seemann's":http://blog.ploeh.dk "Dependency Injection in .NET book":http://www.amazon.com/dp/1935182501 which refers to the management of *optional* dependencies which is implemented in some other containers - allowing one to have properties be auto-initialized or not depending on the configuration of your container. This mechanism induces even more fragility and lack of predictability and is not implemented in Ninject. Should one wish to brute-force such an approach, introducing a customization into the container similar to how the triggering of @IInitializable@ or the @IStartable@ is managed may be a viable approach but is definitely nor in the realm of established common practice.
 
 h2. Setter Method Injection
 
@@ -73,9 +73,9 @@ h2. Injecting Fields
 
 Field Injection is a bad practice, and got  cut for minimization as part of the rewrite between v1 and v2. There is no field injection in NInject v2.
 
-h2. Dealing with Constructor Over-Injection
+h2. Managing Constructor Over-Injection 
 
-A key trade-off when contrasting _Property Setter Injection_ with _Constructor Injection_ is that adding a dependency to a constructor can have knock-on effects in terms of requiring you to create lots of constructors that just pass lots of parameters through to @:base(....)@. While dropping down to Property Injection to save lots of typing may seem like a no-brainer, this is often a code smell which can be better remedied by e.g.,
+A key trade-off when contrasting _Property Setter Injection_ with _Constructor Injection_ is that adding a dependency to a constructor can have knock-on effects in terms of requiring you to create lots of constructors that just pass lots of parameters through to @:base(....)@. While dropping down to Property Setter Injection to save lots of typing may seem like a no-brainer, this is often a code smell which can be better remedied by e.g.,
 * favoring "Composition over Inheritance":http://stackoverflow.com/questions/49002/prefer-composition-over-inheritance
 * consolidating sets of parameters that travel in herds into a type that encapsulates a higher level concept that covers why you always seem to need that set of inputs together
 * addressing the "Constructor over-injection smell":http://jeffreypalermo.com/blog/constructor-over-injection-anti-pattern/ by "refactoring to Facade Services":http://blog.ploeh.dk/2010/02/02/RefactoringToAggregateServices.aspx
