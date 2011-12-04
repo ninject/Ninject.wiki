@@ -26,7 +26,7 @@ There are four built-in scopes available in Ninject:
 
 If no scope is specified, by default, the @StandardKernel@ will use the _Transient_ scope. This default scoping also applies to "implicit self bindings of concrete types":https://github.com/ninject/ninject/wiki/Dependency-Injection-With-Ninject
 
-You can also easily define you own scopes using the @.InScope(Func<object> o)@ method. Note that the releasing of instances is subject to the "implications of the Cache and Collect system described here":https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2
+You can also easily define your own scopes using the @.InScope(Func<object> o)@ method. Note that the releasing of instances is subject to the "implications of the Cache and Collect system described here":https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2
 
 Here's a simple test demonstrating how a custom scope works:
 
