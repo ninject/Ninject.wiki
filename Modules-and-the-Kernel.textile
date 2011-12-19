@@ -50,7 +50,7 @@ bc. class WeaponsModule {
     _useMeleeWeapons = useMeleeWeapons;
   }
   public void Load() {
-    if (useMeleeWeapons)
+    if (_useMeleeWeapons)
       Bind<IWeapon>().To<Sword>();
     else
       Bind<IWeapon>().To<Shuriken>();
