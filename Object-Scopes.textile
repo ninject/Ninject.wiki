@@ -22,7 +22,7 @@ There are four built-in scopes available in Ninject:
 | Transient | @.InTransientScope()@ | A new instance of the type will be created each time one is requested. (This is the default scope) |
 | Singleton | @.InSingletonScope()@ | Only a single instance of the type will be created, and the same instance will be returned for each subsequent request. |
 | Thread | @.InThreadScope()@ | One instance of the type will be created per thread. |
-| Request | @.InRequestScope()@ | One instance of the type will be created per web request, and will be destroyed when the request ends. __Note that this does not apply to WCF as of Ninject v2.2 unless you've explicitly wired up your WCF hosting to work under your @HttpRequest@ context__.  If you want to use this for WCF REST services, you can find an example of this at https://github.com/chafey/Ninject-2.2-Wcf-Rest-Example |
+| Request | @.InRequestScope()@ | One instance of the type will be created per web request, and will be destroyed when the request ends. __Note that this does not apply to WCF as of Ninject v2.2 unless you've explicitly wired up your WCF hosting to work under your @HttpRequest@ context__.  If you want to use this for WCF REST services, you can find an example of this "here":https://github.com/chafey/Ninject-2.2-Wcf-Rest-Example. |
 
 If no scope is specified, by default, the @StandardKernel@ will use the _Transient_ scope. This default scoping also applies to "implicit self bindings of concrete types":https://github.com/ninject/ninject/wiki/Dependency-Injection-With-Ninject
 
