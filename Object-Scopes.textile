@@ -77,7 +77,7 @@ For http server applications hosted under IIS, you can use @InRequestScope()@ to
 *IMPORTANT*
 The Ninject kernel maintains a reference to all objects created via @InRequestScope()@.  To ensure @InRequestScope()@ objects are destroyed, you need to do one of the following:
 # Destroy your kernel after each request (this is not recommended)
-# Use the ASP.NET Extension.
+# Use the Ninject.Web.Mvc or Ninject.Web extensions.  
 # Register the @OnePerRequestModule@ with IIS.  @OnePerRequestModule@ is an @IHttpModule@ provided by Ninject that will hook the end request callback and deactivate instances with the kernel for you.  You can register it using the following XML in your Web.Config:
 
 bc. <configuration>
