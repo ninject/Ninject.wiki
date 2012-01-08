@@ -22,7 +22,7 @@ There are four built-in scopes available in Ninject:
 | Transient | @.InTransientScope()@ | A new instance of the type will be created each time one is requested. (This is the default scope) |
 | Singleton | @.InSingletonScope()@ | Only a single instance of the type will be created, and the same instance will be returned for each subsequent request. |
 | Thread | @.InThreadScope()@ | One instance of the type will be created per thread. |
-| Request | @.InRequestScope()@ | One instance of the type will be created per web request, and will be destroyed when the request ends. __Note that this does not apply to WCF as of Ninject v2.2 unless you've explicitly wired up your WCF hosting to work under your @HttpRequest@ context__.  If you want to use this for WCF REST services, you can find an example of this "here":https://github.com/chafey/Ninject-2.2-Wcf-Rest-Example. |
+| Request | @.InRequestScope()@ | One instance of the type will be created for each web request.  See the section "InRequestScope" below for more information before using this.|
 
 If no scope is specified, by default, the @StandardKernel@ will use the _Transient_ scope. This default scoping also applies to "implicit self bindings of concrete types":https://github.com/ninject/ninject/wiki/Dependency-Injection-With-Ninject
 
@@ -69,5 +69,27 @@ public class NinjectCustomScopeExample
     Assert.Same( testA3, testA1 );
   }
 }
+
+h1. InRequestScope
+
+For http server applications hosted under IIS, you can use @InRequestScope()@ to have Ninject create a single instance for each http request handled by your application.  For @InRequestScope()@ bound instances, Ninject will use @HttpContext.Current@ as the scoping object.  Note that you do not have to use @InRequestScope()@ to use Ninject with your http server application - you can use @InTransientScope()@ and even @InSingletonScope()@ if those behaviors are desired.  The main reason for using @InRequestScope()@ is to make sure that a single instance of an object is shared by all objects created via the Ninject kernel for that http request (e.g. share an object that is expensive to create).   
+
+*IMPORTANT*
+The Ninject kernel maintains a reference to all objects created via @InRequestScope()@.  To ensure @InRequestScope()@ objects are destroyed, you need to do one of the following:
+# Destroy your kernel after each request (this is not recommended)
+# Use the ASP.NET Extension.
+# Register the @OnePerRequestModule@ with IIS.  @OnePerRequestModule@ is an @IHttpModule@ provided by Ninject that will hook the end request callback and deactivate instances with the kernel for you.  You can register it using the following XML in your Web.Config:
+
+bc. <configuration>
+  <system.web>
+    <httpModules>
+      <add name="OnePerRequestModule" type="Ninject.OnePerRequestModule"/>
+    </httpModules>
+  <system.web>
+<configuration>
+
+h2. WCF Support
+
+Currently @InRequestScope@ does not work for WCF based services out of the box.  An example of how to get Ninject integrated with WCF REST services can be found "here":https://github.com/chafey/Ninject-2.2-Wcf-Rest-Example.  __Note that WCF integration is much improved in Ninject 3.0__.
 
 p. Continue reading: [[Modules and the Kernel]]
