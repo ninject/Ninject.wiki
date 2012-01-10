@@ -90,6 +90,6 @@ bc. <configuration>
 
 h2. WCF Support
 
-Currently @InRequestScope@ does not work for WCF based services out of the box.  An example of how to get Ninject integrated with WCF REST services can be found "here":https://github.com/chafey/Ninject-2.2-Wcf-Rest-Example.  __Note that WCF integration is much improved in Ninject 3.0__.
+ Ninject 2.2 does not support @InRequestScope@ for WCF based services.  Ninject 3.0 does support WCF based services and will scope objects bound with @InRequestScope@  to @OperationContext.Current@.  An example of how to get Ninject integrated with WCF REST services can be found "here":https://github.com/chafey/Ninject-2.2-Wcf-Rest-Example.
 
 p. Continue reading: [[Modules and the Kernel]]
