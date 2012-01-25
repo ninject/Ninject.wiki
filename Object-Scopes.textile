@@ -75,10 +75,13 @@ h1. InRequestScope
 For http server applications hosted under IIS, you can use @InRequestScope()@ to have Ninject create a single instance for each http request handled by your application.  For @InRequestScope()@ bound instances, Ninject will use @HttpContext.Current@ as the scoping object.  Note that you do not have to use @InRequestScope()@ to use Ninject with your http server application - you can use @InTransientScope()@ and even @InSingletonScope()@ if those behaviors are desired.  The main reason for using @InRequestScope()@ is to make sure that a single instance of an object is shared by all objects created via the Ninject kernel for that http request (e.g. share an object that is expensive to create).   
 
 *IMPORTANT*
-The Ninject kernel maintains a reference to all objects created via @InRequestScope()@.  To ensure @InRequestScope()@ objects are destroyed, you need to do one of the following:
-# Destroy your kernel after each request (this is not recommended)
-# Use the Ninject.Web.Mvc or Ninject.Web extensions.  
-# Register the @OnePerRequestModule@ with IIS.  @OnePerRequestModule@ is an @IHttpModule@ provided by Ninject that will hook the end request callback and deactivate instances with the kernel for you.  You can register it using the following XML in your Web.Config:
+The Ninject kernel maintains a weak reference to scoping objects and will automatically dispose of objects associated with the scoping object when the weak reference to it is no longer valid.  Since @InRequestScope()@ uses @HttpContext.Current@ as the scoping object, any associated objects created will not be destroyed until @HttpContext.Current@ is destroyed.  Since IIS/.NET manages the lifecycle of @HttpContext@ objects, disposal of your objects is tied to whenever IIS/.NET decides to destroy the HttpContext object and that may not be predictable.  To get more deterministic behavior, you can do any of the following:
+# Register the @OnePerRequestModule@ with IIS (see below for more detail)
+# Use the Ninject.Web.Mvc or Ninject.Web extensions which can register @OnePerRequestModule@ for you.
+# Create your kernel and destroy it for each request (this is not recommended)
+
+*OnePerRequestModule*
+@OnePerRequestModule@ is an @IHttpModule@ provided by Ninject that will hook the end request callback and deactivate instances associated with @HttpContext.Current@ in the Ninject kernel for you.  You can register it using the following XML in your Web.Config:
 
 bc. <configuration>
   <system.web>
