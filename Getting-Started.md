@@ -1,6 +1,7 @@
 To get the bits, you can 
 
-* download from the [Ninject site](http://ninject.org/download) 
+* Install it from [Nuget](http://nuget.org/packages?q=Ninject&sortOrder=package-download-count)
+* Download from [Ninject site](http://ninject.org/download) 
 * [fork it from GitHub](https://github.com/ninject/ninject)
 * take a [pre-built version from the CodeBetter TeamCity build farm](http://teamcity.codebetter.com/project.html?projectId=project3)
 
