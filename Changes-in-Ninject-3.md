@@ -1,4 +1,3 @@
-
 Link to [thread announcing Ninject 3 RC Availability](http://groups.google.com/group/ninject/browse_thread/thread/f7756dbc2e5aab33)
 
 ## Links to Remo Gloor's Blogs
@@ -7,6 +6,6 @@ Link to [thread announcing Ninject 3 RC Availability](http://groups.google.com/g
 * [Ninject constructor selection preview](http://www.planetgeek.ch/2011/05/28/ninject-constructor-selection-preview/)
 
 
-Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
+Go back to the [Home page](https://github.com/ninject/ninject/wiki) or the [Table of Contents](https://github.com/ninject/ninject/wiki/Table-of-Contents)
 
 Continue reading: [[Why Use Ninject?]]
