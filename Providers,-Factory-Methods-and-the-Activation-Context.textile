@@ -54,4 +54,8 @@ bc. Bind<IWeapon>().ToMethod(context => new Sword());
 
 The provided @Func@ will be bound to the service type for deferred binding and called later when a new instance of the service (i.e. @IWeapon@)  is required.
 
+h3. Ninject.Extensions.Factory
+
+This is a new extension with Ninject 3.0 that will automatically implement factories for you.  See "Remo Gloor's blog Post":http://www.planetgeek.ch/2011/12/31/ninject-extensions-factory-introduction/ blog post for an introduction.
+
 Continue reading: [[The Activation Process]]
