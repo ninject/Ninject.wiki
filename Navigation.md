@@ -1,3 +1,4 @@
+<code id="wiki-datascript">
 <script>
         var data = [
             {
@@ -69,3 +70,4 @@
             }
         ];
 </script>
+</code>
