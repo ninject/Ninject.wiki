@@ -120,8 +120,8 @@ The Ninject kernel maintains a weak reference to scoping objects and will automa
     <httpModules>
       <add name="OnePerRequestModule" type="Ninject.OnePerRequestModule"/>
     </httpModules>
-  <system.web>
-<configuration>
+  </system.web>
+</configuration>
 ```
 
 ## WCF Support
