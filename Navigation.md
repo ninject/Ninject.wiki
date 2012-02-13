@@ -1,5 +1,3 @@
-<code id="wiki-datascript">
-<script>
         var data = [
             {
                 label: 'Saurischia',
@@ -69,5 +67,3 @@
                 ]
             }
         ];
-</script>
-</code>
