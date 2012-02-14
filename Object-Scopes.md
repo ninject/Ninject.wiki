@@ -11,6 +11,17 @@ In many cases, the same instance of a type needs to be used throughout your appl
         }
     }
 ```
+<pre class="brush: csharp">
+    sealed class Shogun 
+    {
+        public static readonly Shogun Instance = new Shogun();
+        private Shogun() { }
+        public void RuleWithIronFist() 
+        {
+            ...
+        }
+    }
+</pre>
 
 The problem with this is you basically have to lock down your type. Doing things this way will make your code end up rigid and inflexible. In particular, it'll be very difficult to unit test code that's implemented this way.
 
