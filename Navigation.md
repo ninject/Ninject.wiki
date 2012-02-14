@@ -3,7 +3,7 @@
             {
                 label: 'Saurischia',
                 children: [
-                    {label: '<a href="df">Herrerasaurians</a>'},
+                    {label: '<a href="javascript:showNinjectWikiPage(\'ninject\', \'Object Scopes\')">Herrerasaurians</a>'},
                     {
                         label: 'Theropods',
                         children: [
