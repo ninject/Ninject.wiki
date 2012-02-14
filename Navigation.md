@@ -2,7 +2,7 @@
         var data = [
             {
                 label: 'Ninject',
-                href: 'javascript:showNinjectWikiPage(\'ninject\', \'\')'
+                href: 'javascript:showNinjectWikiPage(\'ninject\', \'\')',
                 children: [
                     {
                         label: 'Object Scopes',
@@ -12,7 +12,7 @@
             },
             {
                 label: 'MVC3',
-                href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'MVC3\')'
+                href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'MVC3\')',
                 children: [
                     {
                         label: 'Setting up an MVC3 application',
