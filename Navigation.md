@@ -1,4 +1,4 @@
-<pre>
+<pre><code>
         var data = [
             {
                 label: 'Saurischia',
@@ -68,4 +68,4 @@
                 ]
             }
         ];
-</pre>
+</code></pre>
