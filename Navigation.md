@@ -1,73 +1,23 @@
 <pre><code>
         var data = [
             {
-                label: 'Saurischia',
+                label: 'Ninject',
+                href: 'javascript:showNinjectWikiPage(\'ninject\', \'\')'
                 children: [
                     {
-                        label: 'Herrerasaurians',
+                        label: 'Object Scopes',
                         href: 'javascript:showNinjectWikiPage(\'ninject\', \'Object Scopes\')'
                     },
-                    {
-                        label: 'Theropods',
-                        children: [
-                            {label: '<a href="df">Coelophysoids</a>'},
-                            {label: 'Ceratosaurians'},
-                            {label: 'Spinosauroids'},
-                            {label: 'Carnosaurians'},
-                            {
-                                label: 'Coelurosaurians',
-                                children: [
-                                    {label: 'Tyrannosauroids'},
-                                    {label: 'Ornithomimosaurians'},
-                                    {label: 'Therizinosauroids'},
-                                    {label: 'Oviraptorosaurians'},
-                                    {label: 'Dromaeosaurids'},
-                                    {label: 'Troodontids'},
-                                    {label: 'Avialans'}
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        label: 'Sauropodomorphs',
-                        children: [
-                            {label: 'Prosauropods'},
-                            {
-                                label: 'Sauropods',
-                                children: [
-                                    {label: 'Diplodocoids'},
-                                    {
-                                        label: 'Macronarians',
-                                        children: [
-                                            {label: 'Brachiosaurids'},
-                                            {label: 'Titanosaurians'}
-                                        ]
-                                    }
-                                ]
-                            }
-                        ]
-                    }
                 ]
             },
             {
-                label: 'Ornithischians',
+                label: 'MVC3',
+                href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'MVC3\')'
                 children: [
-                    {label: 'Heterodontosaurids'},
                     {
-                        label: 'Thyreophorans',
-                        children: [
-                            {label: 'Ankylosaurians'},
-                            {label: 'Stegosaurians'}
-                        ]
+                        label: 'Setting up an MVC3 application',
+                        href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'Setting up an MVC3 application\')'
                     },
-                    {
-                        label: 'Ornithopods',
-                        children: [
-                            {label: 'Hadrosaurids'}
-                        ]
-                    },
-                    {label: 'Pachycephalosaurians'},
-                    {label: 'Ceratopsians'}
                 ]
             }
         ];
