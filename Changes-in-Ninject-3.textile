@@ -10,7 +10,6 @@ h2. Change in Default Constructor Selection
 
 Ninject 2.2 has an issue where the constructor it selects can change.  Here is an example:
 
-
 bc. class Foo {
   Foo() {}
   Foo(Bar bar) {}
