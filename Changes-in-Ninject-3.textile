@@ -1,0 +1,37 @@
+Link to "thread announcing Ninject 3 RC Availability":http://groups.google.com/group/ninject/browse_thread/thread/f7756dbc2e5aab33
+
+h2. Links to Remo Gloor's Blogs
+
+* "New Features and changes of Ninject 3.0":http://www.planetgeek.ch/2011/12/30/new-features-and-changes-of-ninject-3-0/
+* "Ninject.Extensions.Factory introduction":http://www.planetgeek.ch/2011/12/31/ninject-extensions-factory-introduction/
+* "Ninject constructor selection preview":http://www.planetgeek.ch/2011/05/28/ninject-constructor-selection-preview/
+
+h2. Change in Default Constructor Selection
+
+Ninject 2.2 has an issue where the constructor it selects can change.  Here is an example:
+
+
+bc. class Foo {
+  Foo() {}
+  Foo(Bar bar) {}
+}
+kernel.Get<Foo>(); // The Foo() constructor is called by Ninject 2.2 the first time Foo is resolved
+kernel.Get<Bar>();
+kernel.Gt<Foo>(); // The Foo(Bar bar) constructor is called since Ninject 2.2 now knows about Bar.
+
+To resolve this issue, Ninject 3 will now choose the constructor with the most arguments it knows how to create:
+
+bc. class Foo {
+  Foo() {}
+  Foo(Bar bar) {}
+}
+kernel.Get<Foo>(); // The Foo(Bar bar) constructor is called by Ninject 3.0 
+kernel.Get<Bar>();
+kernel.Gt<Foo>(); // The Foo(Bar bar) constructor is called by Ninject 3.0
+
+This means the implicit bindings like self bindable types and closed generic types when there is only an open generic implementation should be included.  Bottom line - if you are upgrading to Ninject 3.0 from Ninject 2.2, check your bound types to make sure the correct constructor is used!
+
+
+Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
+
+Continue reading: [[Why Use Ninject?]]
