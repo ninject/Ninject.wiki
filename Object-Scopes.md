@@ -114,7 +114,7 @@ The Ninject kernel maintains a weak reference to scoping objects and will automa
 ## OnePerRequestModule
 <code>OnePerRequestModule</code> is an <code>IHttpModule</code> provided by Ninject that will hook the end request callback and deactivate instances associated with <code>HttpContext.Current</code> in the Ninject kernel for you.  You can register it using the following XML in your Web.Config:
 
-&lt;pre class="syntax brush-xml"&gt;
+<pre class="syntax brush-xml">
 &lt;configuration&gt;
   &lt;system.web&gt;
     &lt;httpModules&gt;
