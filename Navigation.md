@@ -52,6 +52,20 @@
                         label: 'Conventions-Based Binding',
                         href: 'javascript:showNinjectWikiPage(\'ninject\', \'Conventions-Based Binding\')'
                     },                
+                    {
+                        label: 'Extending Ninject',
+                        href: 'javascript:showNinjectWikiPage(\'ninject\', \'Extending Ninject\')'
+                        children: [
+                            {
+                                label: 'Building an IBindingResolver Component',
+                                href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'Building an IBindingResolver Component\')'
+                            },
+                            {
+                                label: 'Building an IMissingBindingResolver Component',
+                                href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'Building an IMissingBindingResolver Component\')'
+                            },
+                        ]                    
+                    },  
                 ]
             },
             {
