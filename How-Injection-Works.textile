@@ -2,22 +2,32 @@ Ninject relies on Reflection to analyze the types that it works with. However, s
 
 For example, given our @Samurai@ type:
 
-bc. class Samurai {
-  readonly IWeapon _weapon;
-  [Inject]
-  public Samurai(IWeapon weapon) {
-    _weapon = weapon;
-  }
-  public void Attack(string target) {
-    _weapon.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai
+{
+    readonly IWeapon weapon;
+    
+    [Inject]
+    public Samurai(IWeapon weapon)
+    {
+        this.weapon = weapon;
+    }
+  
+    public void Attack(string target) 
+    {
+        this.weapon.Hit(target);
+    }
 }
+</pre>
 
 Ninject will create a dynamic method that (basically) looks like this:
 
-bc. delegate(IWeapon weapon) {
+<pre class="syntax brush-csharp">
+delegate(IWeapon weapon)
+{
   return new Samurai(weapon);
 }
+</pre>
 
 Then, whenever the @StandardProvider@ associated with the @Samurai@ needs to create a new instance, it resolves the @IWeapon@ argument, and then passes it to the dynamic method, which in turn passes the @IWeapon@ to the constructor of @Samurai@ and returns the created instance.
 
