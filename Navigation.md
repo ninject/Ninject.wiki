@@ -8,6 +8,10 @@
                         label: 'Object Scopes',
                         href: 'javascript:showNinjectWikiPage(\'ninject\', \'Object Scopes\')'
                     },
+                    {
+                        label: 'Why use Ninject',
+                        href: 'javascript:showNinjectWikiPage(\'ninject\', \'Why use Ninject\')'
+                    },                
                 ]
             },
             {
