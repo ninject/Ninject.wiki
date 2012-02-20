@@ -73,7 +73,9 @@ for every concrete type you ever try to resolve. Bear in mind that only concrete
 
 Implicit self-bindings are generated in the default "Object Scope":http://github.com/ninject/ninject/wiki/Object-Scopes (we'll discuss that shortly). If necessary, you can override that by adding a binding of your own of the form:
 
-bc. Bind<Samurai>().ToSelf().// TODO add your rule overrides at the end, e.g. .InSingletonScope();
+<pre class="syntax brush-csharp">
+Bind<Samurai>().ToSelf(); // TODO add your rule overrides at the end, e.g. .InSingletonScope();
+</pre>
 
 h3. Registering more than one type binding for a service -- _contextual binding_
 
