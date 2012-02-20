@@ -52,6 +52,7 @@ class Samurai
         this.Weapon.Hit(target);
     }
 }
+</pre>
 
 While it may seem on the surface to be a much neater way of implementing dependency injection than Constructor Injection, there are a number of weaknesses in this approach:
 # you can no longer see at a glance what the type depends on
