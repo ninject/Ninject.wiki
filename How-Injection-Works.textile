@@ -25,7 +25,7 @@ Ninject will create a dynamic method that (basically) looks like this:
 <pre class="syntax brush-csharp">
 delegate(IWeapon weapon)
 {
-  return new Samurai(weapon);
+    return new Samurai(weapon);
 }
 </pre>
 
