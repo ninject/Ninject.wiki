@@ -2,12 +2,16 @@ h2. Modules
 
 With some dependency injection frameworks, your XML mapping files can quickly grow large and difficult to navigate. Even in some that aren't based on XML mapping files, you still end up with a big monster service binding sequence. With Ninject, your type bindings are collected into groups called modules. Each of these modules represents an independent segment of your application. They can be organized as you see fit in order to segregate your system into subsystems in a way that makes your overall architecture easy to grok. Modules just need to implement the @INinjectModule@ interface, but most should extend the @NinjectModule@ class for simplicity. Here's an example:
 
-bc. public class WarriorModule : NinjectModule {
-  public override void Load() {
-    Bind<IWeapon>().To<Sword>();
-    Bind<Samurai>().ToSelf().InSingletonScope();
-  }
+<pre class="syntax brush-csharp">
+public class WarriorModule : NinjectModule
+{
+    public override void Load() 
+    {
+        Bind<IWeapon>().To<Sword>();
+        Bind<Samurai>().ToSelf().InSingletonScope();
+    }
 }
+</pre>
 
 h2. The Kernel
 
@@ -17,53 +21,73 @@ Once you create modules, you load them into a container called the kernel. As th
 
 This example illustrates how to create a kernel, and activate and use an instance of the @Samurai@ type:
 
-bc. class Program {
-  public static void Main() {
-    IKernel kernel = new StandardKernel(new WarriorModule());
-    Samurai warrior = kernel.Get<Samurai>();
-    warrior.Attack("the evildoers");
-  }
+<pre class="syntax brush-csharp">
+class Program
+{
+    public static void Main() 
+    {
+        IKernel kernel = new StandardKernel(new WarriorModule());
+        Samurai warrior = kernel.Get<Samurai>();
+        warrior.Attack("the evildoers");
+    }
 }
+</pre>
 
 After Ninject works its magic, the result of the call to @Get()@ is a @Samurai@ armed with a @Sword@. Therefore, the call to the @Samurai.Attack()@ method results in the same output that we saw earlier: _Chopped the evildoers clean in half_. More information about the full process Ninject follows when @Get()@ is called is described in [[The Activation Process]].
 
 You can create as many modules as you'd like, and pass them all to the kernel's constructor:
 
-bc. class Module1 {
-  public void Load() { ... }
+<pre class="syntax brush-csharp">
+class Module1
+{
+    public void Load() { ... }
 }
-class Module2 {
-  public void Load() { ... }
+
+class Module2
+{
+    public void Load() { ... }
 }
-class Program {
-  public static void Main() {
-    IKernel kernel = new StandardKernel(new Module1(), new Module2(), ...);
-    ...
-  }
+
+class Program
+{
+    public static void Main()
+    {
+        IKernel kernel = new StandardKernel(new Module1(), new Module2(), ...);
+        ...
+    }
 }
+</pre>
 
 Also, keep in mind that modules are executed just like any other code in your application. Nothing says they're limited to a boring, static collection of bindings. You can always do more creative things like this:
 
-bc. class WeaponsModule {
-  private readonly bool _useMeleeWeapons;
-  public WeaponsModule(bool useMeleeWeapons) {
-    _useMeleeWeapons = useMeleeWeapons;
-  }
-  public void Load() {
-    if (_useMeleeWeapons)
-      Bind<IWeapon>().To<Sword>();
-    else
-      Bind<IWeapon>().To<Shuriken>();
-  }
+<pre class="syntax brush-csharp">
+class WeaponsModule
+{
+    private readonly bool useMeleeWeapons;
+    public WeaponsModule(bool useMeleeWeapons) {
+        this.useMeleeWeapons = useMeleeWeapons;
+    }
+
+    public void Load()
+    {
+        if (this.useMeleeWeapons)
+            Bind<IWeapon>().To<Sword>();
+        else
+            Bind<IWeapon>().To<Shuriken>();
+    }
 }
-class Program {
-  public static void Main() {
-    bool useMeleeWeapons = false;
-    IKernel kernel = new StandardKernel(new WeaponsModule(useMeleeWeapons));
-    Samurai warrior = kernel.Get<Samurai>();
-    warrior.Attack("the evildoers");
-  }
+
+class Program
+{
+    public static void Main()
+    {
+        bool useMeleeWeapons = false;
+        IKernel kernel = new StandardKernel(new WeaponsModule(useMeleeWeapons));
+        Samurai warrior = kernel.Get<Samurai>();
+        warrior.Attack("the evildoers");
+    }
 }
+</pre>
 
 This will result in our @Samurai@ being armed with a @Shuriken@, causing the output _Pierced the evildoers armor_. If you set the @useMeleeWeapons@ flag to true, the binding would be from @IWeapon@ to @Sword@, resulting in the output _Chopped the evildoers clean in half_. Many more advanced scenarios are possible, including reading configuration files, command-line arguments, and the like. And we still haven't even talked about contextual bindings! :)
 
@@ -71,11 +95,15 @@ h2. Dynamic Module Loading
 
 The extension class @Ninject.ModuleLoadExtensions@ contains a number of @IKernel@ extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from it's slot-in subsystems.
 
-bc. kernel.Load("*.dll");
+<pre class="syntax brush-csharp">
+kernel.Load("*.dll");
+</pre>
 
 This call will cause Ninject to search all DLLs in the current directory and load any _public_ INinjectModule classes it finds. The modules need to have a public parameterless constructor.
 
-bc. kernel.Load(AppDomain.CurrentDomain.GetAssemblies());
+<pre class="syntax brush-csharp">
+kernel.Load(AppDomain.CurrentDomain.GetAssemblies());
+</pre>
 
 This method takes a list of @Assembly@ to load, in this example it searches all of the assemblies already loaded in the current AppDomain's standard load context.
 
