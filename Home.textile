@@ -11,7 +11,7 @@ Ninject is:
 
 *Note: This wiki/site is for the main version of Ninject, which is a ground-up rewrite of "Ninject 1":http://github.com/enkari/ninject1. The implementation relies heavily on LINQ, so if you're not targeting the .NET Framework 3.5 or higher (or equivalent Silverlight/Compact/Mono versions), you'll need to use version 1 of Ninject.*
 
-Continue reading: [[Why use Ninject?]]
+Continue reading: [[Why use Ninject]]?
 
 If you're very familiar with, or relying on materials targeting v1, you'll want to read [[changes in Ninject 2]].
 
