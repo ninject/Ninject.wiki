@@ -7,18 +7,25 @@ The primary DI pattern is *Constructor Injection*. When activating an instance o
 # If no constructors have an @[Inject]@ attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # If no constructors are defined, Ninject will select the default parameterless constructor (assuming there is one).
 
-bc. class Samurai {
-  readonly IWeapon _weapon;
-  [Inject]
-  public Samurai(IWeapon weapon) {
-    if(weapon == null)
-      throw new ArgumentNullException("weapon");
-    _weapon = weapon;
-  }
-  public void Attack(string target) {
-    _weapon.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai 
+{
+    readonly IWeapon weapon;
+  
+    [Inject]
+    public Samurai(IWeapon weapon)
+    {
+        if(weapon == null)
+            throw new ArgumentNullException("weapon");
+        this.weapon = weapon;
+    }
+  
+    public void Attack(string target)
+    {
+        this.weapon.Hit(target);
+    }
 }
+</pre>
 
 The implementation style above offers the following benefits:
 # the full set of dependencies are visible at a glance in a single place
@@ -34,12 +41,16 @@ h2. Property Setter Injection
 
 Here's an example of the same @Samurai@ class using Property Setter Injection. For a property to be injected it must be annotated with @[Inject]@. Unlike constructor injection, you can have multiple properties decorated with an @[Inject]@ attribute.
 
-bc. class Samurai {
-  [Inject]
-  public IWeapon Weapon { private get; set; }
-  public void Attack(string target) {
-     Weapon.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai 
+{    
+    [Inject]
+    public IWeapon Weapon { private get; set; }
+  
+    public void Attack(string target) 
+    {
+        this.Weapon.Hit(target);
+    }
 }
 
 While it may seem on the surface to be a much neater way of implementing dependency injection than Constructor Injection, there are a number of weaknesses in this approach:
@@ -54,16 +65,23 @@ h2. Setter Method Injection
 
 Similar to the manner in which one can have dependencies fed in via (auto- or manually implemented) property setters, one can have one or more methods decorated with the @[Inject]@ attribute. Each will be called during the composition of the object graph, there is no guarantee on which order they will be invoked.
 
-bc. class Samurai {
-  IWeapon _weapon;
-  [Inject]
-  public void Arm(IWeapon weapon) {
-    _weapon = weapon;
-  }
-  public void Attack(string target) {
-    _weapon.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai
+{
+    IWeapon weapon;
+  
+    [Inject]
+    public void Arm(IWeapon weapon)
+    {
+        this.weapon = weapon;
+    }
+  
+    public void Attack(string target) 
+    {
+        this.weapon.Hit(target);
+    }
 }
+</pre>
 
 _Setter Method Injection_ is really just a special case of _Property Setter Injection_ without the implicit @set_PropertyName@ method name under the hood that's actually being run under the covers and hence also suffers from all the negatives of Property Setter Injection.
 
