@@ -1,7 +1,7 @@
 The internals of Ninject are broken up into components that are wired together using a lightweight Inversion of Control container (yes, Ninject is actually two Dependency Injection frameworks).  This allows custom behavior to be inserted into the resolution pipeline.  The components that Ninject use are all accessed from the *Components* property off of @IKernel@.  These components are generally loaded from a subclass of @KernelBase@ such as @StandardKernel@ but can also be added externally.
 
 This is @StandardKernel.AddComponents()@ as it exists in version 2.2:
-```c#
+<pre class="syntax brush-csharp">
 Components.Add<IPlanner, Planner>();
 Components.Add<IPlanningStrategy, ConstructorReflectionStrategy>();
 Components.Add<IPlanningStrategy, PropertyReflectionStrategy>();
@@ -45,7 +45,7 @@ Components.Add<ICachePruner, GarbageCollectionCachePruner>();
 Components.Add<IModuleLoader, ModuleLoader>();
 Components.Add<IModuleLoaderPlugin, CompiledModuleLoaderPlugin>();
 #endif
-```
+</pre>
 
 h2. Component Extension Points
 
@@ -73,7 +73,7 @@ Objects created by Ninject are activated after creation and deactivated when the
 
 A good example of an activation strategy is the built-in `StartableStrategy`. It checks to see if the instance is of type `IStartable` and if so calls Start or Stop on it.
 
-```c#
+<pre class="syntax brush-csharp">
 public class StartableStrategy : ActivationStrategy
 {
   public override void Activate(IContext context, InstanceReference reference)
@@ -86,7 +86,7 @@ public class StartableStrategy : ActivationStrategy
     reference.IfInstanceIs<IStartable>(x => x.Stop());
   }
 }
-```
+</pre>
 
 h3. ISelector
 
@@ -114,40 +114,40 @@ You can also affect the behavior of Ninject by deriving from KernelBase itself a
 
 h3. Inject
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Injects the specified existing instance, without managing its lifecycle.
 /// </summary>
 /// <param name="instance">The instance to inject.</param>
 /// <param name="parameters">The parameters to pass to the request.</param>
 void Inject(object instance, params IParameter[] parameters)
-```
+</pre>
 
 h3. Release
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Deactivates and releases the specified instance if it is currently managed by Ninject.
 /// </summary>
 /// <param name="instance">The instance to release.</param>
 /// <returns><see langword="True"/> if the instance was found and released; otherwise <see langword="false"/>.</returns>
 bool Release(object instance)
-```
+</pre>
 
 h3. CanResolve
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Determines whether the specified request can be resolved.
 /// </summary>
 /// <param name="request">The request.</param>
 /// <returns><c>True</c> if the request can be resolved; otherwise, <c>false</c>.</returns>
 bool CanResolve(IRequest request)
-```
+</pre>
 
 h3. Resolve
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Resolves instances for the specified request. The instances are not actually resolved
 /// until a consumer iterates over the enumerator.
@@ -155,11 +155,11 @@ h3. Resolve
 /// <param name="request">The request to resolve.</param>
 /// <returns>An enumerator of instances that match the request.</returns>
 IEnumerable<object> Resolve(IRequest request)
-```
+</pre>
 
 h3. CreateRequest
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Creates a request for the specified service.
 /// </summary>
@@ -170,70 +170,70 @@ h3. CreateRequest
 /// <param name="isUnique"><c>True</c> if the request should return a unique result; otherwise, <c>false</c>.</param>
 /// <returns>The created request.</returns>
 IRequest CreateRequest(Type service, Func<IBindingMetadata, bool> constraint, IEnumerable<IParameter> parameters, bool isOptional, bool isUnique)
-```
+</pre>
 
 h3. BeginBlock
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Begins a new activation block, which can be used to deterministically dispose resolved instances.
 /// </summary>
 /// <returns>The new activation block.</returns>
 IActivationBlock BeginBlock()
-```
+</pre>
 
 h3. GetBindings
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Gets the bindings registered for the specified service.
 /// </summary>
 /// <param name="service">The service in question.</param>
 /// <returns>A series of bindings that are registered for the service.</returns>
 IEnumerable<IBinding> GetBindings(Type service)
-```
+</pre>
 
 It is preferable to create a component that implements @IBindingResolver@.
 
 h3. GetBindingPrecedenceComparer
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Returns an IComparer that is used to determine resolution precedence.
 /// </summary>
 /// <returns>An IComparer that is used to determine resolution precedence.</returns>
 IComparer<IBinding> GetBindingPrecedenceComparer()
-```
+</pre>
 
 This method returns an @IComparer@ that decides the precendence of bindings.  The default is to prefer explicit bindings over implicit and [[contextual binding]]s over unconditional bindings.
 
 h3. SatifiesRequest
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Returns a predicate that can determine if a given IBinding matches the request.
 /// </summary>
 /// <param name="request">The request/</param>
 /// <returns>A predicate that can determine if a given IBinding matches the request.</returns>
 Func<IBinding, bool> SatifiesRequest(IRequest request)
-```
+</pre>
 
 h3. HandleMissingBinding
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Attempts to handle a missing binding for a request.
 /// </summary>
 /// <param name="request">The request.</param>
 /// <returns><c>True</c> if the missing binding can be handled; otherwise <c>false</c>.</returns>
 bool HandleMissingBinding(IRequest request)
-```
+</pre>
 
 It is preferable to create a component that implements @IMissingBindingResolver@.
 
 h3. CreateContext
 
-```c#
+<pre class="syntax brush-csharp">
 /// <summary>
 /// Creates a context for the specified request and binding.
 /// </summary>
@@ -241,4 +241,4 @@ h3. CreateContext
 /// <param name="binding">The binding.</param>
 /// <returns>The created context.</returns>
 IContext CreateContext(IRequest request, IBinding binding)
-```
+</pre>
