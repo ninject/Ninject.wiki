@@ -8,7 +8,9 @@ h3. Multiple bindings - for Multi-Injection
 
 This mechanism allows you to get a set of related service implementations at the same time - this is _not_ contextual binding. You use this mechanism by requesting a @IEnumerable<>@, @T[]@ array or @List<T>@ in the target - see "Multi-injection":https://github.com/ninject/ninject/wiki/Multi-injection
 
-bc. class Warrior {
+<pre class="syntax brush-csharp">
+class Warrior 
+{
     readonly IEnumerable<IWeapon> _weapons;
     public Warrior( IEnumerable<IWeapon> weapons) {
         _weapons=weapons;
@@ -18,6 +20,7 @@ bc. class Warrior {
             Console.WriteLine(weapon.Hit(victim));
     }
 }
+</pre>
 
 h1. Simple constrained resolution: _Named bindings_
 
@@ -25,12 +28,15 @@ Named bindings are the simplest (and most common) form of conditional binding, a
 
 # In your _type bindings_, you register multiple _type bindings_ for the same _service type_, but add _binding metadata_ so you'll be able to indicate which one is appropriate in your condition later:-
 
-bc.. Bind<IWeapon>().To<Shuriken>().Named("Strong");
+<pre class="syntax brush-csharp">
+Bind<IWeapon>().To<Shuriken>().Named("Strong");
 Bind<IWeapon>().To<Dagger>().Named("Weak");
+</pre>
 
 p. 2. At the target location, you indicate the name you want to use in the given context:-
 
-bc.. class WeakAttack {
+<pre class="syntax brush-csharp">
+class WeakAttack {
     readonly IWeapon _weapon;
     public([Named("Weak")] IWeapon weakWeapon)
         _weapon = weakWeapon;
@@ -39,6 +45,7 @@ bc.. class WeakAttack {
         Console.WriteLine(_weapon.Hit(victim));
     }
 }
+</pre>
 
 p. 3. alternately, you can programmatically request a specificly named instance of a service directly (but be careful - doing so directly is typically an instance of the "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx) by doing:
 
@@ -59,7 +66,8 @@ h2. Constraining the binding selection via @ConstraintAttribute@-derived attribu
 
 @ConstraintAttribute@ is an abstract attribute class from which one can derive your own constraints which filter the set of eligible bindings for injection into a target. Example usage is as follows:
 
-bc.. // will work just as well without this line, but it's more correct and important for IntelliSense etc.
+<pre class="syntax brush-csharp">
+// will work just as well without this line, but it's more correct and important for IntelliSense etc.
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
     AllowMultiple = true, Inherited = true)]
 public class Swimmer : ConstraintAttribute {
@@ -79,10 +87,12 @@ class AmphibiousAttack {
         Assert.IsType<SpecialNinja>(warrior);
     }
 }
+</pre>
 
 p. The above is a basic example of using the metadata to guide the selection of the appropriate binding. Here are some other examples:
 
-bc.. [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, 
+<pre class="syntax brush-csharp">
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, 
     AllowMultiple = true, Inherited = true)]
 public class NonSwimmer : ConstraintAttribute {
     public override bool Matches(IBindingMetadata metadata) {
@@ -94,14 +104,17 @@ class OnLandAttack {
         Assert.IsType<Samurai>(warrior);
     }
 }
+</pre>
 
 p. Since the conditionals are attached to the target, if no conditional is specified on the target then all bindings will be used.  The following code will throw an @ActivationException@ because the results are ambiguous.
 
-bc.. class JustAttack {
+<pre class="syntax brush-csharp">
+class JustAttack {
     // Note: This will fail because we have three matching bindings.
     public JustAttack(IWarrior warrior) {
     }
 }
+</pre>
 
 p. If this is not what you want then see the next section on binding-based conditionals.
 
@@ -118,15 +131,18 @@ Bind<IWarrior>().To<SpecialNinja>().WhenInjectedInto(typeof(AmphibiousAttack));
 
 p. There are a multiple constraint options, all specified via a @When...@ option at the end of the type binding. The simplest form are ones driven by straightforward marker attributes, without any need to derive from base classes etc.
 
-bc.. class SwimmerNeeded : Attribute{}
+<pre class="syntax brush-csharp">
+class SwimmerNeeded : Attribute{}
 class ClimberNeeded : Attribute{}
+</pre>
 
 p. This allows one to define constraints based on any of the following:
 # the _Target_: the parameter being injected into
 # the _Member_: the property, method or constructor itself
 # the _Class_: the class Type within which the Member or Target is defined within
 
-bc.. class WarriorsModule : Ninject.Modules.NinjectModule {
+<pre class="syntax brush-csharp">
+class WarriorsModule : Ninject.Modules.NinjectModule {
     public override void Load() {
         Bind<IWarrior>().To<Ninja>();
         Bind<IWarrior>().To<Samurai>().WhenClassHas<ClimberNeeded>();
@@ -134,10 +150,12 @@ bc.. class WarriorsModule : Ninject.Modules.NinjectModule {
         Bind<IWarrior>().To<SpecialNinja>().WhenMemberHas<SwimmerNeeded>();
     }
 }
+</pre>
 
 p. Then the right things will happen when one resolves services such as:
 
-bc.. class MultiAttack {
+<pre class="syntax brush-csharp">
+class MultiAttack {
     public MultiAttack([ClimberNeeded] IWarrior MountainWarrior) {
     }
     [Inject, SwimmerNeeded]
@@ -153,6 +171,7 @@ class MountainousAttack {
     [Inject]
     IWarrior StandardMountainWarrior { get; set; }
 }
+</pre>
 
 h2. Specifying constraints on the type binding using arbitrary elements of the resolution request context
 
@@ -171,10 +190,12 @@ h2. Using the request context in a Factory or Factory Method to do contextual bi
 
 Another way of doing contextual resolution is to have the factory take the context into consideration. For example, people often use a pattern as follows to do logging:
 
-bc. class ClassThatLogs {
+<pre class="syntax brush-csharp">
+class ClassThatLogs {
     ILog _log = LogFactory.CreateLog(typeof(ClassThatLogs));
     // Sometimes one sees reflection based approaches too, which have efficiency issues
 }
+</pre>
 
 In the above, each logger 
 # needs to be customized for the context into which it is cut and pasted
@@ -186,12 +207,14 @@ bc. Bind<ILog>().ToMethod( context => LogFactory.CreateLog( context.Request.Targ
 
 Which enables having the loggers injected as follows:
 
-bc. class ClassThatLogs {
+<pre class="syntax brush-csharp">
+class ClassThatLogs {
     readonly ILog _log;
     public ClassThatLogs(ILog log){
         _log = log;
     }
 }
+</pre>
 
 The above are just examples. If you are really doing logging with Ninject in the picture, please refer to "Ninject.Extensions.Logging":https://github.com/ninject/ninject.extensions.logging which an extension for that very purpose.
 
