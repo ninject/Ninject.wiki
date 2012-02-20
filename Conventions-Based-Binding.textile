@@ -28,12 +28,16 @@ public class Service
 
 Then your bindings would look like this:
 
-bc. Bind<IConfigurationSource>().To<RemoteConfigurationSource>().WhereTargetHas<RemoteAttribute>();
+<pre class="syntax brush-csharp">
+Bind<IConfigurationSource>().To<RemoteConfigurationSource>().WhereTargetHas<RemoteAttribute>();
 Bind<IConfigurationSource>().To<LocalConfigurationSource>().WhereTargetHas<LocalAttribute>();
+</pre>
 
 However, if you'd rather not have to put the attributes in your constructor, you can rely on a conventions-based approach instead. For example, you can create a rule that says that if you want an instance of @RemoteConfigurationSource@, your argument has to begin with "remote", and if you want an instance of @LocalConfigurationSource@, it has to begin with "local". To do this, you would create bindings like this:
 
-bc. Bind<IConfigurationSource>().To<RemoteConfigurationSource>().Only(When.Context.Target.Name.BeginsWith("remote"));
+<pre class="syntax brush-csharp">
+Bind<IConfigurationSource>().To<RemoteConfigurationSource>().Only(When.Context.Target.Name.BeginsWith("remote"));
 Bind<IConfigurationSource>().To<LocalConfigurationSource>().Only(When.Context.Target.Name.BeginsWith("local"));
+</pre>
 
 By using these bindings, your consuming service could have a constructor with no attributes, as shown in the first code example on this page.
