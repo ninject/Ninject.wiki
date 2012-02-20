@@ -126,6 +126,7 @@ class Program
         warrior2.Attack("the evildoers");
     }
 }
+</pre>
 
 This results in the following output to be printed to the console:
 
