@@ -11,7 +11,7 @@ In many cases, the same instance of a type needs to be used throughout your appl
         }
     }
 ```
-<pre class="brush: csharp">
+<pre class="syntax brush-csharp">
     sealed class Shogun 
     {
         public static readonly Shogun Instance = new Shogun();
