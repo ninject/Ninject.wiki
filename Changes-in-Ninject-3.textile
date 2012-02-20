@@ -11,7 +11,8 @@ h2. Change in Default Constructor Selection
 Ninject 2.2 has an issue where the constructor it selects can change.  Here is an example:
 
 <pre class="syntax brush-csharp">
-class Foo {
+class Foo 
+{
     Foo() {}
     Foo(Bar bar) {}
 }
@@ -23,7 +24,8 @@ kernel.Get<Foo>(); // The Foo(Bar bar) constructor is called since Ninject 2.2 n
 To resolve this issue, Ninject 3 will now choose the constructor with the most arguments it knows how to create:
 
 <pre class="syntax brush-csharp">
-class Foo {
+class Foo 
+{
     Foo() {}
     Foo(Bar bar) {}
 }
