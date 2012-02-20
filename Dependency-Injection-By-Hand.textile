@@ -1,91 +1,130 @@
 So what's Ninject all about? First, let's examine the idea of dependency injection by walking through a simple example. Let's say you're writing the next blockbuster game, where noble warriors do battle for great glory. First, we'll need a weapon suitable for arming our warriors.
 
-bc. class Sword {
-  public void Hit(string target) {
-    Console.WriteLine("Chopped {0} clean in half", target);
-  }
+<pre class="syntax brush-csharp">
+class Sword 
+{
+    public void Hit(string target)
+    {
+        Console.WriteLine("Chopped {0} clean in half", target);
+    }
 }
+</pre>
 
 Then, let's create a class to represent our warriors themselves. In order to attack its foes, the warrior will need an @Attack()@ method. When this method is called, it should use its @Sword@ to strike its opponent.
 
-bc. class Samurai {
-  readonly Sword _sword;
-  public Samurai() {
-    _sword = new Sword();
-  }
-  public void Attack(string target) {
-    _sword.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai
+{
+    readonly Sword sword;
+    public Samurai() {
+        this.sword = new Sword();
+    }
+
+    public void Attack(string target)
+    {
+        this.sword.Hit(target);
+    }
 }
+</pre>
 
 Now, we can create our Samurai and do battle!
 
-bc. class Program {
-  public static void Main() {
-    Samurai warrior = new Samurai();
-    warrior.Attack("the evildoers");
-  }
+<pre class="syntax brush-csharp">
+class Program
+{
+    public static void Main() 
+    {
+        Samurai warrior = new Samurai();
+        warrior.Attack("the evildoers");
+    }
 }
+</pre>
 
 As you might imagine, this will print _Chopped the evildoers clean in half_ to the console. This works just fine, but what if we wanted to arm our @Samurai@ with another weapon? Since the @Sword@ is created inside the @Samurai@ class's constructor, we have to modify the implementation of the class in order to make this change.
 
 When a class is dependent on a concrete dependency, it is said to be _tightly coupled_ to that class. In this example, the @Samurai@ class is tightly coupled to the @Sword@ class. When classes are tightly coupled, they cannot be interchanged without altering their implementation. In order to avoid tightly coupling classes, we can use interfaces to provide a level of indirection. Let's create an interface to represent a weapon in our game.
 
-bc. interface IWeapon {
-  void Hit(string target);
+<pre class="syntax brush-csharp">
+interface IWeapon
+{
+    void Hit(string target);
 }
+</pre>
 
 Then, our @Sword@ class can implement this interface:
 
-bc. class Sword : IWeapon {
-  public void Hit(string target) {
-    Console.WriteLine("Chopped {0} clean in half", target);
-  }
+<pre class="syntax brush-csharp">
+class Sword : IWeapon
+{
+    public void Hit(string target) 
+    {
+        Console.WriteLine("Chopped {0} clean in half", target);
+    }
 }
+</pre>
 
 And we can alter our @Samurai@ class:
 
-bc. class Samurai {
-  private IWeapon _weapon;
-  public Samurai() {
-    _weapon = new Sword();
-  }
-  public void Attack(string target) {
-    _weapon.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai
+{
+    private IWeapon weapon;
+    public Samurai() 
+    {
+        this.weapon = new Sword();
+    }
+
+    public void Attack(string target) 
+    {
+        this.weapon.Hit(target);
+    }
 }
+</pre>
 
 Now our @Samurai@ can be armed with different weapons. But wait! The @Sword@ is still created inside the constructor of @Samurai@. Since we still need to alter the implementation of @Samurai@ in order to give our warrior another weapon, @Samurai@ is still tightly coupled to @Sword@.
 
 Fortunately, there is an easy solution. Rather than creating the @Sword@ from within the constructor of @Samurai@, we can expose it as a parameter of the constructor instead.
 
-bc. class Samurai {
-  private IWeapon _weapon;
-  public Samurai(IWeapon weapon) {
-    _weapon = weapon;
-  }
-  public void Attack(string target) {
-    _weapon.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai
+{
+    private IWeapon weapon;
+    public Samurai(IWeapon weapon) 
+    {
+        this.weapon = weapon;
+    }
+
+    public void Attack(string target) 
+    {
+        this.weapon.Hit(target);
+    }
 }
+</pre>
 
 Then, to arm our warrior, we can inject the @Sword@ via the @Samurai@ 's constructor. This is an example of dependency injection (specifically, _constructor injection_). Let's create another weapon that our @Samurai@ could use:
 
-bc. class Shuriken : IWeapon {
-  public void Hit(string target) {
-    Console.WriteLine("Pierced {0}'s armor", target);
-  }
+<pre class="syntax brush-csharp">
+class Shuriken : IWeapon
+{
+    public void Hit(string target)
+    {
+        Console.WriteLine("Pierced {0}'s armor", target);
+    }
 }
+</pre>
 
 Now, we can create an army of warriors:
 
-bc. class Program {
-  public static void Main() {
-    Samurai warrior1 = new Samurai(new Shuriken());
-    Samurai warrior2 = new Samurai(new Sword());
-    warrior1.Attack("the evildoers");
-    warrior2.Attack("the evildoers");
-  }
+<pre class="syntax brush-csharp">
+class Program
+{
+    public static void Main() 
+    {
+        Samurai warrior1 = new Samurai(new Shuriken());
+        Samurai warrior2 = new Samurai(new Sword());
+        warrior1.Attack("the evildoers");
+        warrior2.Attack("the evildoers");
+    }
 }
 
 This results in the following output to be printed to the console:
