@@ -14,26 +14,36 @@ h2. How Ninject decides what types to use for type and interface/abstract depend
 
 The most common thing you need to do is when the parameter being injected is specified as an interface - in that case we need to let Ninject know which concrete type to use to satisfy the interface. So if we have a service class as follows:-
 
-bc. class Samurai {
-  readonly IWeapon _weapon;
-  public Samurai(IWeapon weapon) {
-    _weapon = weapon;
-  }
-  public void Attack(string target) {
-    _weapon.Hit(target);
-  }
+<pre class="syntax brush-csharp">
+class Samurai 
+{
+    readonly IWeapon this.weapon;
+    public Samurai(IWeapon weapon) 
+    {
+        this.weapon = weapon;
+    }
+
+    public void Attack(string target) 
+    {
+        _weapon.Hit(target);
+    }
 }
+</pre>
 
 and we want to grab one like this:-
 
-bc. IKernel kernel = new StandardKernel();
+<pre class="syntax brush-csharp">
+IKernel kernel = new StandardKernel();
 var samurai = kernel.Get<Samurai>();
+</pre>
 
 In the above case, Ninject will select the single constructor defined as the one to use. Next, it tries to resolve a value for each of the constructor's arguments. But wait a second... @IWeapon@ is an interface. You can't create an instance of an interface itself, so how does Ninject know what implementation of @IWeapon@ to inject?
 
 This is accomplished through _type bindings_. A type binding (or just a binding) is a mapping between a service type (generally an interface or abstract class), and an implementation type to be used to satisfy such a service requirement (or instructions for how to decide which one via @ToMethod@ as we'll see later). Bindings are typically expressed via Ninject's fluent interface. For example, to arm our @Samurai@ with a @Sword@, we could declare the following binding:
 
-bc. Bind<IWeapon>().To<Sword>();
+<pre class="syntax brush-csharp">
+Bind<IWeapon>().To<Sword>();
+</pre>
 
 This binding means that whenever Ninject encounters a dependency on @IWeapon@, it will resolve an instance of @Sword@ and inject it. This dependency resolution process is a recursive one; that is, if @Sword@ has any dependencies of its own, they will also be resolved before the constructor of @Samurai@ is called. (Also, if the dependencies of @Sword@ have dependencies of thier own, they will be resolved in turn, and so on.) In this way, Ninject can wire up an entire graph of objects for you, with minimal work on your end. You just need to set up the path, and Ninject will follow it.
 
@@ -47,13 +57,17 @@ h3. Using the overloads with @Type@ parameters instead of the generic methods
 
 If you prefer, there are equivalent overloads of the @Bind<T>()@ and @To<T>()@ methods that are not generic methods, which can be useful for automating bulk binding of items you are discovering or scanning from other sources, e.g., one could do the binding above as follows instead:-
 
-bc. Bind(typeof(IWeapon)).To(typeof(Sword));
+<pre class="syntax brush-csharp">
+Bind(typeof(IWeapon)).To(typeof(Sword));
+</pre>
 
 h3. Skipping the type binding bit -- *Implicit self-binding* of concrete types
 
 TDD and interface-based programming styles often mean you're generally most commonly depending on interfaces. However, if the type you're resolving is a concrete type (like @Samurai@ above), Ninject will automatically create a default association via a mechanism called _implicit self binding_. It's as if there's a registration like this:
 
-bc. Bind<Samurai>().To<Samurai>();
+<pre class="syntax brush-csharp">
+Bind<Samurai>().To<Samurai>();
+</pre>
 
 for every concrete type you ever try to resolve. Bear in mind that only concrete types can be self-bound; abstract types and interfaces won't work (though there are a variety of "Ninject extensions":http://ninject.org/extensions available that e.g., allow one to plug in "Convention over Configuration":http://msdn.microsoft.com/en-us/magazine/dd419655.aspx based policies). Or... as with most things in Ninject, you can plug in your own strategy if you have specific requirements (but that customizability isn't in your face until you need it).
 
