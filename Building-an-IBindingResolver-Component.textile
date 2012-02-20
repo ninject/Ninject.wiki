@@ -1,4 +1,4 @@
-The @IBindingResolver@ interface is used by Ninject to locate bindings for resolution by the Kernel.  It is primarily used to map the type requested to a similar type in the binding map. Given a type it returns a collection of bindings that can potentially satisfy that type. The @StandardBindingResolver@ simply looks up values in the supplied dictionary:
+The <code class="syntax brush-csharp">IBindingResolver</code> interface is used by Ninject to locate bindings for resolution by the Kernel.  It is primarily used to map the type requested to a similar type in the binding map. Given a type it returns a collection of bindings that can potentially satisfy that type. The <code class="syntax brush-csharp">StandardBindingResolver</code> simply looks up values in the supplied dictionary:
 
 <pre class="syntax brush-csharp">
 /// <summary>
@@ -19,7 +19,7 @@ public class StandardBindingResolver : NinjectComponent, IBindingResolver
 }
 </pre>
 
-By creating additional binding resolvers you can affect how Ninject deals with those bindings.  For instance, the @OpenGenericBindingResolver@ that is included in @StandardKernel@ adds support for a binding where the generic parameters aren't specified: @kernel.Bind(typeof(IRepository<>)).To(typeof(InMemoryRepository<>)@  
+By creating additional binding resolvers you can affect how Ninject deals with those bindings.  For instance, the <code class="syntax brush-csharp">OpenGenericBindingResolver</code> that is included in <code class="syntax brush-csharp">StandardKernel</code> adds support for a binding where the generic parameters aren't specified: <code class="syntax brush-csharp">kernel.Bind(typeof(IRepository<>)).To(typeof(InMemoryRepository<>)</code>  
 
 Let's take a look at the source:
 
@@ -42,7 +42,7 @@ The meat of this method merely backs the generic type out to its open-generic fo
 
 h2. Creating Our Own Resolver
 
-Let's build a binding resolver that can deal with covariance.  Covariance is the ability for a generic type to stand in for a generic type with a more general type argument.  For instance, with @IEnumerable<out T>@, @IEnumerable<Ninja>@ can be substituted for @IEnumerable<IWarrior>@ because all _Ninjas_ are _IWarriors_ and @T@ has been marked for covariance with the @out@ keyword.
+Let's build a binding resolver that can deal with covariance.  Covariance is the ability for a generic type to stand in for a generic type with a more general type argument.  For instance, with <code class="syntax brush-csharp">IEnumerable<out T></code>, <code class="syntax brush-csharp">IEnumerable<Ninja></code> can be substituted for <code class="syntax brush-csharp">IEnumerable<IWarrior></code> because all _Ninjas_ are _IWarriors_ and <code class="syntax brush-csharp">T</code> has been marked for covariance with the <code class="syntax brush-csharp">out</code> keyword.
 
 <pre class="syntax brush-csharp">
 public class CovariantBindingResolver : NinjectComponent, IBindingResolver
@@ -72,11 +72,11 @@ public class CovariantBindingResolver : NinjectComponent, IBindingResolver
 }
 </pre>
 
-*Note:* _I'm using the .NET 4.0 @HasFlag()@ method for brevity.  Replace with your choice of implementation for .NET 3.5 or earlier._
+*Note:* _I'm using the .NET 4.0 <code class="syntax brush-csharp">HasFlag()</code> method for brevity.  Replace with your choice of implementation for .NET 3.5 or earlier._
 
 The implementation of this is pretty straight forward, we make sure the type is generic and has only one parameter (this can be modified to support any number of parameters).  We also check to make sure that parameter is covariant.  Once that has been established we walk all of the elements in the binding map looking for keys (types) that satisfy our requirements: same generic type definition and its type parameter is a subclass of the one we're looking for.
 
-The last thing we need to do is hook it up.  You can do this by sub-classing @StandardKernel@ and overriding @AddComponents@ or by adding the component where you build up your kernel.
+The last thing we need to do is hook it up.  You can do this by sub-classing <code class="syntax brush-csharp">StandardKernel</code> and overriding <code class="syntax brush-csharp">AddComponents</code> or by adding the component where you build up your kernel.
 
 <pre class="syntax brush-csharp">
 kernel.Components.Add<IBindingResolver, CovariantBindingResolver>();
