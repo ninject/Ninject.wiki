@@ -2,7 +2,7 @@
 
 Let's take a quick look at the @SelfBindingResolver@ in Ninject.
 
-```c#
+<pre class="syntax brush-csharp">
 public class SelfBindingResolver : NinjectComponent, IMissingBindingResolver
 {
     /// <summary>
@@ -40,7 +40,7 @@ public class SelfBindingResolver : NinjectComponent, IMissingBindingResolver
                && !service.ContainsGenericParameters;
     }
 }
-```
+</pre>
 
 This component is pretty straight forward. If the type being requested is not capable of being self-bound it returns an empty collection.  If it can be self-bound it returns a new binding.  When the Kernel receives the new binding it marks it as _implicit_ and adds it to the map (see [[binding precedence]] for more information on implicit bindings).
 
