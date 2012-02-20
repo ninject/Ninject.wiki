@@ -39,4 +39,4 @@ This means the implicit bindings like self bindable types and closed generic typ
 
 Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
 
-Continue reading: [[Why Use Ninject?]]
+Continue reading: [[Why Use Ninject]]?
