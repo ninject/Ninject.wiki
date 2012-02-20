@@ -1,16 +1,5 @@
 In many cases, the same instance of a type needs to be used throughout your application. The common way to achieve this goal is via the [Singleton pattern](http://en.wikipedia.org/wiki/Singleton_pattern). For example:
 
-```csharp
-    sealed class Shogun 
-    {
-        public static readonly Shogun Instance = new Shogun();
-        private Shogun() { }
-        public void RuleWithIronFist() 
-        {
-            ...
-        }
-    }
-```
 <pre class="syntax brush-csharp">
     sealed class Shogun 
     {
@@ -27,9 +16,9 @@ The problem with this is you basically have to lock down your type. Doing things
 
 Ninject makes it easy to re-use instances that are already created, without having to implement anything via code. All you need to do is tell Ninject to Bind the class in a singleton scope.
 
-```csharp
+<pre class="syntax brush-csharp">
 kernel.Bind<Shogun>().ToSelf().InSingletonScope();
-```
+</pre>
 
 Of course, this behavior will only work for instances requested from the kernel. (Resolving instances is explained in the next section.)
 
@@ -69,7 +58,7 @@ You can also easily define your own scopes using the <code>.InScope(Func&lt;obje
 
 Here's a simple test demonstrating how a custom scope works:
 
-```csharp
+<pre class="syntax brush-csharp">
 public class ScopeObject { }
 
 public static class ProcessingScope
@@ -108,7 +97,7 @@ public class NinjectCustomScopeExample
     Assert.Same( testA3, testA1 );
   }
 }
-```
+</pre>
 
 # InRequestScope
 
@@ -125,7 +114,7 @@ The Ninject kernel maintains a weak reference to scoping objects and will automa
 ## OnePerRequestModule
 <code>OnePerRequestModule</code> is an <code>IHttpModule</code> provided by Ninject that will hook the end request callback and deactivate instances associated with <code>HttpContext.Current</code> in the Ninject kernel for you.  You can register it using the following XML in your Web.Config:
 
-```xml
+<pre class="syntax brush-xml">
 <configuration>
   <system.web>
     <httpModules>
@@ -133,7 +122,7 @@ The Ninject kernel maintains a weak reference to scoping objects and will automa
     </httpModules>
   </system.web>
 </configuration>
-```
+</pre>
 
 ## WCF Support
 
