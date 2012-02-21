@@ -39,6 +39,10 @@ It's a wiki, contributions are welcome...
 * TODO talk about disposal and/or how to use that with UnitOfWork stuff like NHibernate
 * TODO index of blog posts on other sites which would make good topics for this documentation set (even if some porting would be involved)
 * TODO mine SO questions for missing documentation pages
+* TODO move http://www.planetgeek.ch/2011/12/31/ninject-extensions-factory-introduction/ to the Ninject.Extensions.Factory wiki
+* TODO integrate http://www.planetgeek.ch/2011/12/30/new-features-and-changes-of-ninject-3-0/ to the Ninject wiki
+* TODO write Conventions documentation - "In Progress - Remo Gloor"
+* TODO write Ninject.Web.Common documentation - "In Progress - Remo Gloor"
 
 h2. What do you need?
 
