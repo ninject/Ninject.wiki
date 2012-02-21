@@ -54,7 +54,7 @@
                     },                
                     {
                         label: 'Extending Ninject',
-                        href: 'javascript:showNinjectWikiPage(\'ninject\', \'Extending Ninject\')'
+                        href: 'javascript:showNinjectWikiPage(\'ninject\', \'Extending Ninject\')',
                         children: [
                             {
                                 label: 'Building an IBindingResolver Component',
