@@ -58,11 +58,11 @@
                         children: [
                             {
                                 label: 'Building an IBindingResolver Component',
-                                href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'Building an IBindingResolver Component\')'
+                                href: 'javascript:showNinjectWikiPage(\'ninject\', \'Building an IBindingResolver Component\')'
                             },
                             {
                                 label: 'Building an IMissingBindingResolver Component',
-                                href: 'javascript:showNinjectWikiPage(\'ninject.web.mvc\', \'Building an IMissingBindingResolver Component\')'
+                                href: 'javascript:showNinjectWikiPage(\'ninject\', \'Building an IMissingBindingResolver Component\')'
                             },
                         ]                    
                     },  
