@@ -1,6 +1,6 @@
-The internals of Ninject are broken up into components that are wired together using a lightweight Inversion of Control container (yes, Ninject is actually two Dependency Injection frameworks).  This allows custom behavior to be inserted into the resolution pipeline.  The components that Ninject use are all accessed from the *Components* property off of @IKernel@.  These components are generally loaded from a subclass of @KernelBase@ such as @StandardKernel@ but can also be added externally.
+The internals of Ninject are broken up into components that are wired together using a lightweight Inversion of Control container (yes, Ninject is actually two Dependency Injection frameworks).  This allows custom behavior to be inserted into the resolution pipeline.  The components that Ninject use are all accessed from the *Components* property off of <code class="syntax brush-csharp">IKernel</code>.  These components are generally loaded from a subclass of <code class="syntax brush-csharp">KernelBase</code> such as <code class="syntax brush-csharp">StandardKernel</code> but can also be added externally.
 
-This is @StandardKernel.AddComponents()@ as it exists in version 2.2:
+This is <code class="syntax brush-csharp">StandardKernel.AddComponents()</code> as it exists in version 2.2:
 <pre class="syntax brush-csharp">
 Components.Add<IPlanner, Planner>();
 Components.Add<IPlanningStrategy, ConstructorReflectionStrategy>();
@@ -51,11 +51,11 @@ h2. Component Extension Points
 
 h3. IBindingResolver
 
-The @IBindingResolver@ interface is used by Ninject to locate bindings for resolution by the Kernel.  It is primarily used to map the type requested to a similar type in the binding map.  Learn more about [[building an IBindingResolver Component]].
+The <code class="syntax brush-csharp">IBindingResolver</code> interface is used by Ninject to locate bindings for resolution by the Kernel.  It is primarily used to map the type requested to a similar type in the binding map.  Learn more about [[building an IBindingResolver Component]].
 
 h3. IMissingBindingResolver
 
-When a binding can't be found in the bindings map Ninject moves on to using @IMissingBindingResolver@ components to try and locate a binding.  The main difference between @IBindingResolver@ and @IMissingBindingResolver@ is that the latter creates bindings out of thin air to handle the request.  Learn more about [[building an IMissingBindingResolver Component]].
+When a binding can't be found in the bindings map Ninject moves on to using <code class="syntax brush-csharp">IMissingBindingResolver</code> components to try and locate a binding.  The main difference between <code class="syntax brush-csharp">IBindingResolver</code> and <code class="syntax brush-csharp">IMissingBindingResolver</code> is that the latter creates bindings out of thin air to handle the request.  Learn more about [[building an IMissingBindingResolver Component]].
 
 h3. IPipeline
 
@@ -193,7 +193,7 @@ h3. GetBindings
 IEnumerable<IBinding> GetBindings(Type service)
 </pre>
 
-It is preferable to create a component that implements @IBindingResolver@.
+It is preferable to create a component that implements <code class="syntax brush-csharp">IBindingResolver</code>.
 
 h3. GetBindingPrecedenceComparer
 
@@ -205,7 +205,7 @@ h3. GetBindingPrecedenceComparer
 IComparer<IBinding> GetBindingPrecedenceComparer()
 </pre>
 
-This method returns an @IComparer@ that decides the precendence of bindings.  The default is to prefer explicit bindings over implicit and [[contextual binding]]s over unconditional bindings.
+This method returns an <code class="syntax brush-csharp">IComparer</code> that decides the precendence of bindings.  The default is to prefer explicit bindings over implicit and [[contextual binding]]s over unconditional bindings.
 
 h3. SatifiesRequest
 
@@ -229,7 +229,7 @@ h3. HandleMissingBinding
 bool HandleMissingBinding(IRequest request)
 </pre>
 
-It is preferable to create a component that implements @IMissingBindingResolver@.
+It is preferable to create a component that implements <code class="syntax brush-csharp">IMissingBindingResolver</code>.
 
 h3. CreateContext
 

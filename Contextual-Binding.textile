@@ -2,11 +2,11 @@ One of the more powerful (and complex) features of Ninject is its _contextual bi
 
 h3. Multiple bindings - for _contextual binding_ taking the context into consideration
 
-In this case, the appropriate implementation that should be used depends on the _target context_ for which the service type is being resolved *and* the _binding metadata_ on each binding. Up until this point, we've only been talking about _default bindings_ -- bindings that are used unconditionally, in any context. However, unless you make one or more of the bindings conditional, you'll get an exception at runtime indicating that the appropriate binding to use in a given _context_ is ambiguous (you'll run into the same case if you do a @kernel.Get<T>()@ and there are multiple possible results for the given _service type_ @T@). 
+In this case, the appropriate implementation that should be used depends on the _target context_ for which the service type is being resolved *and* the _binding metadata_ on each binding. Up until this point, we've only been talking about _default bindings_ -- bindings that are used unconditionally, in any context. However, unless you make one or more of the bindings conditional, you'll get an exception at runtime indicating that the appropriate binding to use in a given _context_ is ambiguous (you'll run into the same case if you do a <code class="syntax brush-csharp">kernel.Get<T>()</code> and there are multiple possible results for the given _service type_ <code class="syntax brush-csharp">T</code>). 
 
 h3. Multiple bindings - for Multi-Injection
 
-This mechanism allows you to get a set of related service implementations at the same time - this is _not_ contextual binding. You use this mechanism by requesting a @IEnumerable<>@, @T[]@ array or @List<T>@ in the target - see "Multi-injection":https://github.com/ninject/ninject/wiki/Multi-injection
+This mechanism allows you to get a set of related service implementations at the same time - this is _not_ contextual binding. You use this mechanism by requesting a <code class="syntax brush-csharp">IEnumerable<></code>, <code class="syntax brush-csharp">T[]</code> array or <code class="syntax brush-csharp">List<T></code> in the target - see "Multi-injection":https://github.com/ninject/ninject/wiki/Multi-injection
 
 <pre class="syntax brush-csharp">
 class Warrior 
@@ -62,9 +62,9 @@ Constrained resolution involves the following elements:
 *# _constraint predicates_ on the target using the binding metadata to take into consideration when _matching_ a _resolution target_ against a set of bindings
 *# constraints on the type binding which take into account the target context
 
-h2. Constraining the binding selection via @ConstraintAttribute@-derived attributes on the injection target 
+h2. Constraining the binding selection via <code class="syntax brush-csharp">ConstraintAttribute</code>-derived attributes on the injection target 
 
-@ConstraintAttribute@ is an abstract attribute class from which one can derive your own constraints which filter the set of eligible bindings for injection into a target. Example usage is as follows:
+<code class="syntax brush-csharp">ConstraintAttribute</code> is an abstract attribute class from which one can derive your own constraints which filter the set of eligible bindings for injection into a target. Example usage is as follows:
 
 <pre class="syntax brush-csharp">
 // will work just as well without this line, but it's more correct and important for IntelliSense etc.
@@ -106,7 +106,7 @@ class OnLandAttack {
 }
 </pre>
 
-p. Since the conditionals are attached to the target, if no conditional is specified on the target then all bindings will be used.  The following code will throw an @ActivationException@ because the results are ambiguous.
+p. Since the conditionals are attached to the target, if no conditional is specified on the target then all bindings will be used.  The following code will throw an <code class="syntax brush-csharp">ActivationException</code> because the results are ambiguous.
 
 <pre class="syntax brush-csharp">
 class JustAttack {
@@ -118,18 +118,18 @@ class JustAttack {
 
 p. If this is not what you want then see the next section on binding-based conditionals.
 
-p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in @[Named("X")]@ with a custom constraint such as @[CanSwim]@ above and it'll add the two conditions together.
+p. Note that one is allowed to have multiple attributes on a target - e.g., you can combine the built-in <code class="syntax brush-csharp">[Named("X")]</code> with a custom constraint such as <code class="syntax brush-csharp">[CanSwim]</code> above and it'll add the two conditions together.
 
 h2. Specifying constraints on the type binding using the built-in attribute-based helpers
 
-A key issue with explicitly managing binding metadata as @string->object@ dictionary mappings is that things can easily go wrong with "magic strings":http://en.wikipedia.org/wiki/Magic_string_(programming) - as a result it's generally recommended to prefer tagging things with attributes in preference whereever possible.
+A key issue with explicitly managing binding metadata as <code class="syntax brush-csharp">string->object</code> dictionary mappings is that things can easily go wrong with "magic strings":http://en.wikipedia.org/wiki/Magic_string_(programming) - as a result it's generally recommended to prefer tagging things with attributes in preference whereever possible.
 
-An important point about previous section regarding @Attribute@-driven constraints at the target side is that a sensible default approach is to use "Constructor Injection":https://github.com/ninject/ninject/wiki/Injection-Patterns and not have any container-dependencies in your business logic unless you have good reason. This is why constraints are more typically specified alongside the type bindings, although Ninject doesn't mind either way - it'll even let you constrain from the target side and the type binding side _at the same time_. Examples of constraints on a type binding are (specifying the same constraints as the previous section but on the bindings instead):
+An important point about previous section regarding <code class="syntax brush-csharp">Attribute</code>-driven constraints at the target side is that a sensible default approach is to use "Constructor Injection":https://github.com/ninject/ninject/wiki/Injection-Patterns and not have any container-dependencies in your business logic unless you have good reason. This is why constraints are more typically specified alongside the type bindings, although Ninject doesn't mind either way - it'll even let you constrain from the target side and the type binding side _at the same time_. Examples of constraints on a type binding are (specifying the same constraints as the previous section but on the bindings instead):
 
 bc.. Bind<IWarrior>().To<Samurai>().WhenInjectedInto(typeof(OnLandAttack));
 Bind<IWarrior>().To<SpecialNinja>().WhenInjectedInto(typeof(AmphibiousAttack));
 
-p. There are a multiple constraint options, all specified via a @When...@ option at the end of the type binding. The simplest form are ones driven by straightforward marker attributes, without any need to derive from base classes etc.
+p. There are a multiple constraint options, all specified via a <code class="syntax brush-csharp">When...</code> option at the end of the type binding. The simplest form are ones driven by straightforward marker attributes, without any need to derive from base classes etc.
 
 <pre class="syntax brush-csharp">
 class SwimmerNeeded : Attribute{}
@@ -175,7 +175,7 @@ class MountainousAttack {
 
 h2. Specifying constraints on the type binding using arbitrary elements of the resolution request context
 
-All of the @.WhenXXX()@ helpers in the preceding section are just built-in specific applications of the generalized @.When(Func<IRequest,bool>)@ method, which one can use as follows:
+All of the <code class="syntax brush-csharp">.WhenXXX()</code> helpers in the preceding section are just built-in specific applications of the generalized <code class="syntax brush-csharp">.When(Func<IRequest,bool>)</code> method, which one can use as follows:
 
 bc. Bind<IWarrior>().To<Samurai>().When(request => request.Target.Member.Name.StartsWith("Climbing"));
 Bind<IWarrior>().To<Samurai>().When(request => request.Target.Type.Namespace.StartsWith("Samurais.Climbing"));
@@ -220,7 +220,7 @@ The above are just examples. If you are really doing logging with Ninject in the
 
 h2. Specifying constraints in terms of Nested Contexts
 
-There are @.Depth@, @.ParentContext@ and @.ParentRequest@ members on the IRequest passed to the @When@ predicate which are used to define rules based on the hierarchy of requests in a service resolution where nesting takes place. See [[The Activation Process]] for more details on this.
+There are <code class="syntax brush-csharp">.Depth</code>, <code class="syntax brush-csharp">.ParentContext</code> and <code class="syntax brush-csharp">.ParentRequest</code> members on the IRequest passed to the <code class="syntax brush-csharp">When</code> predicate which are used to define rules based on the hierarchy of requests in a service resolution where nesting takes place. See [[The Activation Process]] for more details on this.
 
 Some articles on topics related to nested resolution:
 

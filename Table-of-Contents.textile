@@ -34,7 +34,7 @@ It's a wiki, contributions are welcome...
 * TODO Add doc for Optional and mention Null object pattern as alternative
 * TODO pull out bindings article
 * TODO document Open Generics support
-* TODO Describe @Func@ support
+* TODO Describe <code class="syntax brush-csharp">Func</code> support
 * TODO Provide map on each page
 * TODO talk about disposal and/or how to use that with UnitOfWork stuff like NHibernate
 * TODO index of blog posts on other sites which would make good topics for this documentation set (even if some porting would be involved)

@@ -1,6 +1,6 @@
-Ninject relies on Reflection to analyze the types that it works with. However, since repeating calls via reflection can be very slow, Ninject can also take advantage of the lightweight code generation system first introduced in version 2.0 of the CLR. By default, the @StandardKernel@ will create dynamic methods (via @System.Reflection.Emit.DynamicMethod@) that can be used to inject values into the different injection targets. These dynamic methods are then triggered via delegate calls.
+Ninject relies on Reflection to analyze the types that it works with. However, since repeating calls via reflection can be very slow, Ninject can also take advantage of the lightweight code generation system first introduced in version 2.0 of the CLR. By default, the <code class="syntax brush-csharp">StandardKernel</code> will create dynamic methods (via <code class="syntax brush-csharp">System.Reflection.Emit.DynamicMethod</code>) that can be used to inject values into the different injection targets. These dynamic methods are then triggered via delegate calls.
 
-For example, given our @Samurai@ type:
+For example, given our <code class="syntax brush-csharp">Samurai</code> type:
 
 <pre class="syntax brush-csharp">
 class Samurai
@@ -29,7 +29,7 @@ delegate(IWeapon weapon)
 }
 </pre>
 
-Then, whenever the @StandardProvider@ associated with the @Samurai@ needs to create a new instance, it resolves the @IWeapon@ argument, and then passes it to the dynamic method, which in turn passes the @IWeapon@ to the constructor of @Samurai@ and returns the created instance.
+Then, whenever the <code class="syntax brush-csharp">StandardProvider</code> associated with the <code class="syntax brush-csharp">Samurai</code> needs to create a new instance, it resolves the <code class="syntax brush-csharp">IWeapon</code> argument, and then passes it to the dynamic method, which in turn passes the <code class="syntax brush-csharp">IWeapon</code> to the constructor of <code class="syntax brush-csharp">Samurai</code> and returns the created instance.
 
 Ninject can also be configured to use reflection for injection. Because there is some overhead involved with creating the dynamic methods, this can actually result in faster execution in some cases -- particularly when you have a large number of services, but they're all singletons. 
 

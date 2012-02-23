@@ -4,7 +4,7 @@ Type binding is really a little bit more complicated than we let on. Rather than
 
 h2. Providers
 
-When you define a binding from a service type to an implementation type, like the binding from @IWeapon@ to @Sword@ in the previous example, you're really declaring a binding from @IWeapon@ to a special built-in provider called @StandardProvider@. This @StandardProvider@ is like a "super-factory", in that it can create instances of all sorts of types. It also understands how to resolve the arguments to inject into constructors.
+When you define a binding from a service type to an implementation type, like the binding from <code class="syntax brush-csharp">IWeapon</code> to <code class="syntax brush-csharp">Sword</code> in the previous example, you're really declaring a binding from <code class="syntax brush-csharp">IWeapon</code> to a special built-in provider called <code class="syntax brush-csharp">StandardProvider</code>. This <code class="syntax brush-csharp">StandardProvider</code> is like a "super-factory", in that it can create instances of all sorts of types. It also understands how to resolve the arguments to inject into constructors.
 
 All of this stuff happens behind the scenes, though, and you rarely need to worry about it. However, sometimes you might want to do some sort of complex custom initialization to your objects, rather than letting Ninject work its magic. If you need to (or if you're just a control freak!), you can create your own provider and bind directly to it:
 
@@ -12,7 +12,7 @@ All of this stuff happens behind the scenes, though, and you rarely need to worr
 Bind<IWeapon>().ToProvider(new SwordProvider());
 </pre>
 
-Providers just need to implement the @IProvider@ interface (in @Ninject.Activation@):
+Providers just need to implement the <code class="syntax brush-csharp">IProvider</code> interface (in <code class="syntax brush-csharp">Ninject.Activation</code>):
 
 <pre class="syntax brush-csharp">
 public interface IProvider
@@ -22,7 +22,7 @@ public interface IProvider
 }
 </pre>
 
-However rather than implement this directly it is advised that you extend the abstract type @Provider<T>@ which includes strong typing. 
+However rather than implement this directly it is advised that you extend the abstract type <code class="syntax brush-csharp">Provider<T></code> which includes strong typing. 
 
 <pre class="syntax brush-csharp">
 public abstract class Provider<T> : IProvider
@@ -34,7 +34,7 @@ public abstract class Provider<T> : IProvider
 }
 </pre>
 
-By using @Provider<T>@, custom providers just need to override the @CreateInstance()@ method. Here's an example of a simple provider for our @Sword@ class:
+By using <code class="syntax brush-csharp">Provider<T></code>, custom providers just need to override the <code class="syntax brush-csharp">CreateInstance()</code> method. Here's an example of a simple provider for our <code class="syntax brush-csharp">Sword</code> class:
 
 <pre class="syntax brush-csharp">
 public class SwordProvider : Provider<Sword>
@@ -52,13 +52,13 @@ public class SwordProvider : Provider<Sword>
 
 h2. The Activation Context
 
-This brings up another hidden complexity in Ninject, the context. See, Ninject is pretty smart. When it's resolving a big complex graph of objects, it keeps track of where it is, what's being injected, who's asking for it, etc. All of this information is stored in the context, represented by the @IContext@ interface. If you need it, your provider can access all of this information to make decisions about how to resolve the dependencies. If you don't need it (like in the @SwordProvider@ above), you can just ignore it.
+This brings up another hidden complexity in Ninject, the context. See, Ninject is pretty smart. When it's resolving a big complex graph of objects, it keeps track of where it is, what's being injected, who's asking for it, etc. All of this information is stored in the context, represented by the <code class="syntax brush-csharp">IContext</code> interface. If you need it, your provider can access all of this information to make decisions about how to resolve the dependencies. If you don't need it (like in the <code class="syntax brush-csharp">SwordProvider</code> above), you can just ignore it.
 
-Each time an instance is resolved, a new child context is created and the kernel's @Get()@ is called again. Through this (somewhat) recursive operation, Ninject forms a stack of activation contexts, all of which are available throughout the system during the activation process.
+Each time an instance is resolved, a new child context is created and the kernel's <code class="syntax brush-csharp">Get()</code> is called again. Through this (somewhat) recursive operation, Ninject forms a stack of activation contexts, all of which are available throughout the system during the activation process.
 
 h2. Factory Methods
 
-A lighter weight alternative to writing @IProvider@ implementations is to bind a service to a delegate method.
+A lighter weight alternative to writing <code class="syntax brush-csharp">IProvider</code> implementations is to bind a service to a delegate method.
 
 <pre class="syntax brush-csharp">
 .ToMethod(Func<IContext, T> method)
@@ -66,7 +66,7 @@ A lighter weight alternative to writing @IProvider@ implementations is to bind a
 Bind<IWeapon>().ToMethod(context => new Sword());
 </pre>
 
-The provided @Func@ will be bound to the service type for deferred binding and called later when a new instance of the service (i.e. @IWeapon@)  is required.
+The provided <code class="syntax brush-csharp">Func</code> will be bound to the service type for deferred binding and called later when a new instance of the service (i.e. <code class="syntax brush-csharp">IWeapon</code>)  is required.
 
 h2. Ninject.Extensions.Factory
 

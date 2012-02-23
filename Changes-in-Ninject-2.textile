@@ -3,7 +3,7 @@ Ninject 2 represents a ground-up rewrite of the original Ninject, created to tak
 h2. Things that are in Ninject 2 that were not in Ninject 1.x:
 
 # *Cache-and-collect lifecycle management:* Rather than using binding behaviors, Ninject 2 uses a scoping system and leverages the garbage collector to reclaim instances. (This is explained in detail below.)
-# *Multi-injection:* The kernel in Ninject 2 now has @GetAll<T>()@ methods, and supports injection of multiple targets with types @IEnumerable<T>@, @List<T>@, and arrays of @T@.
+# *Multi-injection:* The kernel in Ninject 2 now has <code class="syntax brush-csharp">GetAll<T>()</code> methods, and supports injection of multiple targets with types <code class="syntax brush-csharp">IEnumerable<T></code>, <code class="syntax brush-csharp">List<T></code>, and arrays of <code class="syntax brush-csharp">T</code>.
 # *Constrained resolution:* Rather than just declaring conditional bindings, constraining predicates can now flow into a resolution request from the point of injection.
 # *Common Service Locator* support: Because of multi-injection, Ninject 2 now has full support for the "Common Service Locator":http://commonservicelocator.codeplex.com/.
 # *Optional modules:* You can now register bindings directly on the kernel; modules are optional. If you register bindings in a module, and then unload the module, the bindings will be un-registered.
@@ -15,7 +15,7 @@ h2. Things that were in Ninject 1.x that are not in Ninject 2:
 
 # *Support for .NET 2.0:* Since Ninject 2 relies on LINQ, .NET 2.0 support is now no longer possible.
 # *Field injection:* This is a bad practice, and has been cut for minimization.
-# *Behavior attributes:* Since behaviors have been cut and replaced by the new cache-and-collect system, attributes like @[Singleton]@ no longer make sense.
+# *Behavior attributes:* Since behaviors have been cut and replaced by the new cache-and-collect system, attributes like <code class="syntax brush-csharp">[Singleton]</code> no longer make sense.
 
 Some things have been moved from the core to extensions as well, including aspect-oriented programming support (interception) and logging.
 
@@ -24,30 +24,30 @@ h2. Cache-and-collect lifecycle management
 The structure of instance re-use has been completely revamped in Ninject 2, which now allows any POCO to become a scoping object. This is explained in further detail on "Nate's blog":http://kohari.org/2009/03/06/cache-and-collect-lifecycle-management-in-ninject-20. The details aren't particularly important; all you need to know is that the syntax for defining lifecycle is a little different:
 
 |_. Lifecycle |_. Ninject 1 |_. Ninject 2 |
-| Transient | @Bind<A>().To<B>().Using<TransientBehavior>()@ | @Bind<A>().To<B>().InTransientScope()@ |
-| Singleton | @Bind<A>().To<B>().Using<SingletonBehavior>()@ | @Bind<A>().To<B>().InSingletonScope()@ |
-| One-Per-Thread | @Bind<A>().To<B>().Using<OnePerThreadBehavior>()@ | @Bind<A>().To<B>().InThreadScope()@ |
-| One-Per-Request | @Bind<A>().To<B>().Using<OnePerRequestBehavior>()@ | @Bind<A>().To<B>().InRequestScope()@ |
+| Transient | <code class="syntax brush-csharp">Bind<A>().To<B>().Using<TransientBehavior>()</code> | <code class="syntax brush-csharp">Bind<A>().To<B>().InTransientScope()</code> |
+| Singleton | <code class="syntax brush-csharp">Bind<A>().To<B>().Using<SingletonBehavior>()</code> | <code class="syntax brush-csharp">Bind<A>().To<B>().InSingletonScope()</code> |
+| One-Per-Thread | <code class="syntax brush-csharp">Bind<A>().To<B>().Using<OnePerThreadBehavior>()</code> | <code class="syntax brush-csharp">Bind<A>().To<B>().InThreadScope()</code> |
+| One-Per-Request | <code class="syntax brush-csharp">Bind<A>().To<B>().Using<OnePerRequestBehavior>()</code> | <code class="syntax brush-csharp">Bind<A>().To<B>().InRequestScope()</code> |
 
-*One caveat:* Since this system relies on the garbage collector to deactivate and release activated instances, this can cause memory bloat in some scenarios, particularly for request-bound instances. Because of this, there is a built-in @OnePerRequestModule@, an HTTP module that you can load into your ASP.NET application which will deterministically collect cached instances synchronously during the teardown phase of the relevant request processing lifecycle (this is excluded in builds with *NO_WEB* #defined). The Ninject.Web extension automatically hooks this in for you. There's work in progress to extend this capability to custom scopes such as (in WCF) @InScope( ()=> OperationContext.Current)@, i.e., any context where the @OnePerRequestModule@ automatic @HttpContext.Current@-scoped cleanup will not be sufficient. 
+*One caveat:* Since this system relies on the garbage collector to deactivate and release activated instances, this can cause memory bloat in some scenarios, particularly for request-bound instances. Because of this, there is a built-in <code class="syntax brush-csharp">OnePerRequestModule</code>, an HTTP module that you can load into your ASP.NET application which will deterministically collect cached instances synchronously during the teardown phase of the relevant request processing lifecycle (this is excluded in builds with *NO_WEB* #defined). The Ninject.Web extension automatically hooks this in for you. There's work in progress to extend this capability to custom scopes such as (in WCF) <code class="syntax brush-csharp">InScope( ()=> OperationContext.Current)</code>, i.e., any context where the <code class="syntax brush-csharp">OnePerRequestModule</code> automatic <code class="syntax brush-csharp">HttpContext.Current</code>-scoped cleanup will not be sufficient. 
 
 h2. New constructor selection semantics
 
-# If a constructor has an @[Inject]@ attribute, it is used. If multiple constructors have an @[Inject]@ attribute, Ninject will throw a @NotSupportedException@.
-# If no constructors have an @[Inject]@ attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
+# If a constructor has an <code class="syntax brush-csharp">[Inject]</code> attribute, it is used. If multiple constructors have an <code class="syntax brush-csharp">[Inject]</code> attribute, Ninject will throw a <code class="syntax brush-csharp">NotSupportedException</code>.
+# If no constructors have an <code class="syntax brush-csharp">[Inject]</code> attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # If no constructors are defined, Ninject will select the default parameterless constructor.
 
 h2. Other API Changes
 
-# @IModule@ has been replaced with @INinjectModule@
-# @StandardModule@ has been replaced with @NinjectModule@
-# There is no more @InlineModule@, you can bind directly against the kernel.
-# The @Ninject.Core@ namespace no longer exists. 
-# @Get<T>@ calls are now implemented as extension methods.
+# <code class="syntax brush-csharp">IModule</code> has been replaced with <code class="syntax brush-csharp">INinjectModule</code>
+# <code class="syntax brush-csharp">StandardModule</code> has been replaced with <code class="syntax brush-csharp">NinjectModule</code>
+# There is no more <code class="syntax brush-csharp">InlineModule</code>, you can bind directly against the kernel.
+# The <code class="syntax brush-csharp">Ninject.Core</code> namespace no longer exists. 
+# <code class="syntax brush-csharp">Get<T></code> calls are now implemented as extension methods.
 # Extensions are now broken out into their own projects rather than bundled into the core.
 
 h2. Changes between 2.0 and the 2.2
-# If the kernel has more than one binding for a type and is being asked to inject just one (not an array) a @ActivationException@ will be thrown. Previously the kernel would return the first binding that satisfied the requirement.
+# If the kernel has more than one binding for a type and is being asked to inject just one (not an array) a <code class="syntax brush-csharp">ActivationException</code> will be thrown. Previously the kernel would return the first binding that satisfied the requirement.
 
 Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
 

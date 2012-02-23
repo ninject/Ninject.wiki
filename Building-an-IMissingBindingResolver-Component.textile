@@ -1,6 +1,6 @@
-@IMissingBindingResolver@ components are used to find bindings when no other bindings exist.  Whereas an @IBindingResolver@ component works against the bindings already registered an @IMissingBindingResolver@ component can create new bindings to handle the request.  They also have access to the entire request, not just the service being requested, which leads to more powerful scenarios.
+<code class="syntax brush-csharp">IMissingBindingResolver</code> components are used to find bindings when no other bindings exist.  Whereas an <code class="syntax brush-csharp">IBindingResolver</code> component works against the bindings already registered an <code class="syntax brush-csharp">IMissingBindingResolver</code> component can create new bindings to handle the request.  They also have access to the entire request, not just the service being requested, which leads to more powerful scenarios.
 
-Let's take a quick look at the @SelfBindingResolver@ in Ninject.
+Let's take a quick look at the <code class="syntax brush-csharp">SelfBindingResolver</code> in Ninject.
 
 <pre class="syntax brush-csharp">
 public class SelfBindingResolver : NinjectComponent, IMissingBindingResolver
@@ -44,8 +44,8 @@ public class SelfBindingResolver : NinjectComponent, IMissingBindingResolver
 
 This component is pretty straight forward. If the type being requested is not capable of being self-bound it returns an empty collection.  If it can be self-bound it returns a new binding.  When the Kernel receives the new binding it marks it as _implicit_ and adds it to the map (see [[binding precedence]] for more information on implicit bindings).
 
-Also note that the concept of what is "self-bindable" is extensible.  You can derive from @SelfBindingResolver@ and override @TypeIsSelfBindable@ to add new criteria or explicit exclude certain types from being self-bound.
+Also note that the concept of what is "self-bindable" is extensible.  You can derive from <code class="syntax brush-csharp">SelfBindingResolver</code> and override <code class="syntax brush-csharp">TypeIsSelfBindable</code> to add new criteria or explicit exclude certain types from being self-bound.
 
 h2. Creating A New Missing-Binding Resolver
 
-@TODO@
+<code class="syntax brush-csharp">TODO</code>

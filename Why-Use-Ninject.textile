@@ -15,7 +15,7 @@ In comparison, Ninject default modus operandi is a fluent interface (or if you p
 
 h3. Example
 
-For example, if you want to indicate that whenever your code requests an instance of @IService@, that an instance of @ServiceImpl@ should be returned:
+For example, if you want to indicate that whenever your code requests an instance of <code class="syntax brush-csharp">IService</code>, that an instance of <code class="syntax brush-csharp">ServiceImpl</code> should be returned:
 
 <pre class="syntax brush-csharp">
 Bind<IService>().To<ServiceImpl>();

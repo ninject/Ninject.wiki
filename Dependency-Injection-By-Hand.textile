@@ -10,7 +10,7 @@ class Sword
 }
 </pre>
 
-Then, let's create a class to represent our warriors themselves. In order to attack its foes, the warrior will need an @Attack()@ method. When this method is called, it should use its @Sword@ to strike its opponent.
+Then, let's create a class to represent our warriors themselves. In order to attack its foes, the warrior will need an <code class="syntax brush-csharp">Attack()</code> method. When this method is called, it should use its <code class="syntax brush-csharp">Sword</code> to strike its opponent.
 
 <pre class="syntax brush-csharp">
 class Samurai
@@ -40,9 +40,9 @@ class Program
 }
 </pre>
 
-As you might imagine, this will print _Chopped the evildoers clean in half_ to the console. This works just fine, but what if we wanted to arm our @Samurai@ with another weapon? Since the @Sword@ is created inside the @Samurai@ class's constructor, we have to modify the implementation of the class in order to make this change.
+As you might imagine, this will print _Chopped the evildoers clean in half_ to the console. This works just fine, but what if we wanted to arm our <code class="syntax brush-csharp">Samurai</code> with another weapon? Since the <code class="syntax brush-csharp">Sword</code> is created inside the <code class="syntax brush-csharp">Samurai</code> class's constructor, we have to modify the implementation of the class in order to make this change.
 
-When a class is dependent on a concrete dependency, it is said to be _tightly coupled_ to that class. In this example, the @Samurai@ class is tightly coupled to the @Sword@ class. When classes are tightly coupled, they cannot be interchanged without altering their implementation. In order to avoid tightly coupling classes, we can use interfaces to provide a level of indirection. Let's create an interface to represent a weapon in our game.
+When a class is dependent on a concrete dependency, it is said to be _tightly coupled_ to that class. In this example, the <code class="syntax brush-csharp">Samurai</code> class is tightly coupled to the <code class="syntax brush-csharp">Sword</code> class. When classes are tightly coupled, they cannot be interchanged without altering their implementation. In order to avoid tightly coupling classes, we can use interfaces to provide a level of indirection. Let's create an interface to represent a weapon in our game.
 
 <pre class="syntax brush-csharp">
 interface IWeapon
@@ -51,7 +51,7 @@ interface IWeapon
 }
 </pre>
 
-Then, our @Sword@ class can implement this interface:
+Then, our <code class="syntax brush-csharp">Sword</code> class can implement this interface:
 
 <pre class="syntax brush-csharp">
 class Sword : IWeapon
@@ -63,7 +63,7 @@ class Sword : IWeapon
 }
 </pre>
 
-And we can alter our @Samurai@ class:
+And we can alter our <code class="syntax brush-csharp">Samurai</code> class:
 
 <pre class="syntax brush-csharp">
 class Samurai
@@ -81,9 +81,9 @@ class Samurai
 }
 </pre>
 
-Now our @Samurai@ can be armed with different weapons. But wait! The @Sword@ is still created inside the constructor of @Samurai@. Since we still need to alter the implementation of @Samurai@ in order to give our warrior another weapon, @Samurai@ is still tightly coupled to @Sword@.
+Now our <code class="syntax brush-csharp">Samurai</code> can be armed with different weapons. But wait! The <code class="syntax brush-csharp">Sword</code> is still created inside the constructor of <code class="syntax brush-csharp">Samurai</code>. Since we still need to alter the implementation of <code class="syntax brush-csharp">Samurai</code> in order to give our warrior another weapon, <code class="syntax brush-csharp">Samurai</code> is still tightly coupled to <code class="syntax brush-csharp">Sword</code>.
 
-Fortunately, there is an easy solution. Rather than creating the @Sword@ from within the constructor of @Samurai@, we can expose it as a parameter of the constructor instead.
+Fortunately, there is an easy solution. Rather than creating the <code class="syntax brush-csharp">Sword</code> from within the constructor of <code class="syntax brush-csharp">Samurai</code>, we can expose it as a parameter of the constructor instead.
 
 <pre class="syntax brush-csharp">
 class Samurai
@@ -101,7 +101,7 @@ class Samurai
 }
 </pre>
 
-Then, to arm our warrior, we can inject the @Sword@ via the @Samurai@ 's constructor. This is an example of dependency injection (specifically, _constructor injection_). Let's create another weapon that our @Samurai@ could use:
+Then, to arm our warrior, we can inject the <code class="syntax brush-csharp">Sword</code> via the <code class="syntax brush-csharp">Samurai</code> 's constructor. This is an example of dependency injection (specifically, _constructor injection_). Let's create another weapon that our <code class="syntax brush-csharp">Samurai</code> could use:
 
 <pre class="syntax brush-csharp">
 class Shuriken : IWeapon
@@ -133,7 +133,7 @@ This results in the following output to be printed to the console:
 bq. Pierced the evildoers armor.
 Chopped the evildoers clean in half.
 
-This is called _dependency injection by hand_, because each time you want to create a @Samurai@, you must first create some implementation of @IWeapon@ and then pass it to the constructor of @Samurai@. Now that we can change the weapon the @Samurai@ uses without having to modify its implementation, the @Samurai@ class could be in a separate assembly from @Sword@ - in fact, we can create new weapons without needing the source code of the @Samurai@ class!
+This is called _dependency injection by hand_, because each time you want to create a <code class="syntax brush-csharp">Samurai</code>, you must first create some implementation of <code class="syntax brush-csharp">IWeapon</code> and then pass it to the constructor of <code class="syntax brush-csharp">Samurai</code>. Now that we can change the weapon the <code class="syntax brush-csharp">Samurai</code> uses without having to modify its implementation, the <code class="syntax brush-csharp">Samurai</code> class could be in a separate assembly from <code class="syntax brush-csharp">Sword</code> - in fact, we can create new weapons without needing the source code of the <code class="syntax brush-csharp">Samurai</code> class!
 
 Dependency injection by hand is an effective strategy for small projects, but as your application grows in size and complexity, it becomes more and more cumbersome to wire all of your objects up. What happens when the dependencies have dependencies of their own? What happens when you want to add a (e.g. caching, tracing to a log, auditing etc.) decorator in front of each instance of a given dependency? You can easily end up spending most of your time creating and wiring together objects, when you could be writing code that adds real value to your software. This is where dependency injection libraries / frameworks like Ninject can help.
 

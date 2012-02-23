@@ -1,6 +1,6 @@
 h2. Modules
 
-With some dependency injection frameworks, your XML mapping files can quickly grow large and difficult to navigate. Even in some that aren't based on XML mapping files, you still end up with a big monster service binding sequence. With Ninject, your type bindings are collected into groups called modules. Each of these modules represents an independent segment of your application. They can be organized as you see fit in order to segregate your system into subsystems in a way that makes your overall architecture easy to grok. Modules just need to implement the @INinjectModule@ interface, but most should extend the @NinjectModule@ class for simplicity. Here's an example:
+With some dependency injection frameworks, your XML mapping files can quickly grow large and difficult to navigate. Even in some that aren't based on XML mapping files, you still end up with a big monster service binding sequence. With Ninject, your type bindings are collected into groups called modules. Each of these modules represents an independent segment of your application. They can be organized as you see fit in order to segregate your system into subsystems in a way that makes your overall architecture easy to grok. Modules just need to implement the <code class="syntax brush-csharp">INinjectModule</code> interface, but most should extend the <code class="syntax brush-csharp">NinjectModule</code> class for simplicity. Here's an example:
 
 <pre class="syntax brush-csharp">
 public class WarriorModule : NinjectModule
@@ -15,11 +15,11 @@ public class WarriorModule : NinjectModule
 
 h2. The Kernel
 
-Once you create modules, you load them into a container called the kernel. As the name suggests, the kernel is the core of your application. To request an instance of a type from Ninject, you call the @Get()@ extension method.
+Once you create modules, you load them into a container called the kernel. As the name suggests, the kernel is the core of your application. To request an instance of a type from Ninject, you call the <code class="syntax brush-csharp">Get()</code> extension method.
 
-(A number of extension methods that can be called against the kernel are contained in the extension class @Ninject.ResolutionExtensions@, if you are @using  Ninject;@ then you'll see these method available to call on the kernel).
+(A number of extension methods that can be called against the kernel are contained in the extension class <code class="syntax brush-csharp">Ninject.ResolutionExtensions</code>, if you are <code class="syntax brush-csharp">using  Ninject;</code> then you'll see these method available to call on the kernel).
 
-This example illustrates how to create a kernel, and activate and use an instance of the @Samurai@ type:
+This example illustrates how to create a kernel, and activate and use an instance of the <code class="syntax brush-csharp">Samurai</code> type:
 
 <pre class="syntax brush-csharp">
 class Program
@@ -33,7 +33,7 @@ class Program
 }
 </pre>
 
-After Ninject works its magic, the result of the call to @Get()@ is a @Samurai@ armed with a @Sword@. Therefore, the call to the @Samurai.Attack()@ method results in the same output that we saw earlier: _Chopped the evildoers clean in half_. More information about the full process Ninject follows when @Get()@ is called is described in [[The Activation Process]].
+After Ninject works its magic, the result of the call to <code class="syntax brush-csharp">Get()</code> is a <code class="syntax brush-csharp">Samurai</code> armed with a <code class="syntax brush-csharp">Sword</code>. Therefore, the call to the <code class="syntax brush-csharp">Samurai.Attack()</code> method results in the same output that we saw earlier: _Chopped the evildoers clean in half_. More information about the full process Ninject follows when <code class="syntax brush-csharp">Get()</code> is called is described in [[The Activation Process]].
 
 You can create as many modules as you'd like, and pass them all to the kernel's constructor:
 
@@ -89,11 +89,11 @@ class Program
 }
 </pre>
 
-This will result in our @Samurai@ being armed with a @Shuriken@, causing the output _Pierced the evildoers armor_. If you set the @useMeleeWeapons@ flag to true, the binding would be from @IWeapon@ to @Sword@, resulting in the output _Chopped the evildoers clean in half_. Many more advanced scenarios are possible, including reading configuration files, command-line arguments, and the like. And we still haven't even talked about contextual bindings! :)
+This will result in our <code class="syntax brush-csharp">Samurai</code> being armed with a <code class="syntax brush-csharp">Shuriken</code>, causing the output _Pierced the evildoers armor_. If you set the <code class="syntax brush-csharp">useMeleeWeapons</code> flag to true, the binding would be from <code class="syntax brush-csharp">IWeapon</code> to <code class="syntax brush-csharp">Sword</code>, resulting in the output _Chopped the evildoers clean in half_. Many more advanced scenarios are possible, including reading configuration files, command-line arguments, and the like. And we still haven't even talked about contextual bindings! :)
 
 h2. Dynamic Module Loading
 
-The extension class @Ninject.ModuleLoadExtensions@ contains a number of @IKernel@ extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from it's slot-in subsystems.
+The extension class <code class="syntax brush-csharp">Ninject.ModuleLoadExtensions</code> contains a number of <code class="syntax brush-csharp">IKernel</code> extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from it's slot-in subsystems.
 
 <pre class="syntax brush-csharp">
 kernel.Load("*.dll");
@@ -105,6 +105,6 @@ This call will cause Ninject to search all DLLs in the current directory and loa
 kernel.Load(AppDomain.CurrentDomain.GetAssemblies());
 </pre>
 
-This method takes a list of @Assembly@ to load, in this example it searches all of the assemblies already loaded in the current AppDomain's standard load context.
+This method takes a list of <code class="syntax brush-csharp">Assembly</code> to load, in this example it searches all of the assemblies already loaded in the current AppDomain's standard load context.
 
 Continue reading: [[Providers, Factory Methods and the Activation Context]]

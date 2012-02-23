@@ -1,4 +1,4 @@
-Ninject allows you inject multiple objects bound to a particular type or interface. For example, if we have our @IWeapon@ interface, and two implementations, @Sword@ and @Dagger@:
+Ninject allows you inject multiple objects bound to a particular type or interface. For example, if we have our <code class="syntax brush-csharp">IWeapon</code> interface, and two implementations, <code class="syntax brush-csharp">Sword</code> and <code class="syntax brush-csharp">Dagger</code>:
 
 <pre class="syntax brush-csharp">
 public interface IWeapon
@@ -23,7 +23,7 @@ public class Dagger : IWeapon
 }
 </pre>
 
-Here we have the @Samurai@ class. You can see that its constructor takes an array of @IWeapon@.
+Here we have the <code class="syntax brush-csharp">Samurai</code> class. You can see that its constructor takes an array of <code class="syntax brush-csharp">IWeapon</code>.
 
 <pre class="syntax brush-csharp">
 public class Samurai 
@@ -42,7 +42,7 @@ public class Samurai
 }
 </pre>
 
-We can create bindings from the @IWeapon@ interface to the @Sword@ and @Dagger@ types.
+We can create bindings from the <code class="syntax brush-csharp">IWeapon</code> interface to the <code class="syntax brush-csharp">Sword</code> and <code class="syntax brush-csharp">Dagger</code> types.
 
 <pre class="syntax brush-csharp">
 class TestModule : Ninject.Modules.NinjectModule
@@ -55,7 +55,7 @@ class TestModule : Ninject.Modules.NinjectModule
 }
 </pre>
 
-Finally, a kernel is created with the module we defined above. We ask Ninject for an instance of a @Samurai@. Now, when you ask the Samurai to attack, you will see it has been given an array of all the types bound to @IWeapon@.
+Finally, a kernel is created with the module we defined above. We ask Ninject for an instance of a <code class="syntax brush-csharp">Samurai</code>. Now, when you ask the Samurai to attack, you will see it has been given an array of all the types bound to <code class="syntax brush-csharp">IWeapon</code>.
 
 <pre class="syntax brush-csharp">
 class Program
@@ -75,7 +75,7 @@ p. And you'll see:
 bc.. Stab your enemy to death
 Slice your enemy in half
 
-p. The kernel also exposes a @GetAll@ method which lets you generate the same output by doing:
+p. The kernel also exposes a <code class="syntax brush-csharp">GetAll</code> method which lets you generate the same output by doing:
 
 <pre class="syntax brush-csharp">
 class Program
