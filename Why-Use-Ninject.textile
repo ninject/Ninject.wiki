@@ -48,14 +48,14 @@ h2. Light-weight and highly modular framework
 
 Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 and 3 rely on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core assembly .DLL is in the realm of 100K in size.
 
-h2. Taking out the thrash
+h2. Taking out the trash
 
 Ninject v2 broke backward compatibility with some aspects of v1's API surface. This decision was not taken lightly. The good news is that a large number of antipatterns and cognitive load resulting from having many different ways to do things simply isn't present, making it easier to discover things without "reading a 200 page manual":http://stackoverflow.com/questions/871405/why-do-i-need-an-ioc-container-as-opposed-to-straightforward-di-code/871420#871420. 
 
 That means you get an API that lands you in the pit of success without looking through massive method lists.
 
 It means the source is 
-# compact and minimal with no random stuff that nobody remembers the raison d' of anymore
+# compact and minimal with no random stuff that nobody remembers the reason of anymore
 # beautifully consistent
 # covered in tests which serve as great examples when the documentation isn't helping you
 # a good example of a modern TDD'd codebase (the tests use "xUnit":http://xunit.codeplex.com)
