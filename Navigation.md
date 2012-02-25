@@ -62,7 +62,7 @@
 							},							
 							{
 								label: 'Factories',
-								href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Home\')'
+								href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Home\')',
 								children: [
 									{
 										label: 'Conventions-Based Binding',
