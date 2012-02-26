@@ -1,4 +1,4 @@
-Ninject 2 represents a ground-up rewrite of the original Ninject, created to take advantage of new language features and re-dedicate the project to obsessive minimization and simplicity.
+Ninject 2 represented a ground-up rewrite of the original Ninject, created to take advantage of new language features and re-dedicate the project to obsessive minimization and simplicity.
 
 h2. Things that are in Ninject 2 that were not in Ninject 1.x:
 
@@ -29,13 +29,25 @@ The structure of instance re-use has been completely revamped in Ninject 2, whic
 | One-Per-Thread | <code class="syntax brush-csharp">Bind<A>().To<B>().Using<OnePerThreadBehavior>()</code> | <code class="syntax brush-csharp">Bind<A>().To<B>().InThreadScope()</code> |
 | One-Per-Request | <code class="syntax brush-csharp">Bind<A>().To<B>().Using<OnePerRequestBehavior>()</code> | <code class="syntax brush-csharp">Bind<A>().To<B>().InRequestScope()</code> |
 
-*One caveat:* Since this system relies on the garbage collector to deactivate and release activated instances, this can cause memory bloat in some scenarios, particularly for request-bound instances. Because of this, there is a built-in <code class="syntax brush-csharp">OnePerRequestModule</code>, an HTTP module that you can load into your ASP.NET application which will deterministically collect cached instances synchronously during the teardown phase of the relevant request processing lifecycle (this is excluded in builds with *NO_WEB* #defined). The Ninject.Web extension automatically hooks this in for you. There's work in progress to extend this capability to custom scopes such as (in WCF) <code class="syntax brush-csharp">InScope( ()=> OperationContext.Current)</code>, i.e., any context where the <code class="syntax brush-csharp">OnePerRequestModule</code> automatic <code class="syntax brush-csharp">HttpContext.Current</code>-scoped cleanup will not be sufficient. 
+*One caveat:* Since this system relies on the garbage collector to deactivate and release activated instances, this can cause memory bloat in some scenarios, particularly for request-bound instances. Because of this, there is a built-in <code class="syntax brush-csharp">OnePerRequestModule</code>, an HTTP module that you can load into your ASP.NET application which will deterministically collect cached instances synchronously during the teardown phase of the relevant request processing lifecycle.
+
+"Version 3":https://github.com/ninject/ninject/wiki/Changes-in-Ninject-3 implements a more generalised version of this capability which is leveraged by custom scopes such as (in WCF where one is not integrating into the HttpContext pipeline) <code class="syntax brush-csharp">InScope( ()=> OperationContext.Current)</code>, i.e., any context where the <code class="syntax brush-csharp">OnePerRequestModule</code> automatic <code class="syntax brush-csharp">HttpContext.Current</code>-scoped cleanup will not be sufficient.**
+
+h3. How OnePerRequestModule is hooked in in v2.x:
+
+h4. v2.0 
+
+In the original v2 release, <code class="syntax brush-csharp">OnePerRequestModule</code> is hooked in by the Core code in Ninject.dll automatically (this is excluded in builds with *NO_WEB* #defined).
+
+h4. v2.0 
+
+In the original v2 release, <code class="syntax brush-csharp">OnePerRequestModule</code> is hooked in as long as you <code class="syntax brush-csharp">Kernel.Load</code> the Ninject.Web extension.
 
 h2. New constructor selection semantics
 
 # If a constructor has an <code class="syntax brush-csharp">[Inject]</code> attribute, it is used. If multiple constructors have an <code class="syntax brush-csharp">[Inject]</code> attribute, Ninject will throw a <code class="syntax brush-csharp">NotSupportedException</code>.
-# If no constructors have an <code class="syntax brush-csharp">[Inject]</code> attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
-# If no constructors are defined, Ninject will select the default parameterless constructor.
+# If no constructors have an <code class="syntax brush-csharp">[Inject]</code> attribute, Ninject will select the one with the most parameters that Ninject has registrations for (or throw if there isn't a single on satisfying that criteria).
+# If no constructors are defined, Ninject will select the default public parameterless constructor.
 
 h2. Other API Changes
 
@@ -46,8 +58,8 @@ h2. Other API Changes
 # <code class="syntax brush-csharp">Get<T></code> calls are now implemented as extension methods.
 # Extensions are now broken out into their own projects rather than bundled into the core.
 
-h2. Changes between 2.0 and the 2.2
-# If the kernel has more than one binding for a type and is being asked to inject just one (not an array) a <code class="syntax brush-csharp">ActivationException</code> will be thrown. Previously the kernel would return the first binding that satisfied the requirement.
+h2. Changes between 2.0 and 2.2
+# If the kernel has more than one binding for a type and is being asked to inject just one (not an array) a <code class="syntax brush-csharp">ActivationException</code> will be thrown. Previously the kernel would return the First:http://msdn.microsoft.com/en-us/library/system.linq.enumerable.first.aspx binding that satisfied the requirement.
 
 Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
 
