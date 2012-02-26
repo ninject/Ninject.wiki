@@ -1,6 +1,6 @@
 h1. Why use Ninject&#63;
 
-Once you break your application into components, you have to glue them back together. [[IoC container]] solve this problem. Rather than writing the wiring code by hand or depending on a bunch of XML to describe how the pieces fit together, Ninject uses a powerful fluent interface. This lets you get the most out of the sharpest tools in your arsenal: your compiler and your IDE.
+Once you break your application into components, you have to glue them back together. [[IoC container]]s solve this problem. Rather than writing the wiring code by hand or depending on a bunch of XML to describe how the pieces fit together, Ninject uses a powerful fluent interface. This lets you get the most out of the sharpest tools in your arsenal: your compiler and your IDE.
 
 h2. Why another IoC container?
 
@@ -11,7 +11,7 @@ First, a number of other frameworks rely on XML configuration files to instruct 
 # Your configuration is more complex and verbose; you often have to trot out the assembly-qualified name for each of your types etc.
 # It's much easier to break your application through a simple typing mistake.
 
-In comparison, Ninject default modus operandi is a fluent interface (or if you prefer, an "embedded domain-specific language") to declare type bindings. 
+In comparison, Ninject's default modus operandi is a fluent interface (or if you prefer, an "embedded domain-specific language") to declare type bindings. 
 
 h3. Example
 
@@ -46,7 +46,7 @@ class ConsumerB
 
 h2. Light-weight and highly modular framework
 
-Ninject is designed from the ground up to be highly modular.  Internally, Ninject 2 and 3 rely on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core assembly .DLL is in the realm of 100K in size.
+Ninject is designed from the ground up to be highly modular. Internally, Ninject 2 and 3 rely on an inversion of control container of its own, reducing factory bloat and making extension of the core much simpler. The core assembly .DLL is in the realm of 100K in size.
 
 h2. Taking out the trash
 
@@ -54,25 +54,25 @@ Ninject v2 broke backward compatibility with some aspects of v1's API surface. T
 
 That means you get an API that lands you in the pit of success without looking through massive method lists.
 
-It means the source is 
-# compact and minimal with no random stuff that nobody remembers the reason of anymore
+It also means the source is:
+# compact and minimal with no random stuff that nobody remembers the reason for anymore
 # beautifully consistent
 # covered in tests which serve as great examples when the documentation isn't helping you
-# a good example of a modern TDD'd codebase (the tests use "xUnit":http://xunit.codeplex.com)
+# a good example of a modern TDD'd codebase (the tests use "xUnit.net":http://xunit.codeplex.com)
 
-The current maintainers understand the size of installed base Ninject has and won't be making any rash choices that'll leave everyone with a big porting task. But, they're careful about what goes into Core and make sure that anything that isn't demonstrably long-term and core is an extension...
+The current maintainers understand the size of installed base Ninject has and won't be making any rash choices that'll leave everyone with a big porting task; they're careful about what goes into Core and make sure that anything that isn't demonstrably long-term and core is an extension...
 
 h2. Many contributors and a healthy community
 
-While @Nate Kohari wrote and maintained the initial versions for a considerable length of time and the cleanliness of the design is a direct result of the taste, effort and opinion of a single mind, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, and write powerful extensions. In addition to this, those same maintainers respond quickly on the mailing list. The "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
+While "Nate Kohari":http://twitter.com/nkohari wrote and maintained the initial versions for a considerable length of time and the cleanliness of the design is a direct result of the desire, taste and effort of a single mind, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, and write powerful extensions. In addition to this, those same maintainers respond quickly on the mailing list and ensure stuff brearing the "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
 
 In short, there isn't a single point of failure - and the project is over the hump of moving from a single mind to a set of minds and has survived without the design integrity being lost.
 
-Not to be underestimated is that fact that Ninject can take contributions (via github pull requests), and latest/'nightly' binaries are always available from "the build server":http://teamcity.codebetter.com 
+Not to be underestimated is the fact that Ninject can and does take contributions (via github pull requests), and latest/'nightly' binaries are always available from "the build server":http://teamcity.codebetter.com 
 
 h2. Supports new stuff quicker than most
 
-Ninject today supports Silverlight, Mono, WP7 etc., and had .NET 4.0 specific builds early on. Similarly good integration with ASP.NET MVC 3 happened quickly. There is already a "WinRT preview":https://github.com/onovotny/ninject/. While one should never take wild claims written on wikis at face value, it's nice that there your DI framework doesn't prevent you from porting code. The fact that the core is so tight also facilitates this portability.
+Ninject today supports Silverlight, Mono, WP7.5 etc., and had .NET 4.0 specific builds early on. Similarly good integration with ASP.NET MVC 3 happened quickly. There is already a "WinRT preview":https://github.com/onovotny/ninject/. While one should never take wild claims written on wikis at face value, it's nice that your DI framework doesn't inhibit you from porting code.
 
 h2. Extensions
 
