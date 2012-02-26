@@ -64,7 +64,7 @@ The current maintainers understand the size of installed base Ninject has and wo
 
 h2. Many contributors and a healthy community
 
-While "Nate Kohari":http://twitter.com/nkohari wrote and maintained the initial versions for a considerable length of time and the cleanliness of the design is a direct result of the desire, taste and effort of a single mind, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, and write powerful extensions. In addition to this, those same maintainers respond quickly on the mailing list and ensure stuff brearing the "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
+While "Nate Kohari":http://twitter.com/nkohari wrote and maintained the initial versions for a considerable length of time and the cleanliness of the design is a direct result of the desire, taste and effort of a single mind, he's had "other things":http://agilezen.com on his plate for a long time. There's currently a vibrant hard working set of maintainers who chase down WCF interaction subtleties, track ASP.NET MVC preview releases, and write powerful extensions. In addition to this, those same maintainers respond quickly on the mailing list and ensure stuff bearing the "StackOverflow ninject tag":http://stackoverflow.com/tags/ninject is well-tracked and questions don't go long unanswered.
 
 In short, there isn't a single point of failure - and the project is over the hump of moving from a single mind to a set of minds and has survived without the design integrity being lost.
 
