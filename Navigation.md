@@ -65,23 +65,25 @@
 								href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Home\')',
 								children: [
 									{
-										label: 'Conventions-Based Binding',
-										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory interface\')'
-									}, 								
+										label: 'Factory Interface',
+										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory interface\')',
+										children: [
+											{
+												label: 'Custom instance provider',
+												href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface,-custom-instance-provider\')'
+											}, 								
+											{
+												label: 'Named bindings',
+												href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface,-named-bindings\')'
+											},
+										]
+									}, 								 								
 									{
-										label: 'Conventions-Based Binding',
-										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface,-custom-instance-provider\')'
-									}, 								
-									{
-										label: 'Conventions-Based Binding',
-										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface,-named-bindings\')'
-									}, 								
-									{
-										label: 'Conventions-Based Binding',
+										label: 'Func',
 										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Func\')'
 									}, 								
 									{
-										label: 'Conventions-Based Binding',
+										label: 'Lazy',
 										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Lazy\')'
 									}, 								
 								]
