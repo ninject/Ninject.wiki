@@ -70,11 +70,11 @@
 										children: [
 											{
 												label: 'Custom instance provider',
-												href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface,-custom-instance-provider\')'
+												href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface:-custom-instance-providers\')'
 											}, 								
 											{
 												label: 'Named bindings',
-												href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface,-named-bindings\')'
+												href: 'javascript:showNinjectWikiPage(\'ninject.extensions.factory\', \'Factory-interface:-referencing-named-bindings\')'
 											},
 										]
 									}, 								 								
