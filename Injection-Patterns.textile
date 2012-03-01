@@ -59,6 +59,7 @@ While it may seem on the surface to be a much neater way of implementing depende
 # you cannot use <code class="syntax brush-csharp">readonly</code> to Lean on the Compiler to guarantee things are correctly initialized (and centralize your validation in a single place)
 # Analyzing the different places from which <code class="syntax brush-csharp">Weapon</code> may be <code class="syntax brush-csharp">set</code> is a whole lot more complex than tracing back from a single constructor
 # The order of property injection is not deterministic, meaning there is no way to tell in which order Ninject will inject their values in. (However, you can also request notification when all injections are complete by implementing either the the <code class="syntax brush-csharp">IInitializable</code> or the <code class="syntax brush-csharp">IStartable</code> interface, discussed later.)
+# Write-only properties are not generally a good idea
 
 _Property Setter Injection_ as discussed here should not be confused with the *Property Injection Pattern* as described in "Mark Seemann's":http://blog.ploeh.dk "Dependency Injection in .NET book":http://www.amazon.com/dp/1935182501 which refers to the management of *optional* dependencies which is implemented in some other containers - allowing one to have properties be auto-initialized or not depending on the configuration of your container. This mechanism induces even more fragility and lack of predictability and is not implemented in Ninject. Should one wish to brute-force such an approach, introducing a customization into the container similar to how the triggering of <code class="syntax brush-csharp">IInitializable</code> or the <code class="syntax brush-csharp">IStartable</code> is managed may be a viable approach but is definitely not in the realm of established common practice.
 
@@ -84,7 +85,7 @@ class Samurai
 }
 </pre>
 
-_Setter Method Injection_ is really just a special case of _Property Setter Injection_ without the implicit <code class="syntax brush-csharp">set_PropertyName</code> method name under the hood that's actually being run under the covers and hence also suffers from all the negatives of Property Setter Injection.
+While _Setter Method Injection_ is really just a special case of _Property Setter Injection_ without the implicit <code class="syntax brush-csharp">set_PropertyName</code> method name under the hood and thus shares most of the same disadvantages. The key benefits of preferring _Setter Method Injection_ to _Property Setter Injection_ are the absence of  order-dependencies and the fact that the exposed API is clearer.
 
 _Setter Method Injection_ should not be confused with *Method Injection* as discussed in "Mark Seemann's":http://blog.ploeh.dk "Dependency Injection in .NET book":http://www.amazon.com/dp/1935182501 which is a completely different pattern which Ninject does not address directly.
 
