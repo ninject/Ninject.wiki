@@ -93,11 +93,10 @@ class Samurai
 }
 </pre>
 
-
 _Setter Method Injection_ is really just a special case of _Property Setter Injection_ without the implicit <code class="syntax brush-csharp">set_PropertyName</code> method name under the hood and thus shares most of the same disadvantages. While it may seem on the surface to be a much neater way of implementing dependency injection than Constructor Injection, there are a number of weaknesses in this approach as mentioned in _Initialization methods_ above which should be carefully considered before opting to use them.
 
 Additionally, you're left with one of the following weaknesses in your class interface:
-# a write-only property (as used above) is generally considered bad practice
+# "a write-only property (as used above) is generally considered bad practice":http://msdn.microsoft.com/en-us/library/bzwdh01d%28v=vs.71%29.aspx
 # making the getter visible means exposing an externally managed dependency via your public interface, which is a worse idea
 
 _Property Setter Injection_ as discussed here should not be confused with the *Property Injection Pattern* as described in "Mark Seemann's":http://blog.ploeh.dk "Dependency Injection in .NET book":http://www.amazon.com/dp/1935182501 which refers to the management of *optional* dependencies which is implemented in some other containers - allowing one to have properties be auto-initialized or not depending on the configuration of your container. This mechanism induces even more fragility and lack of predictability and is not implemented in Ninject. Should one wish to brute-force such an approach, introducing a customization into the container similar to how the triggering of <code class="syntax brush-csharp">IInitializable</code> or the <code class="syntax brush-csharp">IStartable</code> is managed may be a viable approach but is definitely not in the realm of established common practice.
