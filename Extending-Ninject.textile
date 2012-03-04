@@ -91,9 +91,78 @@ public class StartableStrategy : ActivationStrategy
 
 h3. ISelector
 
+When Ninject needs to know which members of a class should be injected it looks to the <code class="syntax brush-csharp">ISelector</code> component.  In addition to holding the constructor scorer and the injection heurestics (see below), it also returns a list of injectable constructors, properties, and methods. Extension is pretty straightforward, get a list of the members, filter them, and then return them. If there are no constructors then the convention is to return null; for methods and properties return an empty <code class="syntax brush-csharp">IEnumerable</code>.
+
+For our example, let's say that some of our classes take a special debug type that we only use during testing and debugging. For production we want to use the version of the constructor that does not take that type. 
+
+<pre class="syntax brush-csharp">
+public class MyClass
+{
+  public MyClass() { }
+  public MyClass(DebugType dT) { }
+}
+</pre>
+
+Since Ninject likes to pick the constructor with the most arguments it will always choose the second constructor. Here's an example of how we would skip the debug constructor in production mode:
+
+<pre class="syntax brush-csharp">
+public class NoDebugSelector : Selector
+{
+  public NoDebugSelector(IConstructorScorer constructorScorer,
+                         IEnumerable<IInjectionHeuristic> injectionHeuristics)
+      : base(constructorScorer, injectionHeuristics) {}
+
+  public override IEnumerable<ConstructorInfo> SelectConstructorsForInjection(Type type)
+  {
+    if(type == null) throw new ArgumentNullException("type");
+    return type.GetConstructors(this.Flags)
+               .Where(c => !c.GetParameters()
+                             .Select(p => p.ParameterType)
+                             .Contains(typeof (DebugType)))
+               .ToArray();
+  }
+}
+</pre>
+
+Note that a more DI convention would be to wrap DebugType in in interface or proxy and bind Ninject to return the real or stub verion of the interface depending on the configuration. Occaisonally, though, the above pattern is unavoidable.
+
+Sometimes it may be simpler to modify the heurestics or the constructor scorer.
+
 h3. IInjectionHeuristic
 
+When the <code class="syntax brush-csharp">ISelector</code> is looking to decide whether it should select a property or method for injection it looks to the <code class="syntax brush-csharp">IInjectionHeuristic</code> interface.  This interface has a single method which takes a reflection <code class="syntax brush-csharp">MemberInfo</code> and returns a boolean indicating whether it should inject.  The standard heurestic chooses any member that has the <code class="syntax brush-csharp">[Inject]</code> attribute. Here is an example that always injects our logging type s othat we don't have to specifically add the <code class="syntax brush-csharp">[Inject]</code> attribute every time:
+
+<pre class="syntax brush-csharp">
+public class MyHeuristic : NinjectComponent, IInjectionHeuristic
+{
+  public bool ShouldInject(MemberInfo member)
+  {
+    var propertyInfo = member as PropertyInfo;
+    return propertyInfo != null
+      && propertyInfo.PropertyType == typeof (ILog);
+  }
+}
+</pre>
+
 h3. IConstructorScorer
+
+Ninject runs each constructor through the <code class="syntax brush-csharp">IConstructorScorer</code> interface to determine which constructor it should use to instantiate the class. After scoring each constructor, Ninject chooses the one with the highest score. By adjusting the score you can affect which constructor can be chosen.  For instance, to continue our scenario from the <code class="syntax brush-csharp">ISelector</code> example we could instead choose to implement it like this:
+
+<pre class="syntax brush-csharp">
+public class MyScorer : StandardConstructorScorer
+{
+  public override int Score(IContext context, ConstructorInjectionDirective directive)
+  {
+    if(directive.Targets.Select(t => t.Type).Contains(typeof(DebugType)))
+    {
+      return Int32.MinValue;
+    }
+    return base.Score(context, directive);
+  }
+}
+</pre>
+
+Ninject only allows one <pre class="syntax brush-csharp">IConstructorScorer</pre> to be registered at a time.
 
 h3. IPlanner
 
