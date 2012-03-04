@@ -84,4 +84,4 @@ kernel.Components.Add<IBindingResolver, CovariantBindingResolver>();
 
 As _IBindingResolver_ components are intended to deal with the binding map and don't have any other insight into the request there aren't a whole lot of reasons you'd build one.
 
-_Back to [[extending Ninject]]._
+_Back to [[component extension points]]._
