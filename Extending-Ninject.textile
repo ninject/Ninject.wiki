@@ -1,6 +1,7 @@
 The internals of Ninject are broken up into components that are wired together using a lightweight Inversion of Control container (yes, Ninject is actually two Dependency Injection frameworks).  This allows custom behavior to be inserted into the resolution pipeline.  The components that Ninject use are all accessed from the *Components* property off of <code class="syntax brush-csharp">IKernel</code>.  These components are generally loaded from a subclass of <code class="syntax brush-csharp">KernelBase</code> such as <code class="syntax brush-csharp">StandardKernel</code> but can also be added externally.
 
 This is <code class="syntax brush-csharp">StandardKernel.AddComponents()</code> as it exists in version 2.2:
+
 <pre class="syntax brush-csharp">
 Components.Add<IPlanner, Planner>();
 Components.Add<IPlanningStrategy, ConstructorReflectionStrategy>();
@@ -59,19 +60,19 @@ When a binding can't be found in the bindings map Ninject moves on to using <cod
 
 h3. IPipeline
 
-The pipeline consists of a list of `IActivationStrategy` components that are run whenever an object is created. The built in `Pipeline` class is a simple coordinator that makes use of an `IActivationCache` component to keep from activating an instance multiple times.  It's unlikely a new `IPipeline` implementation will be needed, as most tasks can be accomplished by implementing one of the `IActivation*` interfaces, but you can use it to pull strategies from a different location (instead of `kernel.Components`) or to selectively run strategies based on the context.
+The pipeline consists of a list of <code class="syntax brush-csharp">IActivationStrategy</code> components that are run whenever an object is created. The built in <code class="syntax brush-csharp">Pipeline</code> class is a simple coordinator that makes use of an <code class="syntax brush-csharp">IActivationCache</code> component to keep from activating an instance multiple times.  It's unlikely a new <code class="syntax brush-csharp">IPipeline</code> implementation will be needed, as most tasks can be accomplished by implementing one of the <code class="syntax brush-csharp">IActivation*</code> interfaces, but you can use it to pull strategies from a different location (instead of <code class="syntax brush-csharp">kernel.Components</code>) or to selectively run strategies based on the context.
 
-`IPipeline` is a simple interface: a property that lists the strategies in play and methods for activation and deactivation.
+<code class="syntax brush-csharp">IPipeline</code> is a simple interface: a property that lists the strategies in play and methods for activation and deactivation.
 
 h3. IActivationCache
 
-The activation cache simply holds sets of references that have been activated and deactivated.  One thing to note is that the `IActivationCache` is used in two places: `IPipeline` takes it to check whether it should activate a given instance, and `ActivationCacheStrategy` (an implementation of `IActivationStrategy`) takes it to actually add the instance to the cache.  Be aware of this separation and its implications (for instance, your `IActivationCache` implementation should be thread safe).
+The activation cache simply holds sets of references that have been activated and deactivated.  One thing to note is that the <code class="syntax brush-csharp">IActivationCache</code> is used in two places: <code class="syntax brush-csharp">IPipeline</code> takes it to check whether it should activate a given instance, and <code class="syntax brush-csharp">ActivationCacheStrategy</code> (an implementation of <code class="syntax brush-csharp">IActivationStrategy</code>) takes it to actually add the instance to the cache.  Be aware of this separation and its implications (for instance, your <code class="syntax brush-csharp">IActivationCache</code> implementation should be thread safe).
 
 h3. IActivationStrategy
 
-Objects created by Ninject are activated after creation and deactivated when they are manually released. These strategies can do pretty much anything they want, for example property and method injection are actually implemented as strategies.  When building your own `IActivationStrategy` you can derive from `ActivationStrategy` to simplify your implementation.
+Objects created by Ninject are activated after creation and deactivated when they are manually released. These strategies can do pretty much anything they want, for example property and method injection are actually implemented as strategies.  When building your own <code class="syntax brush-csharp">IActivationStrategy</code> you can derive from <code class="syntax brush-csharp">ActivationStrategy</code> to simplify your implementation.
 
-A good example of an activation strategy is the built-in `StartableStrategy`. It checks to see if the instance is of type `IStartable` and if so calls Start or Stop on it.
+A good example of an activation strategy is the built-in <code class="syntax brush-csharp">StartableStrategy</code>. It checks to see if the instance is of type <code class="syntax brush-csharp">IStartable</code> and if so calls Start or Stop on it.
 
 <pre class="syntax brush-csharp">
 public class StartableStrategy : ActivationStrategy
