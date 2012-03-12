@@ -48,7 +48,7 @@ There are four built-in scopes available in Ninject:
     <tr>
         <td>Request</td>
 	<td><code class="syntax brush-csharp">.InRequestScope()</code></td>
-	<td>One instance of the type will be created for each web request.  See the section “[InRequestScope](https://github.com/ninject/Ninject.Web.Common/wiki/InRequestScope)” for more information before using this.</td>
+	<td>One instance of the type will be created for each web request.  See the section “<a href="https://github.com/ninject/Ninject.Web.Common/wiki/InRequestScope">InRequestScope</a>)” for more information before using this.</td>
     </tr>
 </table>
 
