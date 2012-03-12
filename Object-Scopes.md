@@ -48,7 +48,7 @@ There are four built-in scopes available in Ninject:
     <tr>
         <td>Request</td>
 	<td><code class="syntax brush-csharp">.InRequestScope()</code></td>
-	<td>One instance of the type will be created for each web request.  See the section “InRequestScope” below for more information before using this.</td>
+	<td>One instance of the type will be created for each web request.  See the section “[InRequestScope](https://github.com/ninject/Ninject.Web.Common/wiki/InRequestScope)” for more information before using this.</td>
     </tr>
 </table>
 
@@ -98,34 +98,5 @@ public class NinjectCustomScopeExample
   }
 }
 </pre>
-
-# InRequestScope
-
-For http server applications hosted under IIS, you can use <code class="syntax brush-csharp">InRequestScope()</code> to have Ninject create a single instance for each http request handled by your application.  For <code class="syntax brush-csharp">InRequestScope()</code> bound instances, Ninject will use <code class="syntax brush-csharp">HttpContext.Current</code> as the scoping object.  Note that you do not have to use <code class="syntax brush-csharp">InRequestScope()</code> to use Ninject with your http server application - you can use <code class="syntax brush-csharp">InTransientScope()</code> and even <code class="syntax brush-csharp">InSingletonScope()</code> if those behaviors are desired.  The main reason for using <code class="syntax brush-csharp">InRequestScope()</code> is to make sure that a single instance of an object is shared by all objects created via the Ninject kernel for that http request (e.g. share an object that is expensive to create).   
-
-**IMPORTANT**
-
-The Ninject kernel maintains a weak reference to scoping objects and will automatically dispose of objects associated with the scoping object when the weak reference to it is no longer valid.  Since <code class="syntax brush-csharp">InRequestScope()</code> uses <code class="syntax brush-csharp">HttpContext.Current</code> as the scoping object, any associated objects created will not be destroyed until <code class="syntax brush-csharp">HttpContext.Current</code> is destroyed.  Since IIS/.NET manages the lifecycle of <code class="syntax brush-csharp">HttpContext</code> objects, disposal of your objects is tied to whenever IIS/.NET decides to destroy the HttpContext object and that may not be predictable.  To get more deterministic behavior, you can do any of the following:
-
-1. Register the <code class="syntax brush-csharp">OnePerRequestModule</code> with IIS (see below for more detail)
-1. Use the Ninject.Web.Mvc or Ninject.Web extensions which can register <code class="syntax brush-csharp">OnePerRequestModule</code> for you.
-1. Create your kernel and destroy it for each request (this is not recommended)
-
-## OnePerRequestModule
-<code class="syntax brush-csharp">OnePerRequestModule</code> is an <code class="syntax brush-csharp">IHttpModule</code> provided by Ninject that will hook the end request callback and deactivate instances associated with <code class="syntax brush-csharp">HttpContext.Current</code> in the Ninject kernel for you.  You can register it using the following XML in your Web.Config:
-
-<pre class="syntax brush-xml">
-&lt;configuration&gt;
-  &lt;system.web&gt;
-    &lt;httpModules&gt;
-      &lt;add name="OnePerRequestModule" type="Ninject.OnePerRequestModule"/&gt;
-    &lt;/httpModules&gt;
-  &lt;/system.web&gt;
-&lt;/configuration&gt;
-</pre>
-
-## WCF Support
-
- Ninject 2.2 does not support <code class="syntax brush-csharp">InRequestScope</code> for WCF based services.  Ninject 3.0 does support WCF based services and will scope objects bound with <code class="syntax brush-csharp">InRequestScope</code>  to <code class="syntax brush-csharp">OperationContext.Current</code>.  An example of how to get Ninject integrated with WCF REST services can be found [here](https://github.com/chafey/Ninject-2.2-Wcf-Rest-Example).
 
 Continue reading: [[Modules and the Kernel]]
