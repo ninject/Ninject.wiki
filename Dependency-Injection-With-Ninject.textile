@@ -51,7 +51,7 @@ The concept of type bindings is common in dependency injection containers / fram
 
 h2. Advanced type bindings
 
-__If you're just trying to get the hang of dependency injection, we suggest "skipping straight to the next section on Injection Patterns":http://github.com/ninject/ninject/wiki/Injection-Patterns and coming back here later - this covers advanced aspects and capabilities of the Ninject type binding mechanism. It's only important to understand this if you're going to have extremely complex scenarios or you're trying to compare DI containers having learned another one one first.__
+__If you're just trying to get the hang of dependency injection, we suggest "skipping straight to the next section on Injection Patterns":http://github.com/ninject/ninject/wiki/Injection-Patterns and coming back here later - this covers advanced aspects and capabilities of the Ninject type binding mechanism. It's only important to understand this if you're going to have extremely complex scenarios or you're trying to compare DI containers having learned another one first.__
 
 h3. Using the overloads with <code class="syntax brush-csharp">Type</code> parameters instead of the generic methods
 
