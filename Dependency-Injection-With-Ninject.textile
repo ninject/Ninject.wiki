@@ -25,7 +25,7 @@ class Samurai
 
     public void Attack(string target) 
     {
-        _weapon.Hit(target);
+        this.weapon.Hit(target);
     }
 }
 </pre>
