@@ -17,15 +17,15 @@ The most common thing you need to do is when the parameter being injected is spe
 <pre class="syntax brush-csharp">
 class Samurai 
 {
-    readonly IWeapon _weapon;
+    readonly IWeapon weapon;
     public Samurai(IWeapon weapon) 
     {
-        _weapon = weapon;
+        this.weapon = weapon;
     }
 
     public void Attack(string target) 
     {
-        _weapon.Hit(target);
+        this.weapon.Hit(target);
     }
 }
 </pre>
