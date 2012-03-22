@@ -16,7 +16,8 @@ Then, let's create a class to represent our warriors themselves. In order to att
 class Samurai
 {
     readonly Sword sword;
-    public Samurai() {
+    public Samurai() 
+    {
         this.sword = new Sword();
     }
 
@@ -34,7 +35,7 @@ class Program
 {
     public static void Main() 
     {
-        Samurai warrior = new Samurai();
+        var warrior = new Samurai();
         warrior.Attack("the evildoers");
     }
 }
@@ -68,7 +69,7 @@ And we can alter our <code class="syntax brush-csharp">Samurai</code> class:
 <pre class="syntax brush-csharp">
 class Samurai
 {
-    private IWeapon weapon;
+    readonly IWeapon weapon;
     public Samurai() 
     {
         this.weapon = new Sword();
@@ -88,7 +89,7 @@ Fortunately, there is an easy solution. Rather than creating the <code class="sy
 <pre class="syntax brush-csharp">
 class Samurai
 {
-    private IWeapon weapon;
+    readonly IWeapon weapon;
     public Samurai(IWeapon weapon) 
     {
         this.weapon = weapon;
@@ -120,8 +121,8 @@ class Program
 {
     public static void Main() 
     {
-        Samurai warrior1 = new Samurai(new Shuriken());
-        Samurai warrior2 = new Samurai(new Sword());
+        var warrior1 = new Samurai(new Shuriken());
+        var warrior2 = new Samurai(new Sword());
         warrior1.Attack("the evildoers");
         warrior2.Attack("the evildoers");
     }
