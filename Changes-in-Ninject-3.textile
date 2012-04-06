@@ -30,6 +30,7 @@ class Foo
     Foo(Bar bar) {}
 }
 kernel.Get<Foo>(); // The Foo() constructor is called by Ninject 3.0 
+kernel.Get<Bar>();
 kernel.Get<Foo>(); // The Foo() constructor is called by Ninject 3.0
 </pre>
 
