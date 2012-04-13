@@ -61,7 +61,7 @@ class Program
 Also, keep in mind that modules are executed just like any other code in your application. Nothing says they're limited to a boring, static collection of bindings. You can always do more creative things like this:
 
 <pre class="syntax brush-csharp">
-class WeaponsModule
+class WeaponsModule : NinjectModule
 {
     private readonly bool useMeleeWeapons;
     public WeaponsModule(bool useMeleeWeapons) {
