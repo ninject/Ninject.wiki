@@ -93,7 +93,7 @@ This will result in our <code class="syntax brush-csharp">Samurai</code> being a
 
 h2. Dynamic Module Loading
 
-The extension class <code class="syntax brush-csharp">Ninject.ModuleLoadExtensions</code> contains a number of <code class="syntax brush-csharp">IKernel</code> extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from it's slot-in subsystems.
+The extension class <code class="syntax brush-csharp">Ninject.ModuleLoadExtensions</code> contains a number of <code class="syntax brush-csharp">IKernel</code> extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from its slot-in subsystems.
 
 <pre class="syntax brush-csharp">
 kernel.Load("*.dll");
