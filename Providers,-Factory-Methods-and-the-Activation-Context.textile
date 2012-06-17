@@ -70,6 +70,6 @@ The provided <code class="syntax brush-csharp">Func</code> will be bound to the 
 
 h2. Ninject.Extensions.Factory
 
-This is a new extension with Ninject 3.0 that will automatically implement factories for you.  See "Remo Gloor's blog Post":http://www.planetgeek.ch/2011/12/31/ninject-extensions-factory-introduction/ blog post for an introduction.
+Ninject v3 brings "an extension that will automatically implement factories for you Ninject.Extensions.Factory":https://github.com/ninject/ninject.extensions.factory/wiki.  See "Remo Gloor's blog Post":http://www.planetgeek.ch/2011/12/31/ninject-extensions-factory-introduction/ blog post for an introduction.
 
 Continue reading: [[The Activation Process]]
