@@ -1,4 +1,4 @@
-Ninject allows you inject multiple objects bound to a particular type or interface. For example, if we have our <code class="syntax brush-csharp">IWeapon</code> interface, and two implementations, <code class="syntax brush-csharp">Sword</code> and <code class="syntax brush-csharp">Dagger</code>:
+Ninject allows you to inject multiple objects bound to a particular type or interface. For example, if we have our <code class="syntax brush-csharp">IWeapon</code> interface, and two implementations, <code class="syntax brush-csharp">Sword</code> and <code class="syntax brush-csharp">Dagger</code>:
 
 <pre class="syntax brush-csharp">
 public interface IWeapon
