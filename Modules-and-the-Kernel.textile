@@ -99,6 +99,8 @@ class Program
 
 This will result in our <code class="syntax brush-csharp">Samurai</code> being armed with a <code class="syntax brush-csharp">Shuriken</code>, causing the output _Pierced the evildoers armor_. If you set the <code class="syntax brush-csharp">useMeleeWeapons</code> flag to true, the binding would be from <code class="syntax brush-csharp">IWeapon</code> to <code class="syntax brush-csharp">Sword</code>, resulting in the output _Chopped the evildoers clean in half_. Many more advanced scenarios are possible, including reading configuration files, command-line arguments, and the like. And we still haven't even talked about contextual bindings! :)
 
+In case you want to load a module into sevral kernel instances you have to create a new instance of the module for each kernel.
+
 h2. Dynamic Module Loading
 
 The extension class <code class="syntax brush-csharp">Ninject.ModuleLoadExtensions</code> contains a number of <code class="syntax brush-csharp">IKernel</code> extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from its slot-in subsystems.
