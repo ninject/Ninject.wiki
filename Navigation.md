@@ -88,6 +88,24 @@
 									}, 								
 								]
 							},
+							{
+								label: 'Xml Configuration',
+								href: 'javascript:showNinjectWikiPage(\'ninject.extensions.xml\', \'Home\')',
+								children: [
+									{
+										label: 'Purpose',
+										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.xml\', \'Purpose\')'
+									}, 								
+									{
+										label: 'General Configuration',
+										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.xml\', \'Getting Started\')'
+									}, 								
+									{
+										label: 'Metadata',
+										href: 'javascript:showNinjectWikiPage(\'ninject.extensions.xml\', \'Metadata\')'
+									}, 								
+								]
+							}
 						]
 					},
                     {
