@@ -38,7 +38,7 @@ p. 2. At the target location, you indicate the name you want to use in the given
 <pre class="syntax brush-csharp">
 class WeakAttack {
     readonly IWeapon _weapon;
-    public([Named("Weak")] IWeapon weakWeapon)
+    public WeakAttack([Named("Weak")] IWeapon weakWeapon)
         _weapon = weakWeapon;
     }
     public void Attack(string victim){
