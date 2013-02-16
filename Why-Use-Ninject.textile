@@ -86,7 +86,7 @@ With extensions comes great power...
 * "ninject.extensions.xml":http://github.com/ninject/ninject.extensions.xml
 * "ninject.extensions.messagebroker":http://github.com/ninject/ninject.extensions.messagebroker
 * "ninject.extensions.weakeventmessagebroker":http://github.com/ninject/ninject.extensions.weakeventmessagebroker
-* "ninject.moq":http://github.com/ninject/ninject.moq
+* "ninject.mockingkernal":https://github.com/ninject/ninject.mockingkernel
 
 "and more...":http://ninject.org/extensions
 
