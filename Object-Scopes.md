@@ -50,20 +50,20 @@ There are four built-in scopes available in Ninject:
     <tr>
         <td>Request</td>
 	<td><code class="syntax brush-csharp">.InRequestScope()</code></td>
-	<td>One instance of the type will be created for each web request.  See the section “<a href="https://github.com/ninject/Ninject.Web.Common/wiki/InRequestScope">InRequestScope</a>” for more information before using this.</td>
+	<td>One instance of the type will be created for each web request. See the <a href="https://github.com/ninject/Ninject.Web.Common/wiki/InRequestScope">Ninject.Web.Common InRequestScope</a> article for more information before using this.</td>
         <td>Disposable instances are Disposed at end of request processing.</td>
     </tr>
 <tr>
         <td>Named, Call, Parent</td>
 	<td><code class="syntax brush-csharp">.InNamedScope()</code>, <code class="syntax brush-csharp">.InCallScope()</code>, <code class="syntax brush-csharp">.InParentScope()</code></td>
-	<td>Supplied by an extension. See “<a href="https://github.com/ninject/ninject.extensions.namedscope/wiki">Ninject.Extensions.NamedScope extension</a>” for more information before using this.</td>
+	<td>Supplied by an extension. See <a href="https://github.com/ninject/ninject.extensions.namedscope/wiki">Ninject.Extensions.NamedScope extension</a> for more information before using this.</td>
         <td>As for Custom - instances are tracked and either get Disposed as their scoping object is GC'd or you can <code class="syntax brush-csharp">Kernel.Release()</code>.</td>
     </tr>
 <tr>
         <td>Custom</td>
 	<td><code class="syntax brush-csharp">.InScope()</code></td>
 	<td>See below.</td>
-        <td>Disposed via [Cache and Collect](https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2). Can be Disposed preemptively via Kernel.Release().</td>
+        <td>Disposed via <a href="https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2">Cache and Collect</a>. Can be Disposed preemptively via Kernel.Release().</td>
     </tr>
 
 </table>
