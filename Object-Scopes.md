@@ -32,8 +32,8 @@ There are four built-in scopes available in Ninject:
 	<th>Disposal</th>
     </tr>
     <tr>
-        <td>Transient </td>
-	<td><code class="syntax brush-csharp">.InTransientScope()</code>, [implicit self bindings of concrete types](https://github.com/ninject/ninject/wiki/Dependency-Injection-With-Ninject) or not using an <code class="syntax brush-csharp">.In<em>XXX</em>Scope()</code> method.</td>
+        <td>Transient</td>
+	<td><code class="syntax brush-csharp">.InTransientScope()</code>, <code class="syntax brush-csharp">.In<em>XXX</em>Scope()</code> missing, Implicit <code class="syntax brush-csharp">ToSelf()</code>-Binding of concrete types.</td>
 	<td>A new instance of the type will be created each time one is requested. This is the default scope if none is specified.</td><td>Lifetime is not managed by the Kernel (the Scope object is null) and will never be Disposed.</td>
     </tr>
     <tr>
