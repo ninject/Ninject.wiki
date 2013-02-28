@@ -34,12 +34,12 @@ There are four built-in scopes available in Ninject:
     <tr>
         <td>Transient </td>
 	<td><code class="syntax brush-csharp">.InTransientScope()</code></td>
-	<td>A new instance of the type will be created each time one is requested. (This is the default scope).</td><td>Lifetime is not managed by the Kernel (the Scope object is null) and will never be Disposed.</td>
+	<td>A new instance of the type will be created each time one is requested. This is the default scope if none is specified (except when using ToConstant()). Applies to Implicit Self Bindings (and ToSelf()).</td><td>Lifetime is not managed by the Kernel (the Scope object is null) and will never be Disposed.</td>
     </tr>
     <tr>
         <td>Singleton</td>
-	<td><code class="syntax brush-csharp">.InSingletonScope()</code></td>
-	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request. Default for <code class="syntax brush-csharp">.ToConstant()</code>.</td><td>Disposed when the Kernel is Disposed.</td>
+	<td><code class="syntax brush-csharp">.InSingletonScope()</code>. Default for <code class="syntax brush-csharp">.ToConstant()</code>.</td>
+	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request.</td><td>Disposed when the Kernel is Disposed.</td>
     </tr>
     <tr>
         <td>Thread</td>
