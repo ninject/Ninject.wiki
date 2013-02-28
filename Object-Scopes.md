@@ -29,27 +29,37 @@ There are four built-in scopes available in Ninject:
         <th>Scope</th>
 	<th>Binding Method </th>
 	<th>Meaning </th>
+	<th>Disposal</th>
     </tr>
     <tr>
         <td>Transient </td>
 	<td><code class="syntax brush-csharp">.InTransientScope()</code></td>
-	<td>A new instance of the type will be created each time one is requested. (This is the default scope)</td>
+	<td>A new instance of the type will be created each time one is requested. (This is the default scope).</td><td>Lifetime is not managed by the Kernel (the Scope object is null) and will never be Disposed.</td>
     </tr>
     <tr>
         <td>Singleton</td>
 	<td><code class="syntax brush-csharp">.InSingletonScope()</code></td>
-	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request.</td>
+	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request. Default for <code class="syntax brush-csharp">.ToConstant()</code>.</td><td>Disposed when the Kernel is Disposed.</td>
     </tr>
     <tr>
         <td>Thread</td>
 	<td><code class="syntax brush-csharp">.InThreadScope()</code></td>
 	<td>One instance of the type will be created per thread.</td>
+<td>Disposed when underlying Thread object is garbage collected. [See implications of the Cache and Collect system described here](https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2)</td>
     </tr>
     <tr>
         <td>Request</td>
 	<td><code class="syntax brush-csharp">.InRequestScope()</code></td>
 	<td>One instance of the type will be created for each web request.  See the section “<a href="https://github.com/ninject/Ninject.Web.Common/wiki/InRequestScope">InRequestScope</a>” for more information before using this.</td>
+        <td>Disposable instances are Disposed at end of request processing.</td>
     </tr>
+<tr>
+        <td>Named/Call/Parent</td>
+	<td><code class="syntax brush-csharp">.In ... Scope()</code></td>
+	<td>Supplied by an extension. See “<a href="https://github.com/ninject/ninject.extensions.namedscope/wiki">Ninject.Extensions.NamedScope extension</a>” for more information before using this.</td>
+        <td>Disposed via [Cache and Collect](https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2). Can (as can any other scoped object) by Disposed preemptively via Kernel.Release().</td>
+    </tr>
+
 </table>
 
 If no scope is specified, by default, the <code class="syntax brush-csharp">StandardKernel</code> will use the _Transient_ scope. This default scoping also applies to [implicit self bindings of concrete types](https://github.com/ninject/ninject/wiki/Dependency-Injection-With-Ninject)
