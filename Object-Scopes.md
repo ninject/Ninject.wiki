@@ -57,7 +57,7 @@ There are four built-in scopes available in Ninject:
         <td>Named, Call, Parent</td>
 	<td><code class="syntax brush-csharp">.InNamedScope()</code>, <code class="syntax brush-csharp">.InCallScope()</code>, <code class="syntax brush-csharp">.InParentScope()</code></td>
 	<td>Supplied by an extension. See “<a href="https://github.com/ninject/ninject.extensions.namedscope/wiki">Ninject.Extensions.NamedScope extension</a>” for more information before using this.</td>
-        <td>Disposed via [Cache and Collect](https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2). Can (as can any other scoped object) be Disposed preemptively via Kernel.Release().</td>
+        <td>As for Custom - instances are tracked and either get Disposed as their scoping object is GC'd or you can <code class="syntax brush-csharp">Kernel.Release()</code>.</td>
     </tr>
 <tr>
         <td>Custom</td>
