@@ -1,1 +1,1 @@
-Licensed under [Apache 2 License](http://www.apache.org/licenses/LICENSE-2.0.html)
+Licensed under [Apache 2 License](http://www.apache.org/licenses/LICENSE-2.0.html) - Copyright by Ninject Project Contributors
