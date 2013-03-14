@@ -6,7 +6,7 @@ In this case, the appropriate implementation that should be used depends on the 
 
 h3. Multiple bindings - for Multi-Injection
 
-This mechanism allows you to get a set of related service implementations at the same time - this is _not_ contextual binding. You use this mechanism by requesting a <code class="syntax brush-csharp">IEnumerable<></code>, <code class="syntax brush-csharp">T[]</code> array or <code class="syntax brush-csharp">List<T></code> in the target - see "Multi-injection":https://github.com/ninject/ninject/wiki/Multi-injection
+This mechanism allows you to get a set of related service implementations at the same time - this is _not_ contextual binding. You use this mechanism by requesting a <code class="syntax brush-csharp">IEnumerable<T></code>, <code class="syntax brush-csharp">T[]</code> array or <code class="syntax brush-csharp">List<T></code> in the target - see "Multi-injection":https://github.com/ninject/ninject/wiki/Multi-injection
 
 <pre class="syntax brush-csharp">
 class Warrior 
