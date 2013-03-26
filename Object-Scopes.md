@@ -1,15 +1,15 @@
 In many cases, the same instance of a type needs to be used throughout your application. The common way to achieve this goal is via the [Singleton pattern](http://en.wikipedia.org/wiki/Singleton_pattern). For example:
 
 <pre class="syntax brush-csharp">
-    sealed class Shogun 
+sealed class Shogun 
+{
+    public static readonly Shogun Instance = new Shogun();
+    private Shogun() { }
+    public void RuleWithIronFist() 
     {
-        public static readonly Shogun Instance = new Shogun();
-        private Shogun() { }
-        public void RuleWithIronFist() 
-        {
-            ...
-        }
+        ...
     }
+}
 </pre>
 
 The problem with this is you basically have to lock down your type. Doing things this way will make your code end up rigid and inflexible. In particular, it'll be very difficult to unit test code that's implemented this way.
