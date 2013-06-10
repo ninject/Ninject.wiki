@@ -51,4 +51,4 @@ h2. Changes between 2.0 and the 2.2
 
 Go back to the "Home page":https://github.com/ninject/ninject/wiki or the "Table of Contents":https://github.com/ninject/ninject/wiki/Table-of-Contents
 
-Continue reading: [[Why Use Ninject?]]
+Continue reading: [[Why Use Ninject]]?
