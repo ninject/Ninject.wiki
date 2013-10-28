@@ -1,4 +1,4 @@
-#### Menu
+**Contents**
 
 1. [[Home]]
 1. [[Why Use Ninject]]
