@@ -12,7 +12,6 @@ class Samurai
 {
     readonly IWeapon weapon;
   
-    [Inject]
     public Samurai(IWeapon weapon)
     {
         if(weapon == null)
