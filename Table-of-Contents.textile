@@ -20,7 +20,7 @@ h2. Dependency Injection walkthrough
 * __TO BE COMPLETELY REVISED FOR V2__: [[The Activation Process]]
 * [[How Injection Works]]
 * [[Contextual Binding]]
-* __TO BE UPDATED TO V2__: [[Conditional-Binding]] 
+* __TO BE UPDATED TO V2__: [[Conventions Based Binding]] 
 
 h2. Missing pages
 
