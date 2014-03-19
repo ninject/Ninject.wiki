@@ -31,7 +31,7 @@ It's a wiki, contributions are welcome...
 * TODO Glossary/domain model/pattern language
 * TODO link to rest of Remo Gloor's stuff
 * Source layout and reading the tests instructions
-* TODO Add doc for Optional and mention Null object pattern as alternative
+* TODO [[Optional Bindings and Null Object Pattern]] is currently not part of the walk through. Were to link to it? New section?
 * TODO pull out bindings article
 * TODO document Open Generics support
 * TODO Provide map on each page
