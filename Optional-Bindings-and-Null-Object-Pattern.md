@@ -113,7 +113,7 @@ this gives us a "default" binding for `NullWeapon` in case no `.When(...)` match
 Also see [http://stackoverflow.com/questions/6546657/ninject-optional-injection](http://stackoverflow.com/questions/6546657/ninject-optional-injection) for a real life example.
 
 ## Replacing the Null-Object implementation by a proxy
-Tired of implementation all the null objects? You could opt to use a proxy instead, see the [interception extension](https://github.com/ninject/ninject.extensions.interception/wiki)!
+Tired of implementing all the null objects? You could opt to use a proxy instead, see the [interception extension](https://github.com/ninject/ninject.extensions.interception/wiki)!
 
 # IResolutionRoot.TryGet<T> and IResolutionRoot.TryGetAndThrowOnInvalidBinding<T>
 Sometimes - in very few occasions though - doing a null-check may be simpler then implementing a null object or even several null objects.
