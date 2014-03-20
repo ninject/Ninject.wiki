@@ -93,7 +93,7 @@ And remove the `if` from the `Warrior.Attack()` method:
     }
 
 ## Conditional Bindings
-Of course, having a null `IWeapon` is only useful if sometimes there is a concrete weapon, like `Sword` or 'Spear", and sometimes it's valid that there is just none. If there always needs to be a specific weapon, you don't need the null object pattern and you don't need a null object!
+Of course, having a null `IWeapon` is only useful if sometimes there is a concrete weapon, like `Sword` or `Spear`, and sometimes it's valid that there is just none. If there always needs to be a specific weapon, you don't need the null object pattern and you don't need a null object!
 Having said that, let's extend the example a bit:
 
 Let's say we have an application configuration for our game where we specify the era where the game takes place in. Let's say there's:
