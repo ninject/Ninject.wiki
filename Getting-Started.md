@@ -1,7 +1,7 @@
 To get the bits, you can 
 
 * Install it from [Nuget](http://nuget.org/packages?q=Ninject&sortOrder=package-download-count)
-* Download from [Ninject site](http://ninject.org/download) or [Google Code](http://code.google.com/p/ninject2/downloads/list?q=core)
+* Download last release from the [build server](https://teamcity.bbv.ch/viewLog.html?buildTypeId=bt7&buildId=lastPinned&tab=artifacts)
 * [fork it from GitHub](https://github.com/ninject/ninject)
 * take a [pre-built version from the TeamCity build farm](https://teamcity.bbv.ch/viewLog.html?buildTypeId=bt7&buildId=lastSuccessful&tab=artifacts)
 
