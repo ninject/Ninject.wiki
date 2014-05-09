@@ -17,15 +17,15 @@ h3. Example
 
 For example, if you want to indicate that whenever your code requests an instance of <code class="syntax brush-csharp">IService</code>, that an instance of <code class="syntax brush-csharp">ServiceImpl</code> should be returned:
 
-<pre class="syntax brush-csharp">
+```csharp
 Bind<IService>().To<ServiceImpl>();
-</pre>
+```
 
 Second, many of the other frameworks are rather heavyweight, meaning you need to add several assembly dependencies to your project and/or take dependencies on all sorts of framework assemblies which may or may not be present in your context (think Client Profile etc.). For smaller projects, this can result in "framework bloat". Ninject aims to keep things simple and straightforward.
 
 Third, Ninject introduces an extremely powerful and flexible form of binding called [[contextual binding]]. Rather than bind based on a string identifier, Ninject is aware of its environment, and can alter the implementation for a given service during activation. For example:
 
-<pre class="syntax brush-csharp">
+```csharp
 Bind<IService>().To<RedImpl>().WhenTargetHas<RedAttribute>();
 Bind<IService>().To<BlueImpl>().WhenTargetHas<BlueAttribute>();
 class ConsumerA 
@@ -42,7 +42,7 @@ class ConsumerB
         // The "service" argument will be an instance of BlueImpl.
     }
 }
-</pre>
+```
 
 h2. Light-weight and highly modular framework
 
