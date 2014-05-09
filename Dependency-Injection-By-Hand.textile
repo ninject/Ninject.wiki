@@ -1,6 +1,6 @@
 So what's Ninject all about? First, let's examine the idea of dependency injection by walking through a simple example. Let's say you're writing the next blockbuster game, where noble warriors do battle for great glory. First, we'll need a weapon suitable for arming our warriors.
 
-<pre class="syntax brush-csharp">
+```csharp
 class Sword 
 {
     public void Hit(string target)
@@ -8,7 +8,7 @@ class Sword
         Console.WriteLine("Chopped {0} clean in half", target);
     }
 }
-</pre>
+```
 
 Then, let's create a class to represent our warriors themselves. In order to attack its foes, the warrior will need an <code class="syntax brush-csharp">Attack()</code> method. When this method is called, it should use its <code class="syntax brush-csharp">Sword</code> to strike its opponent.
 
