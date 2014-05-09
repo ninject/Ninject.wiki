@@ -26,7 +26,7 @@ class Samurai
         this.sword.Hit(target);
     }
 }
-</pre>
+```
 
 Now, we can create our Samurai and do battle!
 
