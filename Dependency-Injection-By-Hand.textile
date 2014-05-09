@@ -12,7 +12,7 @@ class Sword
 
 Then, let's create a class to represent our warriors themselves. In order to attack its foes, the warrior will need an <code class="syntax brush-csharp">Attack()</code> method. When this method is called, it should use its <code class="syntax brush-csharp">Sword</code> to strike its opponent.
 
-<pre class="syntax brush-csharp">
+```csharp
 class Samurai
 {
     readonly Sword sword;
@@ -30,7 +30,7 @@ class Samurai
 
 Now, we can create our Samurai and do battle!
 
-<pre class="syntax brush-csharp">
+```csharp
 class Program
 {
     public static void Main() 
@@ -39,22 +39,22 @@ class Program
         warrior.Attack("the evildoers");
     }
 }
-</pre>
+```
 
 As you might imagine, this will print _Chopped the evildoers clean in half_ to the console. This works just fine, but what if we wanted to arm our <code class="syntax brush-csharp">Samurai</code> with another weapon? Since the <code class="syntax brush-csharp">Sword</code> is created inside the <code class="syntax brush-csharp">Samurai</code> class's constructor, we have to modify the implementation of the class in order to make this change.
 
 When a class is dependent on a concrete dependency, it is said to be _tightly coupled_ to that class. In this example, the <code class="syntax brush-csharp">Samurai</code> class is tightly coupled to the <code class="syntax brush-csharp">Sword</code> class. When classes are tightly coupled, they cannot be interchanged without altering their implementation. In order to avoid tightly coupling classes, we can use interfaces to provide a level of indirection. Let's create an interface to represent a weapon in our game.
 
-<pre class="syntax brush-csharp">
+```csharp
 interface IWeapon
 {
     void Hit(string target);
 }
-</pre>
+```
 
 Then, our <code class="syntax brush-csharp">Sword</code> class can implement this interface:
 
-<pre class="syntax brush-csharp">
+```csharp
 class Sword : IWeapon
 {
     public void Hit(string target) 
@@ -62,11 +62,11 @@ class Sword : IWeapon
         Console.WriteLine("Chopped {0} clean in half", target);
     }
 }
-</pre>
+```
 
 And we can alter our <code class="syntax brush-csharp">Samurai</code> class:
 
-<pre class="syntax brush-csharp">
+```csharp
 class Samurai
 {
     readonly IWeapon weapon;
@@ -80,13 +80,13 @@ class Samurai
         this.weapon.Hit(target);
     }
 }
-</pre>
+```
 
 Now our <code class="syntax brush-csharp">Samurai</code> can be armed with different weapons. But wait! The <code class="syntax brush-csharp">Sword</code> is still created inside the constructor of <code class="syntax brush-csharp">Samurai</code>. Since we still need to alter the implementation of <code class="syntax brush-csharp">Samurai</code> in order to give our warrior another weapon, <code class="syntax brush-csharp">Samurai</code> is still tightly coupled to <code class="syntax brush-csharp">Sword</code>.
 
 Fortunately, there is an easy solution. Rather than creating the <code class="syntax brush-csharp">Sword</code> from within the constructor of <code class="syntax brush-csharp">Samurai</code>, we can expose it as a parameter of the constructor instead.
 
-<pre class="syntax brush-csharp">
+```csharp
 class Samurai
 {
     readonly IWeapon weapon;
@@ -100,11 +100,11 @@ class Samurai
         this.weapon.Hit(target);
     }
 }
-</pre>
+```
 
 Then, to arm our warrior, we can inject the <code class="syntax brush-csharp">Sword</code> via the <code class="syntax brush-csharp">Samurai</code> 's constructor. This is an example of dependency injection (specifically, _constructor injection_). Let's create another weapon that our <code class="syntax brush-csharp">Samurai</code> could use:
 
-<pre class="syntax brush-csharp">
+```csharp
 class Shuriken : IWeapon
 {
     public void Hit(string target)
@@ -112,11 +112,11 @@ class Shuriken : IWeapon
         Console.WriteLine("Pierced {0}'s armor", target);
     }
 }
-</pre>
+```
 
 Now, we can create an army of warriors:
 
-<pre class="syntax brush-csharp">
+```csharp
 class Program
 {
     public static void Main() 
@@ -127,7 +127,7 @@ class Program
         warrior2.Attack("the evildoers");
     }
 }
-</pre>
+```
 
 This results in the following output to be printed to the console:
 
