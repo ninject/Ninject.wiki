@@ -7,3 +7,4 @@
 1. [[Dependency Injection With Ninject]]
 1. [[Injection Patterns]]
 1. [[Multi Injection]]
+1. [[Object Scopes]]
