@@ -11,3 +11,4 @@
 1. [[Modules and the Kernel]]
 1. [[Providers, Factory Methods and the Activation Context]]
 1. [[The Activation Process]]
+1. [[How Injection Works]]
