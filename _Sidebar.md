@@ -13,3 +13,4 @@
 1. [[The Activation Process]]
 1. [[How Injection Works]]
 1. [[Contextual Binding]]
+1. [[Conventions-Based Binding]]
