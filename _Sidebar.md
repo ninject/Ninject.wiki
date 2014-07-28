@@ -6,3 +6,4 @@
 1. [[Dependency Injection By Hand]]
 1. [[Dependency Injection With Ninject]]
 1. [[Injection Patterns]]
+1. [[Multi Injection]]
