@@ -30,7 +30,7 @@ The implementation style above offers the following benefits:
 # the full set of dependencies are visible at a glance in a single place
 # there is no confusion as to when they become available
 # all validation can be completed in a single DRY place
-# you can Lean on the Compiler by using <code class="syntax brush-csharp">readonly</code> to confirm that there is no mutation of the backing fields
+# you can lean on the Compiler by using <code class="syntax brush-csharp">readonly</code> to confirm that there is no mutation of the backing fields
 # your code isn't constantly having to reference or talk about a specific DI container (i.e., you're not using attributes that tie you to a container)
 # if you're writing tests, or using the types in contexts where it's getting instantiated outside of the context of your DI container, the compiler will be there making it clear what the class relies on (whereas it's easy to miss a <code class="syntax brush-csharp">[Inject]</code> annotation in a base class
 
