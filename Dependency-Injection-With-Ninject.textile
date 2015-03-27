@@ -37,7 +37,7 @@ IKernel kernel = new StandardKernel();
 var samurai = kernel.Get<Samurai>();
 ```
 
-In the above case, Ninject will select the single constructor defined as the one to use. Next, it tries to resolve a value for each of the constructor's arguments. But wait a second... <code class="syntax brush-csharp">IWeapon</code> is an interface. You can't create an instance of an interface itself, so how does Ninject know what implementation of <code class="syntax brush-csharp">IWeapon</code> to inject?
+In the above case, Ninject will select the single constructor defined as the one to use. Next, it tries to resolve a value for each of the constructor's arguments - in this case, there is only one argument to resolve: <code class="syntax brush-csharp">IWeapon</code>. But wait a second... <code class="syntax brush-csharp">IWeapon</code> is an interface. You can't create an instance of an interface itself, so how does Ninject know what implementation of <code class="syntax brush-csharp">IWeapon</code> to inject?
 
 This is accomplished through _type bindings_. A type binding (or just a binding) is a mapping between a service type (generally an interface or abstract class), and an implementation type to be used to satisfy such a service requirement (or instructions for how to decide which one via <code class="syntax brush-csharp">ToMethod</code> as we'll see later). Bindings are typically expressed via Ninject's fluent interface. For example, to arm our <code class="syntax brush-csharp">Samurai</code> with a <code class="syntax brush-csharp">Sword</code>, we could declare the following binding:
 
