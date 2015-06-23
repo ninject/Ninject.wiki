@@ -20,4 +20,4 @@ Ninject v3 was released in early 2012. To learn more read [[changes in Ninject 3
 _Some of the documentation has not yet been synced with the v2 rewrite - see the "status overview in the TOC":https://github.com/ninject/ninject/wiki/Table-of-Contents. Please bear with us as the contributors tasked with the work get around to providing detailed and accurate documentation that strikes that critical balance between facts and tutorial. And remember, it's a wiki - if something confuses you or you feel you can clarify something, don't hesitate to edit - the worst that can happen is that it'll be rolled back!_
 
 More Resources:
-"Mastering Ninject for Dependency Injection":http://www.packtpub.com/mastering-ninject-for-dependency-injection/book, by Daniel Baharestani, [PACKT] publishing, 2013. 
+"Mastering Ninject for Dependency Injection":http://www.packtpub.com/mastering-ninject-for-dependency-injection/book, by Daniel Baharestani, [PACKT] publishing, 2013. Açıklama yok mu ?
