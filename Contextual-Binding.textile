@@ -203,7 +203,7 @@ In the above, each logger
 
 An alternate approach is to make the Factory Method's generated result contextual is to bind as follows:
 
-bc. Bind<ILog>().ToMethod( context => LogFactory.CreateLog( context.Request.Target.Type ) );
+bc. Bind<ILog>().ToMethod( context => LogFactory.CreateLog( context.Request.Target.Member.DeclaringType ) );
 
 Which enables having the loggers injected as follows:
 
