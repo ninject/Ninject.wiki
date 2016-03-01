@@ -1,6 +1,6 @@
 Okay, remember when we said type bindings were from a service type to an implementation type? Well, we lied. You caught us.
 
-Type binding is really a little bit more complicated than we let on. Rather than being from one type to another, bindings are actually from a service type to a _provider_. Simply put, a provider is an object that can create instances of another type. It's like a factory, but specifically designed to work with Ninject.
+Type binding is really a little bit more complicated than we let on. Rather than binding from one type to another, bindings are actually from a service type to a _provider_. Simply put, a provider is an object that can create instances of another type. It's like a factory, but specifically designed to work with Ninject.
 
 h2. Providers
 
