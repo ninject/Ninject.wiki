@@ -47,7 +47,7 @@ class WeakAttack {
 }
 </pre>
 
-p. 3. alternately, you can programmatically request a specificly named instance of a service directly (but be careful - doing so directly is typically an instance of the "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx) by doing:
+p. 3. alternately, you can programmatically request a specifically named instance of a service directly (but be careful - doing so directly is typically an instance of the "Service Location antipattern":http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx) by doing:
 
 bc. kernel.Get<IWeapon>("Weak");
 
