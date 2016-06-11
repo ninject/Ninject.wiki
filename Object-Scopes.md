@@ -95,24 +95,24 @@ namespace NinjectCustomScopes
         public static void Test()
         {
             var kernel = new StandardKernel();
-            kernel.Bind<TestService>().ToSelf().InScope(x => ProcessingScope.Current);
+            kernel.Bind&lt;TestService&gt;().ToSelf().InScope(x =&gt; ProcessingScope.Current);
 
             var ScopeA = new ScopeObject();
             var ScopeB = new ScopeObject();
 
             ProcessingScope.Current = ScopeA;
-            var testA1 = kernel.Get<TestService>();
-            var testA2 = kernel.Get<TestService>();
+            var testA1 = kernel.Get&lt;TestService&gt;();
+            var testA2 = kernel.Get&lt;TestService&gt;();
 
             Assert.Same(testA1, testA2);
 
             ProcessingScope.Current = ScopeB;
-            var testB = kernel.Get<TestService>();
+            var testB = kernel.Get&lt;TestService&gt;();
 
             Assert.NotSame(testB, testA1);
 
             ProcessingScope.Current = ScopeA;
-            var testA3 = kernel.Get<TestService>();
+            var testA3 = kernel.Get&lt;TestService&gt;();
 
             Assert.Same(testA1, testA3);
         }
