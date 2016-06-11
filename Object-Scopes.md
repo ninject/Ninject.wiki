@@ -75,43 +75,48 @@ You can also easily define your own scopes using the <code class="syntax brush-c
 Here's a simple test demonstrating how a custom scope works:
 
 <pre class="syntax brush-csharp">
-public class ScopeObject { }
-
-public static class ProcessingScope
-{
-  public static ScopeObject Current {get; set;}
-}
-
 using Xunit;
-public class NinjectCustomScopeExample
-{
-  public class TestService { }
+using Ninject;
 
-  [Fact]
-  public static void Test()
-  {
-    var kernel = new StandardKernel();
-    kernel.Bind<TestType>().ToSelf().InScope( x => ProcessingScope.Current );
-    
-    var scopeA = new ScopeObject();
-    var scopeB = new ScopeObject();
-   
-    ProcessingScope.Current = scopeA;
-    var testA1 = kernel.Get<TestService>();
-    var testA2 = kernel.Get<TestService>();
-    
-    Assert.Same( testA2, testA1 );
-   
-    ProcessingScope.Current = scopeB;
-    var testB = kernel.Get<TestService>();
-    
-    Assert.NotSame( testB, testA1 );
-   
-    ProcessingScope.Current = scopeA;
-    var testA3 = kernel.Get<TestService>();
-    
-    Assert.Same( testA3, testA1 );
-  }
+namespace NinjectCustomScopes
+{
+    public class ScopeObject { }
+
+    public static class ProcessingScope
+    {
+        public static ScopeObject Current { get; set; }
+    }
+
+    public class NinjectCustomScopeExample
+    {
+        public class TestService { }
+
+        [Fact]
+        public static void Test()
+        {
+            var kernel = new StandardKernel();
+            kernel.Bind<TestService>().ToSelf().InScope(x => ProcessingScope.Current);
+
+            var ScopeA = new ScopeObject();
+            var ScopeB = new ScopeObject();
+
+            ProcessingScope.Current = ScopeA;
+            var testA1 = kernel.Get<TestService>();
+            var testA2 = kernel.Get<TestService>();
+
+            Assert.Same(testA1, testA2);
+
+            ProcessingScope.Current = ScopeB;
+            var testB = kernel.Get<TestService>();
+
+            Assert.NotSame(testB, testA1);
+
+            ProcessingScope.Current = ScopeA;
+            var testA3 = kernel.Get<TestService>();
+
+            Assert.Same(testA1, testA3);
+        }
+    }
 }
 </pre>
 
