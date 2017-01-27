@@ -25,7 +25,7 @@ h2. The Kernel
 
 Once you create modules, you load them into a container called the kernel. As the name suggests, the kernel is the core of your application. To request an instance of a type from Ninject, you call the <code class="syntax brush-csharp">Get()</code> extension method.
 
-(A number of extension methods that can be called against the kernel are contained in the extension class <code class="syntax brush-csharp">Ninject.ResolutionExtensions</code>, if you are <code class="syntax brush-csharp">using  Ninject;</code> then you'll see these method available to call on the kernel).
+(A number of extension methods that can be called against the kernel are contained in the extension class <code class="syntax brush-csharp">Ninject.ResolutionExtensions</code>, if you are <code class="syntax brush-csharp">using  Ninject;</code> then you'll see the methods available to call on the kernel).
 
 This example illustrates how to create a kernel, and activate and use an instance of the <code class="syntax brush-csharp">Samurai</code> type:
 
