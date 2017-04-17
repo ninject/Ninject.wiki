@@ -34,24 +34,24 @@ There are four built-in scopes available in Ninject, and a number of others deli
     <tr>
         <td>Transient</td>
 	<td><code class="syntax brush-csharp">.InTransientScope()</code>, <code class="syntax brush-csharp">.In<em>XXX</em>Scope()</code> missing, implicit <code class="syntax brush-csharp">ToSelf()</code>-Binding of concrete types, <code class="syntax brush-csharp">.InParentScope()</code> where parent is <code class="syntax brush-csharp">.InTransientScope()</code>.</td>
-	<td>A new instance of the type will be created each time one is requested. This is the default scope if none is specified.</td><td>Lifetime is not managed by the Kernel (the Scope object is null) and will never be <code class="syntax brush-csharp">Dispose</code>d</td>
+	<td>A new instance of the type will be created each time one is requested. This is the default scope if none is specified.</td><td>Lifetime is not managed by the Kernel (the Scope object is null) and will never be <code class="syntax brush-csharp">Disposed</code></td>
     </tr>
     <tr>
         <td>Singleton</td>
 	<td><code class="syntax brush-csharp">.InSingletonScope()</code> or <code class="syntax brush-csharp">.ToConstant()</code></td>
-	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request.</td><td><code class="syntax brush-csharp">Dispose</code>d when the Kernel is <code class="syntax brush-csharp">Dispose</code>d.</td>
+	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request.</td><td><code class="syntax brush-csharp">Dispose</code>d when the Kernel is <code class="syntax brush-csharp">Disposed</code>.</td>
     </tr>
     <tr>
         <td>Thread</td>
 	<td><code class="syntax brush-csharp">.InThreadScope()</code></td>
 	<td>One instance of the type will be created per thread.</td>
-<td><code class="syntax brush-csharp">Dispose</code>d when underlying Thread object is garbage collected. [See implications of the Cache and Collect system described <a href="https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2">here</a></td>
+<td><code class="syntax brush-csharp">Disposed</code> when underlying Thread object is garbage collected. [See implications of the Cache and Collect system described <a href="https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2">here</a></td>
     </tr>
     <tr>
         <td>Request</td>
 	<td><code class="syntax brush-csharp">.InRequestScope()</code></td>
 	<td>One instance of the type will be created for each Web Request. See the <a href="https://github.com/ninject/Ninject.Web.Common/wiki/InRequestScope">Ninject.Web.Common InRequestScope</a> article for more information before using this.</td>
-        <td>Disposable instances are <code class="syntax brush-csharp">Dispose</code>d at end of request processing.</td>
+        <td>Disposable instances are <code class="syntax brush-csharp">Disposed</code> at end of request processing.</td>
     </tr>
 <tr>
         <td>Named, Call, Parent</td>
