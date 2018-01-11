@@ -21,7 +21,7 @@ Some things have been moved from the core to extensions as well, including aspec
 
 h2. Cache-and-collect lifecycle management
 
-The structure of instance re-use has been completely revamped in Ninject 2, which now allows any POCO to become a scoping object. This is explained in further detail on "Nate's blog":http://kohari.org/2009/03/06/cache-and-collect-lifecycle-management-in-ninject-20. The details aren't particularly important; all you need to know is that the syntax for defining lifecycle is a little different:
+The structure of instance re-use has been completely revamped in Ninject 2, which now allows any POCO to become a scoping object. This is explained in further detail on "Nate's blog":https://nkohari.wordpress.com/2009/03/06/cache-and-collect-lifecycle-management-in-ninject-20/. The details aren't particularly important; all you need to know is that the syntax for defining lifecycle is a little different:
 
 |_. Lifecycle |_. Ninject 1 |_. Ninject 2 |
 | Transient | <code class="syntax brush-csharp">Bind<A>().To<B>().Using<TransientBehavior>()</code> | <code class="syntax brush-csharp">Bind<A>().To<B>().InTransientScope()</code> |
