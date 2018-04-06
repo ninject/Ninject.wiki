@@ -7,7 +7,7 @@ The primary DI pattern is *Constructor Injection*. When activating an instance o
 # If no constructors have an <code class="syntax brush-csharp">[Inject]</code> attribute, Ninject will select the one with the most parameters that Ninject understands how to resolve.
 # If no constructors are defined, Ninject will select the default parameterless constructor (assuming there is one).
 
-<pre class="syntax brush-csharp">
+```csharp
 class Samurai 
 {
     readonly IWeapon weapon;
@@ -24,7 +24,7 @@ class Samurai
         this.weapon.Hit(target);
     }
 }
-</pre>
+```
 
 The implementation style above offers the following benefits:
 # the full set of dependencies are visible at a glance in a single place
@@ -53,7 +53,7 @@ h3. Setter Method Injection
 
 Here's an example of the same <code class="syntax brush-csharp">Samurai</code> class using Setter Method Injection. For a method to be called after construction of the object, it must be annotated with <code class="syntax brush-csharp">[Inject]</code>.
 
-<pre class="syntax brush-csharp">
+```csharp
 class Samurai
 {
     IWeapon weapon;
@@ -69,7 +69,7 @@ class Samurai
         this.weapon.Hit(target);
     }
 }
-</pre>
+```
 
 One can tag multiple methods across a class hierarchy (TODO: Fact check) and each will be called during the composition of the object graph, there is no guarantee regarding what order they will be invoked.
 
@@ -79,7 +79,7 @@ h3. Property Setter Injection
 
 Here's an example of the same <code class="syntax brush-csharp">Samurai</code> class using Property Setter Injection. For a property to be injected it must be annotated with <code class="syntax brush-csharp">[Inject]</code>.
 
-<pre class="syntax brush-csharp">
+```csharp
 class Samurai 
 {    
     [Inject]
@@ -90,7 +90,7 @@ class Samurai
         this.Weapon.Hit(target);
     }
 }
-</pre>
+```
 
 _Setter Method Injection_ is really just a special case of _Property Setter Injection_ without the implicit <code class="syntax brush-csharp">set_PropertyName</code> method name under the hood and thus shares most of the same disadvantages. While it may seem on the surface to be a much neater way of implementing dependency injection than Constructor Injection, there are a number of weaknesses in this approach as mentioned in _Initialization methods_ above which should be carefully considered before opting to use them.
 
