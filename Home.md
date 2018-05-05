@@ -11,7 +11,8 @@ Ninject is:
 * *Precise.* Ninject helps developers get things right the first time around. Rather than relying on XML mapping files and string identifiers to wire up components, Ninject provides a robust domain-specific language. This means that Ninject takes advantage of the capabilities of the language (like type-safety) and the IDE (like IntelliSense and code completion).
 
 * *Agile.* Ninject is designed around a component-based architecture, with customization and evolution in mind. Many facets of the system can be augmented or modified to fit the requirements of each project.
-*Stealthy.* Ninject will not invade your code. You can easily isolate the dependency on Ninject to a single assembly in your project.
+
+* *Stealthy.* Ninject will not invade your code. You can easily isolate the dependency on Ninject to a single assembly in your project.
 
 * *Powerful.* Ninject includes many advanced features. For example, Ninject was the first dependency injector to support contextual binding, in which a different concrete implementation of a service may be injected depending on the context in which it is requested. Ninject supports most major facilities offered by competing frameworks (although many such elements live in _extensions_ - plugin modules that layer on facilities on top of the core).
 
