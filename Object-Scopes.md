@@ -1,6 +1,6 @@
 In many cases, the same instance of a type needs to be used throughout your application. The common way to achieve this goal is via the [Singleton pattern](http://en.wikipedia.org/wiki/Singleton_pattern). For example:
 
-<pre class="syntax brush-csharp">
+``` csharp
 sealed class Shogun 
 {
     public static readonly Shogun Instance = new Shogun();
@@ -10,15 +10,15 @@ sealed class Shogun
         ...
     }
 }
-</pre>
+```
 
 The problem with this is you basically have to lock down your type. Doing things this way will make your code end up rigid and inflexible. In particular, it'll be very difficult to unit test code that's implemented this way.
 
 Ninject makes it easy to re-use instances that are already created, without having to implement anything via code. All you need to do is tell Ninject to `Bind` the class in a singleton scope.
 
-<pre class="syntax brush-csharp">
+``` csharp
 kernel.Bind&lt;Shogun>().ToSelf().InSingletonScope();
-</pre>
+```
 
 Of course, this behaviour will only work for instances requested from the Kernel. (Resolving instances is explained in the next section.)
 
@@ -74,7 +74,7 @@ You can also easily define your own scopes using the <code class="syntax brush-c
 
 Here's a simple test demonstrating how a custom scope works:
 
-<pre class="syntax brush-csharp">
+``` csharp
 using Xunit;
 using Ninject;
 
@@ -118,6 +118,6 @@ namespace NinjectCustomScopes
         }
     }
 }
-</pre>
+```
 
 Continue reading: [[Modules and the Kernel]]
