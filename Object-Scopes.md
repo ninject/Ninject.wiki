@@ -17,7 +17,7 @@ The problem with this is you basically have to lock down your type. Doing things
 Ninject makes it easy to re-use instances that are already created, without having to implement anything via code. All you need to do is tell Ninject to `Bind` the class in a singleton scope.
 
 ``` csharp
-kernel.Bind&lt;Shogun>().ToSelf().InSingletonScope();
+kernel.Bind<Shogun>().ToSelf().InSingletonScope();
 ```
 
 Of course, this behaviour will only work for instances requested from the Kernel. (Resolving instances is explained in the next section.)
@@ -95,24 +95,24 @@ namespace NinjectCustomScopes
         public static void Test()
         {
             var kernel = new StandardKernel();
-            kernel.Bind&lt;TestService&gt;().ToSelf().InScope(x =&gt; ProcessingScope.Current);
+            kernel.Bind<TestService>().ToSelf().InScope(x => ProcessingScope.Current);
 
             var ScopeA = new ScopeObject();
             var ScopeB = new ScopeObject();
 
             ProcessingScope.Current = ScopeA;
-            var testA1 = kernel.Get&lt;TestService&gt;();
-            var testA2 = kernel.Get&lt;TestService&gt;();
+            var testA1 = kernel.Get<TestService>();
+            var testA2 = kernel.Get<TestService>();
 
             Assert.Same(testA1, testA2);
 
             ProcessingScope.Current = ScopeB;
-            var testB = kernel.Get&lt;TestService&gt;();
+            var testB = kernel.Get<TestService>();
 
             Assert.NotSame(testB, testA1);
 
             ProcessingScope.Current = ScopeA;
-            var testA3 = kernel.Get&lt;TestService&gt;();
+            var testA3 = kernel.Get<TestService>();
 
             Assert.Same(testA1, testA3);
         }
