@@ -39,7 +39,7 @@ There are four built-in scopes available in Ninject, and a number of others deli
     <tr>
         <td>Singleton</td>
 	<td><code class="syntax brush-csharp">.InSingletonScope()</code> or <code class="syntax brush-csharp">.ToConstant()</code></td>
-	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request.</td><td><code class="syntax brush-csharp">Dispose</code>d when the Kernel is <code class="syntax brush-csharp">Disposed</code>.</td>
+	<td>Only a single instance of the type will be created, and the same instance will be returned for each subsequent request.</td><td><code class="syntax brush-csharp">Disposed</code> when the Kernel is <code class="syntax brush-csharp">Disposed</code>.</td>
     </tr>
     <tr>
         <td>Thread</td>
