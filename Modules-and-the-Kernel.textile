@@ -4,7 +4,7 @@ With some dependency injection frameworks, your XML mapping files can quickly gr
 
 Here's an example:
 
-Change code formatting to use C# format
+``` csharp
 public class WarriorModule : NinjectModule
 {
     public override void Load() 
