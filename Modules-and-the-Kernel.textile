@@ -4,7 +4,7 @@ With some dependency injection frameworks, your XML mapping files can quickly gr
 
 Here's an example:
 
-<pre class="syntax brush-csharp">
+Change code formatting to use C# format
 public class WarriorModule : NinjectModule
 {
     public override void Load() 
@@ -13,7 +13,7 @@ public class WarriorModule : NinjectModule
         Bind<Samurai>().ToSelf().InSingletonScope();
     }
 }
-</pre>
+```
 
 h2. NinjectModule Plugins
 
@@ -29,7 +29,7 @@ Once you create modules, you load them into a container called the kernel. As th
 
 This example illustrates how to create a kernel, and activate and use an instance of the <code class="syntax brush-csharp">Samurai</code> type:
 
-<pre class="syntax brush-csharp">
+``` csharp
 class Program
 {
     public static void Main() 
@@ -39,13 +39,13 @@ class Program
         warrior.Attack("the evildoers");
     }
 }
-</pre>
+```
 
 After Ninject works its magic, the result of the call to <code class="syntax brush-csharp">Get()</code> is a <code class="syntax brush-csharp">Samurai</code> armed with a <code class="syntax brush-csharp">Sword</code>. Therefore, the call to the <code class="syntax brush-csharp">Samurai.Attack()</code> method results in the same output that we saw earlier: _Chopped the evildoers clean in half_. More information about the full process Ninject follows when <code class="syntax brush-csharp">Get()</code> is called is described in [[The Activation Process]].
 
 You can create as many modules as you'd like, and pass them all to the kernel's constructor:
 
-<pre class="syntax brush-csharp">
+``` csharp
 class Module1
 {
     public void Load() { ... }
@@ -64,11 +64,11 @@ class Program
         ...
     }
 }
-</pre>
+```
 
 Also, keep in mind that modules are executed just like any other code in your application. Nothing says they're limited to a boring, static collection of bindings. You can always do more creative things like this:
 
-<pre class="syntax brush-csharp">
+``` csharp
 class WeaponsModule : NinjectModule
 {
     private readonly bool useMeleeWeapons;
@@ -95,7 +95,7 @@ class Program
         warrior.Attack("the evildoers");
     }
 }
-</pre>
+```
 
 This will result in our <code class="syntax brush-csharp">Samurai</code> being armed with a <code class="syntax brush-csharp">Shuriken</code>, causing the output _Pierced the evildoers armor_. If you set the <code class="syntax brush-csharp">useMeleeWeapons</code> flag to true, the binding would be from <code class="syntax brush-csharp">IWeapon</code> to <code class="syntax brush-csharp">Sword</code>, resulting in the output _Chopped the evildoers clean in half_. Many more advanced scenarios are possible, including reading configuration files, command-line arguments, and the like. And we still haven't even talked about contextual bindings! :)
 
@@ -105,15 +105,15 @@ h2. Dynamic Module Loading
 
 The extension class <code class="syntax brush-csharp">Ninject.ModuleLoadExtensions</code> contains a number of <code class="syntax brush-csharp">IKernel</code> extension methods that instruct Ninject to dynamically find and load modules. This module location strategy is often used for plugin or Composite based architecture styles such as the "Onion Architecture":http://jeffreypalermo.com/blog/the-onion-architecture-part-1/ and allows one to decouple your container application from its slot-in subsystems.
 
-<pre class="syntax brush-csharp">
+``` csharp
 kernel.Load("*.dll");
-</pre>
+```
 
 This call will cause Ninject to search all DLLs in the current directory and load any _public_ INinjectModule classes it finds. The modules need to have a public parameterless constructor.
 
-<pre class="syntax brush-csharp">
+``` csharp
 kernel.Load(AppDomain.CurrentDomain.GetAssemblies());
-</pre>
+```
 
 This method takes a list of <code class="syntax brush-csharp">Assembly</code> to load, in this example it searches all of the assemblies already loaded in the current AppDomain's standard load context.
 
