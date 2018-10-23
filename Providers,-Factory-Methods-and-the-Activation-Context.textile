@@ -8,23 +8,23 @@ When you define a binding from a service type to an implementation type, like th
 
 All of this stuff happens behind the scenes, though, and you rarely need to worry about it. However, sometimes you might want to do some sort of complex custom initialization to your objects, rather than letting Ninject work its magic. If you need to (or if you're just a control freak!), you can create your own provider and bind directly to it:
 
-<pre class="syntax brush-csharp">
+``` csharp
 Bind<IWeapon>().ToProvider(new SwordProvider());
-</pre>
+```
 
 Providers just need to implement the <code class="syntax brush-csharp">IProvider</code> interface (in <code class="syntax brush-csharp">Ninject.Activation</code>):
 
-<pre class="syntax brush-csharp">
+``` csharp
 public interface IProvider
 {
     Type Type { get; }
     object Create(IContext context);
 }
-</pre>
+```
 
 However rather than implement this directly it is advised that you extend the abstract type <code class="syntax brush-csharp">Provider<T></code> which includes strong typing. 
 
-<pre class="syntax brush-csharp">
+``` csharp
 public abstract class Provider<T> : IProvider
 {
     protected Provider();
@@ -32,11 +32,11 @@ public abstract class Provider<T> : IProvider
     public object Create(IContext context);
     protected abstract T CreateInstance(IContext context);
 }
-</pre>
+```
 
 By using <code class="syntax brush-csharp">Provider<T></code>, custom providers just need to override the <code class="syntax brush-csharp">CreateInstance()</code> method. Here's an example of a simple provider for our <code class="syntax brush-csharp">Sword</code> class:
 
-<pre class="syntax brush-csharp">
+``` csharp
 public class SwordProvider : Provider<Sword>
 {
     protected override Sword CreateInstance(IContext context)
@@ -48,7 +48,7 @@ public class SwordProvider : Provider<Sword>
         return sword;
     }
 }
-</pre>
+```
 
 h2. The Activation Context
 
@@ -60,11 +60,11 @@ h2. Factory Methods
 
 A lighter weight alternative to writing <code class="syntax brush-csharp">IProvider</code> implementations is to bind a service to a delegate method.
 
-<pre class="syntax brush-csharp">
+``` csharp
 .ToMethod(Func<IContext, T> method)
 
 Bind<IWeapon>().ToMethod(context => new Sword());
-</pre>
+```
 
 The provided <code class="syntax brush-csharp">Func</code> will be bound to the service type for deferred binding and called later when a new instance of the service (i.e. <code class="syntax brush-csharp">IWeapon</code>)  is required.
 
