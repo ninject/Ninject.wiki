@@ -45,7 +45,7 @@ There are four built-in scopes available in Ninject, and a number of others deli
         <td>Thread</td>
 	<td><code class="syntax brush-csharp">.InThreadScope()</code></td>
 	<td>One instance of the type will be created per thread.</td>
-<td><code class="syntax brush-csharp">Disposed</code> when underlying Thread object is garbage collected. [See implications of the Cache and Collect system described <a href="https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2">here</a></td>
+<td><code class="syntax brush-csharp">Disposed</code> when underlying Thread object is garbage collected. (See implications of the Cache and Collect system described <a href="https://github.com/ninject/ninject/wiki/Changes-in-Ninject-2">here</a>.)</td>
     </tr>
     <tr>
         <td>Request</td>
