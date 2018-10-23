@@ -15,7 +15,7 @@ This entire activation procedure can also be customized by altering the strategy
 
 Returning to our earlier example, we had a <code class="syntax brush-csharp">WarriorModule</code>:
 
-<pre class="syntax brush-csharp">
+``` csharp
 class WarriorModule : StandardModule
 {
     public override Load()
@@ -24,11 +24,11 @@ class WarriorModule : StandardModule
         Bind<Samurai>().ToSelf();
     }
 }
-</pre>
+```
 
 And we activated an instance of <code class="syntax brush-csharp">Samurai</code> like this:
 
-<pre class="syntax brush-csharp">
+``` csharp
 class Program
 {
     public static void Main() 
@@ -38,7 +38,7 @@ class Program
         warrior.Attack("the evildoers");
     }
 }
-</pre>
+```
 
 The activation process for the <code class="syntax brush-csharp">Samurai</code> type is as follows. The number to the left indicates the depth at which the activation is occurring, and some steps have been left out for clarity:
 
