@@ -5,7 +5,7 @@ class Sword
 {
     public void Hit(string target)
     {
-        Console.WriteLine("Chopped {0} clean in half", target);
+        Console.WriteLine($"Chopped {target} clean in half.");
     }
 }
 ```
