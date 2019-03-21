@@ -26,14 +26,14 @@ To encourage you to move away from private member injection, both the **InjectNo
 
 Unless we receive strong user feedback to keep this feature, support for private member injection will be removed in the next major release.
 
-# Property injection
+## Property injection
 
 A new **PropertyInjection** property on **(I)NinjectSettings** has been introduced to allow one to disable property injection.
 
 For those using only constructor or method injection, disabling property injection yields a minor performance bump.
 By default, property injection remains enabled.
 
-# Method injection
+## Method injection
 
 A new **MethodInjection** property on **(I)NinjectSettings** has been introduced to allow one to disable method injection.
 
@@ -43,5 +43,29 @@ By default, method injection remains enabled.
 
 ## Extensibility API changes
 
+This section provides a list of (breaking) API changes that we introduced.
+These changes only affect extensibility authors.
 
+### IBindingResolver
 
+Changed return value of IBindingResolver (and implementing classes) from `IEnumerable<IBinding>` to `ICollection<IBinding>`.
+
+### ISelector
+
+Changed return value of `ISelector.SelectConstructorsForInjection(Type type)` (and implementing classes) from `IEnumerable<ConstructorInfo>` to `ConstructorInfo[]`.
+
+### INinjectSettings
+
+The `T Get<T>(string key, T defaultValue)` and `void Set(string key, object value)` methods have been removed from **INinjectSettings**.
+
+### IKernelConfiguration
+
+The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnumerable<IBinding>`.
+
+### IReadOnlyKernel
+
+The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnumerable<IBinding>`.
+
+### KernelBase
+
+The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnumerable<IBinding>`.
