@@ -38,7 +38,7 @@ By default, property injection remains enabled.
 
 A new **MethodInjection** property on **(I)NinjectSettings** has been introduced to allow one to disable method injection.
 
-For those using only constructor or property injection, disabling property injection yields a minor performance bump.
+For those using only constructor or property injection, disabling method injection yields a minor performance bump.
 
 By default, method injection remains enabled.
 
