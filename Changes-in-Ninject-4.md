@@ -14,7 +14,7 @@ TODO Link to a benchark, and images showing the advancements.
 # Fixes
 
 * A **StackOverflowException** is thrown when type is a self-bindable, but the registered binding does not match ([#341](https://github.com/ninject/Ninject/issues/341))
-* Attempt to resolve an unbound generic type definition results in an **IndexOutOfRangeException** when resolving unbound generic type definition ([#340](https://github.com/ninject/Ninject/issues/340)
+* Attempt to resolve an unbound generic type definition results in an **IndexOutOfRangeException** ([#340](https://github.com/ninject/Ninject/issues/340)
 * Bind/Rebind to a constant **List<T>** always returns an empty list ([#333](https://github.com/ninject/Ninject/issues/333))
 
 # Changes
@@ -31,6 +31,7 @@ Unless we receive strong user feedback to keep this feature, support for private
 A new **PropertyInjection** property on **(I)NinjectSettings** has been introduced to allow one to disable property injection.
 
 For those using only constructor or method injection, disabling property injection yields a minor performance bump.
+
 By default, property injection remains enabled.
 
 ## Method injection
@@ -38,6 +39,7 @@ By default, property injection remains enabled.
 A new **MethodInjection** property on **(I)NinjectSettings** has been introduced to allow one to disable method injection.
 
 For those using only constructor or property injection, disabling property injection yields a minor performance bump.
+
 By default, method injection remains enabled.
 
 
