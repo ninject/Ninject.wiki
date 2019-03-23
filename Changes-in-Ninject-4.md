@@ -76,3 +76,5 @@ The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnu
 * A **StackOverflowException** is thrown when type is a self-bindable, but the registered binding does not match ([#341](https://github.com/ninject/Ninject/issues/341))
 * Attempt to resolve an unbound generic type definition results in an **IndexOutOfRangeException** ([#340](https://github.com/ninject/Ninject/issues/340)
 * Bind/Rebind to a constant **List<T>** always returns an empty list ([#333](https://github.com/ninject/Ninject/issues/333))
+* Request for **List\<T\>** takes implicit binding into account ([#263](https://github.com/ninject/Ninject/issues/263))
+* Service is cached for scope when member injection fails ([#262](https://github.com/ninject/Ninject/issues/262))
