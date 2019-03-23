@@ -78,3 +78,4 @@ The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnu
 * Bind/Rebind to a constant **List<T>** always returns an empty list ([#333](https://github.com/ninject/Ninject/issues/333))
 * Request for **List\<T\>** takes implicit binding into account ([#263](https://github.com/ninject/Ninject/issues/263))
 * Service is cached for scope when member injection fails ([#262](https://github.com/ninject/Ninject/issues/262))
+* Building with NO_LCG results in test failure ([#219](https://github.com/ninject/Ninject/issues/219))
