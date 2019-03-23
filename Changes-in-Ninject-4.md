@@ -1,26 +1,21 @@
-# Framework support
+# Changes
+
+## Framework support
 
 As of **Ninject 4** we only support the following target frameworks:
 
 * .NET Framework 4.6 (and higher)
 * .NET Standard 2.0
 
-# Performance
+## Performance
 
 A major focus point for **Ninject 4** is moving the needle for both performance and memory usage.
 
 TODO Link to a benchark, and images showing the advancements.
 
-# Fixes
-
-* A **StackOverflowException** is thrown when type is a self-bindable, but the registered binding does not match ([#341](https://github.com/ninject/Ninject/issues/341))
-* Attempt to resolve an unbound generic type definition results in an **IndexOutOfRangeException** ([#340](https://github.com/ninject/Ninject/issues/340)
-* Bind/Rebind to a constant **List<T>** always returns an empty list ([#333](https://github.com/ninject/Ninject/issues/333))
-
-# Changes
 ## Private member injection
 
-Even though injection into private members is generally considered to be a bad practice, **Ninject** has provide knobs to enable private constructor, method and property injection.
+Even though injection into private members is generally considered to be a bad practice, **Ninject** provides knobs to enable private constructor, method and property injection.
 
 To encourage you to move away from private member injection, both the **InjectNonPublic** and **InjectParentPrivateProperties** properties on **(I)NinjectSettings** are marked obsolete as of this release.
 
@@ -71,3 +66,9 @@ The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnu
 ### KernelBase
 
 The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnumerable<IBinding>`.
+
+# Fixes
+
+* A **StackOverflowException** is thrown when type is a self-bindable, but the registered binding does not match ([#341](https://github.com/ninject/Ninject/issues/341))
+* Attempt to resolve an unbound generic type definition results in an **IndexOutOfRangeException** ([#340](https://github.com/ninject/Ninject/issues/340)
+* Bind/Rebind to a constant **List<T>** always returns an empty list ([#333](https://github.com/ninject/Ninject/issues/333))
