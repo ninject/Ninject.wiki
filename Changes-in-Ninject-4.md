@@ -79,3 +79,4 @@ The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnu
 * Request for **List\<T\>** takes implicit binding into account ([#263](https://github.com/ninject/Ninject/issues/263))
 * Service is cached for scope when member injection fails ([#262](https://github.com/ninject/Ninject/issues/262))
 * Building with NO_LCG results in test failure ([#219](https://github.com/ninject/Ninject/issues/219))
+* Deadlock between `ICache.Clear()` and `ICache.TryGet(IContext context)` ([#182](https://github.com/ninject/Ninject/issues/182))
