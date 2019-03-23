@@ -84,3 +84,4 @@ The `GetBindings(Type service)` method now returns `IBinding[]` instead of `IEnu
 * Service is cached for scope when member injection fails ([#262](https://github.com/ninject/Ninject/issues/262))
 * Building with NO_LCG results in test failure ([#219](https://github.com/ninject/Ninject/issues/219))
 * Deadlock between `ICache.Clear()` and `ICache.TryGet(IContext context)` ([#182](https://github.com/ninject/Ninject/issues/182))
+* Not compatible with UWP using .NET Native tool chain ([#271](https://github.com/ninject/Ninject/issues/271))
