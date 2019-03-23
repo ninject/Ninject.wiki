@@ -25,9 +25,10 @@ To encourage you to move away from private member injection, both the **InjectNo
 
 Unless we receive strong user feedback to keep this feature, support for private member injection will be removed in the next major release.
 
-# Expression trees
+## .NET Native / AOT
 
-By default, **Ninject** now uses expression trees for injection instead of LCG.
+By default, **Ninject** now uses expression trees for injection instead of LCG which ensures compatibility with .NET Native (and other AOT runtimes).
+
 The **UseReflectionBasedInjection** setting can be used to switch to reflection based injection.
 
 ## Property injection
