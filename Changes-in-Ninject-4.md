@@ -25,6 +25,11 @@ To encourage you to move away from private member injection, both the **InjectNo
 
 Unless we receive strong user feedback to keep this feature, support for private member injection will be removed in the next major release.
 
+# Expression trees
+
+By default, **Ninject** now uses expression trees for injection instead of LCG.
+The **UseReflectionBasedInjection** setting can be used to switch to reflection based injection.
+
 ## Property injection
 
 A new **PropertyInjection** property on **(I)NinjectSettings** has been introduced to allow one to disable property injection.
@@ -40,7 +45,6 @@ A new **MethodInjection** property on **(I)NinjectSettings** has been introduced
 For those using only constructor or property injection, disabling method injection yields a minor performance bump.
 
 By default, method injection remains enabled.
-
 
 ## Extensibility API changes
 
