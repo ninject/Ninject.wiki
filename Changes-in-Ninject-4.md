@@ -13,6 +13,10 @@ A major focus point for **Ninject 4** is moving the needle for both performance 
 
 TODO Link to a benchark, and images showing the advancements.
 
+## Read-only kernel
+
+TODO Scott
+
 ## Private member injection
 
 Even though injection into private members is generally considered to be a bad practice, **Ninject** provides knobs to enable private constructor, method and property injection.
