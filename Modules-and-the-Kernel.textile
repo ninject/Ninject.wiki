@@ -76,7 +76,7 @@ class WeaponsModule : NinjectModule
         this.useMeleeWeapons = useMeleeWeapons;
     }
 
-    public void Load()
+    public override void Load()
     {
         if (this.useMeleeWeapons)
             Bind<IWeapon>().To<Sword>();
